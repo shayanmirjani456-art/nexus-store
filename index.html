@@ -897,6 +897,8 @@
   </section>
 
 
+<!-- about / contact content is kept only as the source of the About / Contact dialogs (utility bar); it is not laid out on the page -->
+<div id="infoSources" hidden>
 <!-- ============ about ============ -->
 <section class="ab-band" id="about">
   <div class="wrap ab-wrap">
@@ -943,8 +945,9 @@
     </form>
   </div>
 </section>
+</div>
 
-<footer class="foot">
+  <footer class="foot">
   <div class="wrap">
     <div class="foot-grid">
       <div>
@@ -1485,7 +1488,7 @@
     "Your cart": "سبد خرید",
     "Subtotal": "جمع کل",
     "Checkout": "تسویه حساب",
-    "Shop all deals": "همهٔ تخفیف‌ها",
+    "Shop all deals": "همه تخفیف‌ها",
     "Build a combo": "ساخت پکیج",
     "Shop by category": "خرید بر اساس دسته",
     "Combo up & save": "پکیج ببند، بیشتر صرفه‌جویی کن",
@@ -1539,7 +1542,7 @@
   "Shop the category →": "مشاهدهٔ دسته ←",
   "Verified prices. Stock counts refreshed every 15 minutes.": "قیمت‌های راستی‌آزمایی‌شده. موجودی هر ۱۵ دقیقه به‌روز می‌شود.",
   "Ends in": "پایان تا",
-  "All deals →": "همهٔ تخفیف‌ها ←",
+  "All deals →": "همه تخفیف‌ها ←",
   "10 results": "۱۰ نتیجه",
   "Sort: Popular": "مرتب‌سازی: محبوب",
   "Price: low to high": "ارزان به گران",
@@ -1592,7 +1595,7 @@
     "یک هفته مانده، و تنها چیزی که بین تو و وایس سیتی است همان دانلود است.",
   "Bench notes, teardowns and the arguments we have at the bench — written by the people who build the machines.":
     "یادداشت‌های بنچ، بازکردن قطعات و بحث‌هایی که سر میز کار داریم — نوشتهٔ همان کسانی که سیستم‌ها را می‌سازند.",
-  "All articles →": "همهٔ مقاله‌ها ←",
+  "All articles →": "همه مقاله‌ها ←",
   "Deep dive": "تحلیل عمیق",
   "The bottleneck hiding in your cooling loop": "گلوگاهی که در مسیر خنک‌کاری پنهان شده",
   "A bigger radiator fixes nothing if the air never leaves the case. We chased where heat actually stalls — and the fix costs less than one extra fan.":
@@ -1846,7 +1849,7 @@
   panel.innerHTML =
     '<div class="ai-head">' +
       '<div class="ai-av">'
-      + '<img class="ai-av-img" src="assets/logo-n.webp?v=2" alt="" width="26" height="26" decoding="async">'
+      + '<img class="ai-av-img" src="assets/logo-n-chip.webp?v=1" alt="" width="26" height="26" decoding="async">'
       + '</div>' +
       '<div class="ai-ht"><b>' + L("NEXUS AI", "نکسوس هوشمند") + '</b>' +
       '<small>' + L("Shopping assistant", "دستیار خرید") + '</small></div>' +
@@ -2078,7 +2081,7 @@
     var f = e.target, err = wrap.querySelector(".acct-err");
     var fn = f.fn.value.trim(), ln = f.ln.value.trim(), id = f.id.value.trim(), pw = f.pw.value;
     function fail(m) { err.textContent = m; err.hidden = false; }
-    if (!fn || !ln || !id || !pw) return fail(L("Please fill every field.", "همهٔ فیلدها را پر کن."));
+    if (!fn || !ln || !id || !pw) return fail(L("Please fill every field.", "همه فیلدها را پر کن."));
     var isMail = /^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(id);
     var isPhone = /^[+\d][\d\s()-]{7,}$/.test(id);
     if (!isMail && !isPhone) return fail(L("Enter a valid email or mobile number.", "ایمیل یا شمارهٔ موبایل معتبر وارد کن."));
@@ -2330,7 +2333,7 @@
     e.preventDefault();
     var f=e.target, err=m.querySelector(".sup-err"), ok=m.querySelector(".sup-ok");
     var who=f.who.value.trim(), mail=f.mail.value.trim(), msg=f.msg.value.trim();
-    if(!who||!mail||!msg){ err.textContent=L("Please fill every field.","همهٔ فیلدها را پر کن."); err.hidden=false; return; }
+    if(!who||!mail||!msg){ err.textContent=L("Please fill every field.","همه فیلدها را پر کن."); err.hidden=false; return; }
     if(!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(mail)){ err.textContent=L("Enter a valid email.","ایمیل معتبر وارد کن."); err.hidden=false; return; }
     err.hidden=true;
     try{ localStorage.setItem("nexus-support", JSON.stringify({who:who,mail:mail,msg:msg,at:Date.now()})); }catch(e2){}
@@ -3273,6 +3276,21 @@
       e.stopPropagation();
     }
   }, true);
+})();
+</script>
+
+<script>
+/* the about / contact bands are no longer laid out on the page — footer links
+   (and any other #about / #contact anchor) open the dialog instead */
+(function () {
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href="#about"], a[href="#contact"]') : null;
+    if (!a) return;
+    e.preventDefault();
+    var btn = document.getElementById(a.getAttribute('href') === '#contact' ? 'contactLink' : 'aboutLink');
+    if (!btn) { btn = document.querySelector('[data-info="' + (a.getAttribute('href') === '#contact' ? 'contact' : 'about') + '"]'); }
+    if (btn) btn.click();
+  });
 })();
 </script>
 </body>

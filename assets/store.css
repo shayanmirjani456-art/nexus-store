@@ -2777,7 +2777,8 @@ html.im-open{ overflow:hidden; }
   box-shadow:0 1px 0 rgba(255,255,255,.5) inset, 0 2px 6px rgba(4,16,32,.28);
   overflow:hidden;
 }
-.ai-av-img{ width:26px; height:26px; object-fit:contain; display:block; }
+.ai-av{ padding:4px; }
+.ai-av-img{ width:100%; height:100%; object-fit:contain; object-position:center; display:block; }
 html[data-mode="dark"] .ai-av{ background:#f4f8ff !important; }
 
 /* 3 · "Add" button readable in dark mode */
@@ -2792,3 +2793,7 @@ html[data-mode="dark"] .ai-add:hover{
   color:#8ec5ff !important;
 }
 html[data-mode="dark"] .ai-add:disabled{ opacity:.6; }
+
+/* 4 · gap between the tech-magazine block and the team card */
+.section.mag + .sponsor{ margin-top:64px; }
+@media (max-width:900px){ .section.mag + .sponsor{ margin-top:36px; } }

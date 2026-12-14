@@ -298,7 +298,7 @@ function render() {
 
   if (!a) {
     app.innerHTML = '<div class="kick">NEXUS MAG</div><h1>' + (fa ? "گزارش پیدا نشد" : "Report not found") +
-      '</h1><div class="more-list"><h3>' + (fa ? "همهٔ گزارش‌های کوتاه" : "All briefs") + "</h3>" +
+      '</h1><div class="more-list"><h3>' + (fa ? "همه گزارش‌های کوتاه" : "All briefs") + "</h3>" +
       Object.keys(B).map(function (k) {
         return '<a href="brief.html?id=' + k + '">' + pick(B[k].t) + "<span>" + B[k].src + "</span></a>";
       }).join("") + "</div>";
