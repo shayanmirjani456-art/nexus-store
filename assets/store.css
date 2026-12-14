@@ -2759,3 +2759,36 @@ html.im-open{ overflow:hidden; }
                font:700 12px/32px var(--font); text-decoration:none; cursor:pointer; }
   html[data-mode="dark"] .mquick-btn{ border-color:rgba(120,160,220,.25); }
 }
+
+/* ============================================================
+   owner review pass · 2026-12
+   1. gap between the about and contact bands
+   2. assistant avatar now uses the new 3D N mark
+   3. "افزودن" button was invisible in the assistant cards on dark
+   ============================================================ */
+
+/* 1 · breathing room between about and contact */
+.ab-band{ margin-bottom: 44px; }
+@media (max-width:720px){ .ab-band{ margin-bottom: 28px; } }
+
+/* 2 · assistant avatar = new logo */
+.ai-av{
+  background:#fff !important;
+  box-shadow:0 1px 0 rgba(255,255,255,.5) inset, 0 2px 6px rgba(4,16,32,.28);
+  overflow:hidden;
+}
+.ai-av-img{ width:26px; height:26px; object-fit:contain; display:block; }
+html[data-mode="dark"] .ai-av{ background:#f4f8ff !important; }
+
+/* 3 · "Add" button readable in dark mode */
+html[data-mode="dark"] .ai-add{
+  background:#16273a !important;
+  color:#dbe6f4 !important;
+  border-color:#2c4056 !important;
+}
+html[data-mode="dark"] .ai-add:hover{
+  background:#1d3050 !important;
+  border-color:var(--brand) !important;
+  color:#8ec5ff !important;
+}
+html[data-mode="dark"] .ai-add:disabled{ opacity:.6; }

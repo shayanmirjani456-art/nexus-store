@@ -675,5 +675,18 @@ var S = {
 
   render();
 })();
-</script></body>
+</script>
+<script>
+/* header logo: stay on the current page — glide to the top instead of leaving */
+(function () {
+  var logo = document.querySelector('.mhead .logo, header .logo');
+  if (!logo) return;
+  logo.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (history.replaceState) history.replaceState(null, '', location.pathname + location.search);
+  });
+})();
+</script>
+</body>
 </html>
