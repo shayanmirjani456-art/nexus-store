@@ -5,7 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Story — NEXUS MAG</title>
 <meta name="description" content="NEXUS MAG story">
-<link rel="icon" href="assets/logo-nexus.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=5">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png?v=5">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png?v=5">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=5">
 <link rel="stylesheet" href="assets/fonts.css?v=1">
 <style>
 :root{
@@ -33,6 +36,8 @@ html[data-mode="dark"] .hd{background:rgba(8,15,28,.8)}
 .hd .wide{display:flex;align-items:center;gap:18px;height:66px}
 .logo{display:flex;align-items:center;gap:8px}
 .logo svg{width:34px;height:34px}
+.logo-img{height:30px;width:auto;display:block}
+@media (max-width:720px){ .logo-img{height:27px} }
 .logo b{font-size:18px;letter-spacing:.06em;font-weight:800}
 .logo b span{color:var(--brand)}
 .hd nav{display:flex;gap:18px;font-size:13.5px;font-weight:600;color:var(--muted);margin-inline-start:10px}
@@ -181,10 +186,7 @@ html[data-mode="dark"] .tsw-moon{ opacity:1; color:#9fc6ff; }
 <div id="prog" aria-hidden="true"></div>
 <header class="hd">
   <div class="wide">
-    <a class="logo" href="index.html">
-      <svg viewBox="0 0 48 48"><defs><linearGradient id="nxl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3d9bff"/><stop offset=".55" stop-color="#0b63ce"/><stop offset="1" stop-color="#083f86"/></linearGradient></defs><path d="M24 3.2 42.4 13.6v20.8L24 44.8 5.6 34.4V13.6z" fill="url(#nxl)"/><path d="M17 33.5V15l14 18V15" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="34.5" cy="12.4" r="3.1" fill="#badcff"/></svg>
-      <b>NE<span>XUS</span></b>
-    </a>
+    <a class="logo" href="index.html" aria-label="NEXUS home"><img class="logo-img" src="assets/logo-lockup.webp?v=2" alt="NEXUS" width="928" height="200" decoding="async"></a>
     <nav>
       <a href="index.html" data-fa="فروشگاه">Store</a>
       <a href="magazine.html" class="on" data-fa="مجله">Magazine</a>
@@ -203,7 +205,7 @@ html[data-mode="dark"] .tsw-moon{ opacity:1; color:#9fc6ff; }
 
 <footer>
   <div class="wide">
-    <span data-fa="© ۲۰۲۶ نکسوس — تحریریهٔ مجله">© 2026 NEXUS — magazine desk</span>
+    <span data-fa="© 2026 تمامی حقوق برای فروشگاه نکسوس (NEXUS) محفوظ است.">© 2026 All rights reserved to NEXUS store.</span>
     <span><a href="magazine.html" data-fa="بازگشت به مجله ←">← Back to the magazine</a></span>
   </div>
 </footer>

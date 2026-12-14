@@ -1,8 +1,11 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-mode="dark">
 <head>
 <meta charset="utf-8">
-<link rel="icon" type="image/svg+xml" href="assets/logo-nexus.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=5">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png?v=5">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png?v=5">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=5">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NEXUS — Computer Hardware, Components &amp; PC Parts</title>
 <meta name="description" content="Shop graphics cards, processors, memory, storage, cooling and peripherals. Daily deals, combo savings and 2-day shipping.">
@@ -24,6 +27,8 @@
       <a href="#deals">Today's Deals</a>
       <a href="#combos">Combo Builder</a>
       <a href="magazine.html">Magazine</a>
+      <button type="button" class="util-btn" data-info="about" id="aboutLink" data-fa="درباره ما">About</button>
+      <button type="button" class="util-btn" data-info="contact" id="contactLink" data-fa="تماس با ما">Contact</button>
       <a href="#">Partners</a>
       <a href="#" id="supportLink">Support</a>
     </div>
@@ -33,9 +38,8 @@
 <!-- ============ masthead ============ -->
 <header class="mast">
   <div class="wrap">
-    <a class="logo" href="#top" aria-label="NEXUS home">
-      <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><defs><linearGradient id="nxg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3d9bff"/><stop offset=".55" stop-color="#0b63ce"/><stop offset="1" stop-color="#083f86"/></linearGradient></defs><path d="M24 3.2 42.4 13.6v20.8L24 44.8 5.6 34.4V13.6z" fill="url(#nxg)"/><path d="M17 33.5V15l14 18V15" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="34.5" cy="12.4" r="3.1" fill="#badcff"/></svg></span>
-      <span class="logo-word">NE<span>XUS</span></span>
+    <a class="logo" href="#top" id="brandHome" aria-label="NEXUS home">
+      <img class="logo-img" src="assets/logo-lockup.webp?v=2" alt="NEXUS" width="928" height="200" decoding="async">
     </a>
 
     <form class="search" role="search" onsubmit="return false">
@@ -68,6 +72,13 @@
         <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
       </button>
     </form>
+
+    <!-- phones: the utility strip is hidden, so keep About/Contact reachable -->
+    <div class="mquick">
+      <button type="button" class="mquick-btn" data-info="about" data-fa="درباره ما">About</button>
+      <button type="button" class="mquick-btn" data-info="contact" data-fa="تماس با ما">Contact</button>
+      <a class="mquick-btn" href="magazine.html" data-fa="مجله">Magazine</a>
+    </div>
 
     <div class="mast-actions">
       <a class="mact" href="#" id="acctBtn">
@@ -175,7 +186,7 @@
     </div>
     <div class="hero-in">
       <p class="hero-kicker">Black November</p>
-      <h1>Up to <em>56% off</em><br>components &amp; storage</h1>
+      <h1>Up to <em>25% off</em> <br>components &amp; storage</h1>
       <p>GPUs, motherboards, memory and SSDs — the biggest pool of the event. Every card bin-tested before it ships.</p>
       <div class="hero-cta">
         <a class="btn btn-orange" href="#deals">Shop all deals</a>
@@ -190,7 +201,7 @@
     <article class="evt">
       <span class="evt-count">408 ITEMS</span>
       <h4>Components &amp; Storage</h4>
-      <span class="off">Up to 56% off</span>
+      <span class="off">Up to 25% off</span>
       <p>GPUs, motherboards, memory and SSDs — the biggest pool of the event.</p>
       <a class="go" href="#deals">Shop the category →</a>
     </article>
@@ -291,12 +302,11 @@
         </div>
         <div class="fgroup">
           <h5>Brand</h5>
-          <label><input type="checkbox"><span>ASUS</span><span class="cnt">2</span></label>
-          <label><input type="checkbox"><span>CORSAIR</span><span class="cnt">2</span></label>
-          <label><input type="checkbox"><span>AMD</span><span class="cnt">1</span></label>
-          <label><input type="checkbox"><span>Intel</span><span class="cnt">1</span></label>
-          <label><input type="checkbox"><span>SAMSUNG</span><span class="cnt">1</span></label>
-          <label><input type="checkbox"><span>LIAN LI</span><span class="cnt">1</span></label>
+          <label><input type="checkbox" class="fbrand" value="asus"><span>ASUS</span><span class="cnt">2</span></label>
+          <label><input type="checkbox" class="fbrand" value="corsair"><span>CORSAIR</span><span class="cnt">2</span></label>
+          <label><input type="checkbox" class="fbrand" value="intel"><span>Intel</span><span class="cnt">1</span></label>
+          <label><input type="checkbox" class="fbrand" value="samsung"><span>SAMSUNG</span><span class="cnt">1</span></label>
+          <label><input type="checkbox" class="fbrand" value="lian li"><span>LIAN LI</span><span class="cnt">1</span></label>
         </div>
         <div class="fgroup">
           <h5>Price</h5>
@@ -724,7 +734,7 @@
           <h2>Tech magazine</h2>
           <p>Bench notes, teardowns and the arguments we have at the bench — written by the people who build the machines.</p>
         </div>
-        <a class="mag-all" href="magazine.html">All articles →</a>
+        <a class="mag-all" href="articles.html">All articles →</a>
       </div>
 
       <div class="mag-grid">
@@ -886,6 +896,56 @@
     </div>
   </section>
 
+
+<!-- ============ about ============ -->
+<section class="ab-band" id="about">
+  <div class="wrap ab-wrap">
+    <div class="ab-copy">
+      <span class="ab-kick" data-en="ABOUT NEXUS" data-fa="دربارهٔ نکسوس">ABOUT NEXUS</span>
+      <h2 class="ab-t"
+          data-en="A hardware store built by people who actually build the machines"
+          data-fa="فروشگاهی که آدم‌هایی ساخته‌اند که خودشان سیستم می‌بندند">A hardware store built by people who actually build the machines</h2>
+      <p data-en="NEXUS sells components, cooling, peripherals and complete systems across 21 categories — from a single thermal paste tube to a rack-ready workstation. Every listing carries the numbers we measured ourselves: noise, temperature, price per gigabyte."
+         data-fa="نکسوس قطعات، خنک‌کننده، لوازم جانبی و سیستم‌های کامل را در ۲۱ دسته‌بندی می‌فروشد — از یک لولهٔ خمیر حرارتی تا ورک‌استیشن آمادهٔ رک. هر کالا عددهایی را دارد که خودمان اندازه گرفته‌ایم: صدا، دما، قیمت به‌ازای هر گیگابایت.">NEXUS sells components, cooling, peripherals and complete systems across 21 categories — from a single thermal paste tube to a rack-ready workstation. Every listing carries the numbers we measured ourselves: noise, temperature, price per gigabyte.</p>
+      <p data-en="We ship from Rotterdam, test before dispatch, and answer in Persian or English — usually within four hours. Prices are shown in toman and dollar, and warranty service is handled in-house."
+         data-fa="از روتردام ارسال می‌کنیم، پیش از ارسال تست می‌کنیم و به فارسی یا انگلیسی جواب می‌دهیم — معمولاً زیر چهار ساعت. قیمت‌ها به تومان و دلار نمایش داده می‌شوند و خدمات گارانتی را خودمان انجام می‌دهیم.">We ship from Rotterdam, test before dispatch, and answer in Persian or English — usually within four hours. Prices are shown in toman and dollar, and warranty service is handled in-house.</p>
+      <ul class="ab-facts">
+        <li><b class="fa-num">۲۱</b><span data-en="categories" data-fa="دسته‌بندی">categories</span></li>
+        <li><b class="fa-num">۲۶</b><span data-en="products in stock" data-fa="کالای موجود">products in stock</span></li>
+        <li><b class="fa-num">۴</b><span data-en="hours to answer" data-fa="ساعت پاسخ‌گویی">hours to answer</span></li>
+      </ul>
+      <a class="tg-btn" href="https://t.me/NexusStore" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M21.9 4.3 18.7 19c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.2 12.4l-4.7-1.5c-1-.3-1-1 .2-1.5L20.5 2.9c.9-.3 1.6.2 1.4 1.4Z"/></svg>
+        <span data-en="Join our Telegram channel — @NexusStore"
+              data-fa="عضویت در کانال تلگرام — @NexusStore">Join our Telegram channel — @NexusStore</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ contact ============ -->
+<section class="ct-band" id="contact">
+  <div class="wrap ct-wrap">
+    <div class="ct-info">
+      <span class="ab-kick" data-en="CONTACT" data-fa="تماس با ما">CONTACT</span>
+      <h2 class="ct-t" data-en="Talk to a human, not a bot"
+          data-fa="با یک آدم حرف بزنید، نه با ربات">Talk to a human, not a bot</h2>
+      <ul class="ct-rows">
+        <li><span data-en="Email" data-fa="ایمیل">Email</span><a href="mailto:support@nexus.store">support@nexus.store</a></li>
+        <li><span data-en="Phone" data-fa="تلفن">Phone</span><a href="tel:+31200000000" dir="ltr">+31 20 000 0000</a></li>
+        <li><span data-en="Telegram" data-fa="تلگرام">Telegram</span><a href="https://t.me/NexusStore" target="_blank" rel="noopener" dir="ltr">@NexusStore</a></li>
+        <li><span data-en="Hours" data-fa="ساعت کاری">Hours</span><b data-en="Sat–Thu, 9:00–18:00 (CET)" data-fa="شنبه تا پنجشنبه، ۹ تا ۱۸">Sat–Thu, 9:00–18:00 (CET)</b></li>
+      </ul>
+    </div>
+    <form class="ct-form" id="contactForm" novalidate>
+      <label><span data-en="Name" data-fa="نام">Name</span><input name="name" required autocomplete="name"></label>
+      <label><span data-en="Email or phone" data-fa="ایمیل یا تلفن">Email or phone</span><input name="contact" required autocomplete="email"></label>
+      <label class="ct-full"><span data-en="Message" data-fa="پیام">Message</span><textarea name="msg" rows="4" required></textarea></label>
+      <button class="ct-send" type="submit" data-en="Send message" data-fa="ارسال پیام">Send message</button>
+    </form>
+  </div>
+</section>
+
 <footer class="foot">
   <div class="wrap">
     <div class="foot-grid">
@@ -916,13 +976,13 @@
           <li><a href="#">Shipping</a></li>
           <li><a href="#">Returns</a></li>
           <li><a href="#">Warranty</a></li>
-          <li><a href="#">Contact Us</a></li>
+          <li><a href="#contact">Contact Us</a></li>
         </ul>
       </div>
       <div>
         <h5>Company</h5>
         <ul>
-          <li><a href="#">About</a></li>
+          <li><a href="#about">About</a></li>
           <li><a href="#">Careers</a></li>
           <li><a href="#">Press</a></li>
           <li><a href="#">Affiliates</a></li>
@@ -939,115 +999,14 @@
       </div>
     </div>
     <div class="foot-bottom">
-      <div class="foot-logo"><span class="logo-mark" style="width:26px;height:26px;font-size:13px">N</span> NEXUS</div>
+      <div class="foot-logo"><img src="assets/logo-lockup.webp" alt="NEXUS" height="22" width="102"></div>
       <div class="pay"><span>VISA</span><span>MC</span><span>AMEX</span><span>PAYPAL</span><span>KLARNA</span></div>
-      <div>© 2026 NEXUS Retail Inc. Prices and availability are sample data.</div>
+      <div class="legal" data-en="© 2026 All rights reserved to NEXUS store." data-fa="© 2026 تمامی حقوق برای فروشگاه نکسوس (NEXUS) محفوظ است.">© 2026 All rights reserved to NEXUS store.</div>
     </div>
   </div>
 </footer>
 
-<!-- ============ all articles — lives inside index.html so the link cannot 404 ============ -->
-<section class="allarts" id="allArts" hidden>
-  <div class="wrap">
-    <div class="aa-head">
-      <div>
-        <span class="aa-kick">NEXUS MAG</span>
-        <h2 class="aa-title" data-en="All articles" data-fa="همهٔ مقاله‌ها">All articles</h2>
-        <p class="aa-sub" data-en="Every piece in issue 04 — bench notes, teardowns and the numbers behind them." data-fa="همهٔ مطالب شمارهٔ ۰۴ — یادداشت‌های بنچ، بازکردن قطعات و عددهای پشتشان.">Every piece in issue 04 — bench notes, teardowns and the numbers behind them.</p>
-      </div>
-      <div class="aa-actions">
-        <a class="aa-full" href="magazine.html" data-en="Open the full magazine →" data-fa="بازکردن مجلهٔ کامل ←">Open the full magazine →</a>
-        <button class="aa-close" type="button" aria-label="Close">✕</button>
-      </div>
-    </div>
-    <div class="aa-grid">
-      <a class="aa-card" href="story.html?id=ram-450">
-        <span class="aa-shot"><img src="assets/dc.webp" alt="" loading="lazy"></span>
-        <span class="aa-body">
-          <b class="aa-tag" data-en="MEMORY MARKET" data-fa="بازار حافظه">MEMORY MARKET</b>
-          <h3 class="aa-t" data-en="RAM is up 450% — and it has repriced every part on this page" data-fa="رم ۴۵۰٪ گران شده — و قیمت هر قطعهٔ این صفحه را عوض کرده">RAM is up 450% — and it has repriced every part on this page</h3>
-        </span>
-      </a>
-      <a class="aa-card" href="story.html?id=last-of-us">
-        <span class="aa-shot"><img src="assets/tlou.webp" alt="" loading="lazy"></span>
-        <span class="aa-body">
-          <b class="aa-tag" data-en="GAMES" data-fa="بازی">GAMES</b>
-          <h3 class="aa-t" data-en="Two Last of Us projects confirmed — neither is Part III" data-fa="دو پروژهٔ آخرین بازمانده تأیید شد — هیچ‌کدام Part III نیست">Two Last of Us projects confirmed — neither is Part III</h3>
-        </span>
-      </a>
-      <a class="aa-card" href="story.html?id=gta6">
-        <span class="aa-shot"><img src="assets/gta6.webp" alt="" loading="lazy"></span>
-        <span class="aa-body">
-          <b class="aa-tag" data-en="GAMES" data-fa="بازی">GAMES</b>
-          <h3 class="aa-t" data-en="GTA VI pre-loads are live — one week out" data-fa="پیش‌بارگیری GTA VI باز شد؛ انتشار ۱۹ نوامبر">GTA VI pre-loads are live — one week out</h3>
-        </span>
-      </a>
-      <a class="aa-card" href="story.html?id=steam-machine">
-        <span class="aa-shot"><img src="assets/steam.webp" alt="" loading="lazy"></span>
-        <span class="aa-body">
-          <b class="aa-tag" data-en="HARDWARE" data-fa="سخت‌افزار">HARDWARE</b>
-          <h3 class="aa-t" data-en="The Steam Machine costs $1,049 — Valve said why" data-fa="استیم ماشین ۱۰۴۹ دلار شد — و والو دلیلش را گفت">The Steam Machine costs $1,049 — Valve said why</h3>
-        </span>
-      </a>
-      <a class="aa-card" href="story.html?id=rtx-super">
-        <span class="aa-shot"><img src="assets/rtx.webp" alt="" loading="lazy"></span>
-        <span class="aa-body">
-          <b class="aa-tag" data-en="GRAPHICS" data-fa="کارت گرافیک">GRAPHICS</b>
-          <h3 class="aa-t" data-en="The RTX 50 Super refresh is on ice" data-fa="تازه‌سازی RTX 50 Super روی یخ رفت">The RTX 50 Super refresh is on ice</h3>
-        </span>
-      </a>
-      <a class="aa-card" href="story.html?id=ssd-prices">
-        <span class="aa-shot"><img src="assets/nvme.webp" alt="" loading="lazy"></span>
-        <span class="aa-body">
-          <b class="aa-tag" data-en="STORAGE" data-fa="ذخیره‌سازی">STORAGE</b>
-          <h3 class="aa-t" data-en="NAND follows DRAM up — SSDs are next" data-fa="NAND هم دنبال DRAM می‌رود؛ SSD گران می‌شود">NAND follows DRAM up — SSDs are next</h3>
-        </span>
-      </a>
-      <a class="aa-card" href="story.html?id=nova-lake">
-        <span class="aa-shot"><img src="assets/intel.webp" alt="" loading="lazy"></span>
-        <span class="aa-body">
-          <b class="aa-tag" data-en="CPUS" data-fa="پردازنده">CPUS</b>
-          <h3 class="aa-t" data-en="Intel puts desktop first again: Nova Lake" data-fa="اینتل دسکتاپ را دوباره اول می‌گذارد: Nova Lake">Intel puts desktop first again: Nova Lake</h3>
-        </span>
-      </a>
-      <a class="aa-card" href="story.html?id=zen6">
-        <span class="aa-shot"><img src="assets/n-zen6.webp" alt="" loading="lazy"></span>
-        <span class="aa-body">
-          <b class="aa-tag" data-en="CPUS" data-fa="پردازنده">CPUS</b>
-          <h3 class="aa-t" data-en="AMD confirms Zen 6 on 2nm — and Zen 7 already exists on paper" data-fa="ای‌ام‌دی زن ۶ روی ۲ نانومتر را تأیید کرد — و زن ۷ هم روی کاغذ وجود دارد">AMD confirms Zen 6 on 2nm — and Zen 7 already exists on paper</h3>
-        </span>
-      </a>
-      <a class="aa-card" href="story.html?id=olympic-ridge">
-        <span class="aa-shot"><img src="assets/n-socket.webp" alt="" loading="lazy"></span>
-        <span class="aa-body">
-          <b class="aa-tag" data-en="CPUS" data-fa="پردازنده">CPUS</b>
-          <h3 class="aa-t" data-en="Ryzen “Olympic Ridge” slips to 2027 — AM5 gets one more year" data-fa="رایزن «المپیک ریج» به ۲۰۲۷ افتاد — AM5 یک سال دیگر زنده می‌ماند">Ryzen “Olympic Ridge” slips to 2027 — AM5 gets one more year</h3>
-        </span>
-      </a>
-      <a class="aa-card" href="story.html?id=ddr6-2027">
-        <span class="aa-shot"><img src="assets/n-ddr6.webp" alt="" loading="lazy"></span>
-        <span class="aa-body">
-          <b class="aa-tag" data-en="MEMORY" data-fa="حافظه">MEMORY</b>
-          <h3 class="aa-t" data-en="DDR6 heads for 2027 mass production — DDR5 is not done yet" data-fa="DDR6 به تولید انبوه ۲۰۲۷ می‌رسد — ولی DDR5 هنوز تمام نشده">DDR6 heads for 2027 mass production — DDR5 is not done yet</h3>
-        </span>
-      </a>
-      <a class="aa-card" href="story.html?id=lpddr6">
-        <span class="aa-shot"><img src="assets/n-lpddr6.webp" alt="" loading="lazy"></span>
-        <span class="aa-body">
-          <b class="aa-tag" data-en="MEMORY" data-fa="حافظه">MEMORY</b>
-          <h3 class="aa-t" data-en="LPDDR6 is now a published standard — phones get the bandwidth first" data-fa="LPDDR6 استاندارد رسمی شد — پهنای باند اول به گوشی‌ها می‌رسد">LPDDR6 is now a published standard — phones get the bandwidth first</h3>
-        </span>
-      </a>
-      <a class="aa-card" href="story.html?id=switch2-17m">
-        <span class="aa-shot"><img src="assets/n-handheld.webp" alt="" loading="lazy"></span>
-        <span class="aa-body">
-          <b class="aa-tag" data-en="GAMES" data-fa="بازی">GAMES</b>
-          <h3 class="aa-t" data-en="Switch 2 passes 17.3 million units — faster than any console before it" data-fa="سوییچ ۲ از ۱۷.۳ میلیون دستگاه گذشت — سریع‌تر از هر کنسول قبلی">Switch 2 passes 17.3 million units — faster than any console before it</h3>
-        </span>
-      </a>
-    </div>
-  </div>
-</section>
+
 
 
 
@@ -1181,15 +1140,91 @@
     return card.dataset.cat === cat;
   }
 
+
+  /* ---------- search index: english + persian keywords per card ---------- */
+  var FA_CAT = {
+    gpu: "کارت گرافیک گرافیک rtx gpu geforce radeon",
+    cpu: "پردازنده سی پی یو cpu processor core ryzen",
+    mobo: "مادربرد برد اصلی motherboard mainboard",
+    mem: "رم حافظه ram ddr5 ddr4",
+    psu: "منبع تغذیه پاور psu power",
+    ssd: "اس اس دی اس‌اس‌دی حافظه ssd nvme",
+    hdd: "هارد دیسک هارد hdd",
+    nas: "نس ذخیره ساز شبکه nas",
+    usb: "فلش حافظه usb flash",
+    cool: "خنک کننده کولر پردازنده cooler aio",
+    fan: "فن کیس fan",
+    case: "کیس case tower",
+    paste: "خمیر حرارتی خمیر paste thermal",
+    kb: "کیبورد صفحه کلید keyboard",
+    mouse: "ماوس موس mouse",
+    mon: "مانیتور نمایشگر monitor display",
+    headset: "هدست هدفون headset headphones",
+    pc: "سیستم گیمینگ کامپیوتر کامل gaming pc",
+    laptop: "لپ تاپ لپ‌تاپ لپتاپ laptop notebook",
+    ws: "ورک استیشن workstation",
+    mini: "مینی کامپیوتر mini"
+  };
+  var FA_SYN = {
+    "کارت": "gpu", "گرافیک": "graphics gpu", "پردازنده": "processor cpu", "سی": "cpu",
+    "مادربرد": "motherboard", "برد": "motherboard", "رم": "ram", "حافظه": "memory ram ssd",
+    "هارد": "hdd hard", "دیسک": "drive", "فلش": "flash usb", "فن": "fan", "کیس": "case",
+    "خمیر": "paste", "کیبورد": "keyboard", "صفحه": "keyboard", "کلید": "keyboard",
+    "ماوس": "mouse", "موس": "mouse", "مانیتور": "monitor", "نمایشگر": "monitor",
+    "هدست": "headset", "هدفون": "headset", "لپ": "laptop", "لپتاپ": "laptop", "لپ‌تاپ": "laptop",
+    "ورک": "workstation", "مینی": "mini", "پاور": "psu power", "تغذیه": "psu",
+    "سیستم": "system pc", "گیمینگ": "gaming", "کولر": "cooler", "خنک": "cooler",
+    "نس": "nas", "اس": "ssd", "اس‌اس‌دی": "ssd", "اس اس دی": "ssd", "حرارتی": "thermal"
+  };
+  function norm(t) {
+    return String(t).toLowerCase()
+      .replace(/[ي]/g, "ی").replace(/[ك]/g, "ک")
+      .replace(/[\u200c\u200f\u200e]/g, " ")
+      .replace(/[۰-۹]/g, function (d) { return "۰۱۲۳۴۵۶۷۸۹".indexOf(d); })
+      .replace(/\s+/g, " ").trim();
+  }
+  function cardHay(c) {
+    if (!c.__hay) {
+      var brand = c.querySelector(".pbrand");
+      c.__hay = norm(c.textContent + " " + (brand ? brand.textContent : "") + " " + (FA_CAT[c.dataset.cat] || ""));
+    }
+    return c.__hay;
+  }
+  function queryTokens(q) {
+    var nq = norm(q);
+    if (!nq) return [];
+    return nq.split(" ").filter(Boolean).map(function (t) {
+      var alts = [t];
+      if (FA_SYN[t]) alts = alts.concat(FA_SYN[t].split(" "));
+      return alts;
+    });
+  }
+  function matchesQuery(c, tokens) {
+    if (!tokens.length) return true;
+    var hay = cardHay(c);
+    return tokens.every(function (alts) {
+      return alts.some(function (t) { return hay.indexOf(t) > -1; });
+    });
+  }
+  function brandOk(c) {
+    var want = window.__brands ? window.__brands() : [];
+    if (!want.length) return true;
+    var el = c.querySelector(".pbrand");
+    var b = el ? el.textContent.trim().toLowerCase() : "";
+    return want.some(function (w) { return b === w || b.indexOf(w) > -1; });
+  }
+
   function apply() {
     var cards = $$(".pcard"), shown = 0;
+    var tokens = queryTokens(state.q || "");
     cards.forEach(function (c) {
       var okCat = inCat(c, state.cat);
       var price = parseFloat(c.dataset.price);
       var okMin = state.min === null || price >= state.min;
       var okMax = state.max === null || price <= state.max;
-      var okQ = !state.q || c.textContent.toLowerCase().indexOf(state.q) > -1;
-      var show = okCat && okMin && okMax && okQ;
+      var okQ = matchesQuery(c, tokens);
+      var okB = brandOk(c);
+      var show = okCat && okMin && okMax && okQ && okB;
       c.style.display = show ? "" : "none";
       if (show) shown++;
     });
@@ -1274,6 +1309,13 @@
   }
   $("#searchBtn").addEventListener("click", runSearch);
   $("#searchIn").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); runSearch(); } });
+  var __t = null;
+  $("#searchIn").addEventListener("input", function () {
+    var v = this.value;
+    clearTimeout(__t);
+    __t = setTimeout(function () { state.q = v; apply(); }, 180);
+  });
+  window.__apply = apply;
   var scEl = document.getElementById("searchCat");
   if (scEl) scEl.addEventListener("change", function () {
     state.cat = this.value;
@@ -1386,6 +1428,9 @@
     "Returns": "مرجوعی",
     "Warranty": "گارانتی",
     "Contact Us": "تماس با ما",
+    "About": "درباره ما",
+    "About Us": "درباره ما",
+    "Contact": "تماس با ما",
     "About": "دربارهٔ ما",
     "Careers": "فرصت‌های شغلی",
     "Press": "رسانه",
@@ -1475,7 +1520,7 @@
   "Workstations": "ورک‌استیشن",
   "Mini PCs": "مینی PC",
   "Up to": "تا",
-  "56% off": "۵۶٪ تخفیف",
+  "25% off": "۲۵٪ تخفیف",
   "58% off": "۵۸٪ تخفیف",
   "60% off": "۶۰٪ تخفیف",
   "36% off": "۳۶٪ تخفیف",
@@ -1485,7 +1530,7 @@
   "153 ITEMS": "۱۵۳ کالا",
   "157 ITEMS": "۱۵۷ کالا",
   "41 ITEMS": "۴۱ کالا",
-  "Up to 56% off": "تا ۵۶٪ تخفیف",
+  "Up to 25% off": "تا ۲۵٪ تخفیف",
   "Up to 58% off": "تا ۵۸٪ تخفیف",
   "Up to 60% off": "تا ۶۰٪ تخفیف",
   "Up to 36% off": "تا ۳۶٪ تخفیف",
@@ -1510,8 +1555,8 @@
   "warranty": "گارانتی",
   "Talk to the team →": "گفت‌وگو با تیم ←",
   "SHOWREEL": "نمایش فیلم",
-  "ON FILM": "روی فیلم",
-  "Every build, filmed end to end": "هر سیستم، از اول تا آخر روی فیلم",
+  "ON FILM": "ویدیو",
+  "Every build, filmed end to end": "هر سیستم، از اول تا آخر فیلم‌برداری شده",
   "No renders, no stock footage. Parts staged, cables routed, first boot logged — straight off the Rotterdam bench, by the engineers whose names go on the work order.":
     "بدون رندر، بدون فیلم آماده. قطعات چیده می‌شوند، کابل‌ها مرتب می‌شوند و اولین بوت ثبت می‌شود — مستقیم از میز کار روتردام، به دست همان مهندس‌هایی که نامشان روی برگهٔ کار می‌رود.",
   "on the bench": "روی میز کار",
@@ -1992,9 +2037,7 @@
 (function () {
   var isFa = function () { return document.documentElement.lang === "fa"; };
   var L = function (en, fa) { return isFa() ? fa : en; };
-  var LOGO = '<svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true">'
-    + '<path d="M24 3.2 42.4 13.6v20.8L24 44.8 5.6 34.4V13.6z" fill="#0b63ce"/>'
-    + '<path d="M17 33.5V15l14 18V15" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var LOGO = '<img class="acct-logo-img" src="assets/logo-lockup.webp?v=2" alt="NEXUS" width="928" height="200">';
 
   var wrap = document.createElement("div");
   wrap.className = "acct-scrim";
@@ -2073,7 +2116,7 @@
 (function(){
   var KEY="nexus-mode";
   var saved=null; try{ saved=localStorage.getItem(KEY); }catch(e){}
-  if(saved==="dark") document.documentElement.setAttribute("data-mode","dark");
+  if(saved!=="light") document.documentElement.setAttribute("data-mode","dark");
   function apply(mode){
     if(mode==="dark") document.documentElement.setAttribute("data-mode","dark");
     else document.documentElement.removeAttribute("data-mode");
@@ -3061,56 +3104,180 @@
 
 
 
-<script>
-/* "All articles" opens a list that ships inside index.html, so it works even when
-   the page is opened on its own. If magazine.html is reachable we still go there. */
-(function () {
-  var panel = document.getElementById("allArts");
-  if (!panel) return;
-  var isFa = function () { return document.documentElement.lang === "fa"; };
-  var $ = function (s) { return panel.querySelector(s); };
 
+
+
+<script>
+/* ---------- static bilingual painter (about / contact bands) ---------- */
+(function () {
   function paint() {
-    var fa = isFa();
-    panel.querySelectorAll("[data-en]").forEach(function (el) {
+    var fa = document.documentElement.lang === 'fa';
+    document.querySelectorAll('[data-en][data-fa]').forEach(function (el) {
+      if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') return;
       el.textContent = fa ? el.dataset.fa : el.dataset.en;
     });
-    $(".aa-close").setAttribute("aria-label", fa ? "بستن" : "Close");
+    document.querySelectorAll('.fa-num').forEach(function (b) {
+      if (!b.dataset.en) b.dataset.en = b.textContent;
+      b.textContent = fa
+        ? b.dataset.en.replace(/[0-9]/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'[+d]; })
+        : b.dataset.en;
+    });
   }
-  function open(fallback) {
-    paint();
-    panel.hidden = false;
-    panel.classList.toggle("is-fallback", !!fallback);
-    document.documentElement.classList.add("aa-open");
-    var y = panel.getBoundingClientRect().top + window.scrollY - 12;
-    window.scrollTo({ top: y, behavior: "smooth" });
-  }
-  function close() {
-    panel.hidden = true;
-    document.documentElement.classList.remove("aa-open");
-  }
-  window.__openAllArticles = open;
-  window.__paintAllArticles = paint;
+  window.__paintStatic = paint;
+  document.addEventListener('DOMContentLoaded', function () { paint(); setTimeout(paint, 300); });
+  new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 
-  $(".aa-close").addEventListener("click", close);
-  document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && !panel.hidden) close();
-  });
-
-  document.addEventListener("click", function (e) {
-    var a = e.target.closest && e.target.closest(".mag-all");
-    if (!a) return;
-    var href = a.getAttribute("href") || "magazine.html";
+  /* ---------- logo: scroll home instead of reloading / jumping ---------- */
+  var home = document.getElementById('brandHome');
+  if (home) home.addEventListener('click', function (e) {
+    /* never reload the store when the user taps the logo — just glide to the top */
     e.preventDefault();
-    if (location.protocol === "file:") { open(false); return; }  /* fetch is blocked on file:// */
-    fetch(href, { method: "HEAD" }).then(function (r) {
-      if (r && r.ok) location.href = href; else open(true);
-    }).catch(function () { open(true); });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (history.replaceState) history.replaceState(null, '', location.pathname);
   });
 
-  if (location.hash === "#all-articles") open(false);
+  /* ---------- contact form ---------- */
+  var cf = document.getElementById('contactForm');
+  if (cf) cf.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var fa = document.documentElement.lang === 'fa';
+    var ok = cf.querySelector('[name=name]').value.trim() &&
+             cf.querySelector('[name=contact]').value.trim() &&
+             cf.querySelector('[name=msg]').value.trim();
+    var t = document.getElementById('toast');
+    function say(msg) {
+      if (!t) return;
+      t.textContent = msg; t.classList.add('on');
+      clearTimeout(t.__id);
+      t.__id = setTimeout(function () { t.classList.remove('on'); }, 2600);
+    }
+    if (!ok) { say(fa ? 'نام، راه تماس و پیام را پر کنید.' : 'Fill in name, contact and message.'); return; }
+    cf.reset();
+    say(fa ? 'پیام شما ثبت شد.' : 'Message sent.');
+  });
+
+  /* ---------- brand filter ---------- */
+  function checkedBrands() {
+    return Array.prototype.map.call(document.querySelectorAll('.fbrand:checked'), function (x) { return x.value; });
+  }
+  window.__brands = checkedBrands;
+  document.querySelectorAll('.fbrand').forEach(function (cb) {
+    cb.addEventListener('change', function () { if (window.__apply) window.__apply(); });
+  });
 })();
 </script>
 
+<script>
+/* accurate filter counts (brands + categories) taken from the cards themselves */
+(function () {
+  function bump() {
+    var cards = [].slice.call(document.querySelectorAll('.pcard'));
+    document.querySelectorAll('.fgroup').forEach(function (g) {
+      var h = g.querySelector('h5'); if (!h) return;
+      var kind = (h.textContent || '').trim().toLowerCase();
+      if (kind === 'brand' || kind === 'برند') {
+        g.querySelectorAll('label').forEach(function (lb) {
+          var nameEl = lb.querySelector('span'); if (!nameEl) return;
+          var name = nameEl.textContent.trim().toLowerCase();
+          var n = cards.filter(function (c) {
+            var b = c.querySelector('.pbrand');
+            return b && b.textContent.trim().toLowerCase() === name;
+          }).length;
+          var cnt = lb.querySelector('.cnt'); if (cnt) cnt.textContent = n;
+        });
+      } else {
+        g.querySelectorAll('label input.fcat').forEach(function (cb) {
+          var n = cards.filter(function (c) { return c.dataset.cat === cb.value; }).length;
+          var cnt = cb.parentNode.querySelector('.cnt'); if (cnt) cnt.textContent = n;
+        });
+      }
+    });
+  }
+  document.addEventListener('DOMContentLoaded', function () { bump(); setTimeout(bump, 400); });
+})();
+</script>
+
+<!-- about / contact modal -->
+<div class="im" id="infoModal" hidden>
+  <div class="im-box" role="dialog" aria-modal="true">
+    <button class="im-x" type="button" aria-label="Close">✕</button>
+    <div class="im-body" id="infoBody"></div>
+  </div>
+</div>
+<script>
+(function () {
+  var modal = document.getElementById('infoModal');
+  if (!modal) return;
+  var body = document.getElementById('infoBody');
+  var lastFocus = null;
+
+  function open(kind) {
+    var src = document.getElementById(kind);
+    if (!src) return;
+    var wrap = src.querySelector(kind === 'about' ? '.ab-wrap' : '.ct-wrap') || src;
+    var clone = wrap.cloneNode(true);
+    clone.removeAttribute('id');
+    [].forEach.call(clone.querySelectorAll('[id]'), function (n) { n.removeAttribute('id'); });
+    /* inside the dialog there is no scroll-reveal observer — show everything immediately */
+    [].forEach.call(clone.querySelectorAll('.rev'), function (n) { n.classList.remove('rev'); });
+    clone.classList.remove('rev');
+    body.innerHTML = '';
+    clone.classList.add('im-inner');
+    body.appendChild(clone);
+
+    var f = body.querySelector('form');
+    if (f) {
+      f.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var fa = document.documentElement.lang === 'fa';
+        var ok = ['name', 'contact', 'msg'].every(function (k) {
+          var el = f.querySelector('[name=' + k + ']'); return el && el.value.trim();
+        });
+        var note = f.querySelector('.im-note');
+        if (!note) { note = document.createElement('p'); note.className = 'im-note'; f.appendChild(note); }
+        note.className = 'im-note ' + (ok ? 'ok' : 'bad');
+        note.textContent = ok
+          ? (fa ? 'پیام شما ثبت شد.' : 'Message sent.')
+          : (fa ? 'نام، راه تماس و متن پیام را کامل کنید.' : 'Please fill in name, contact and message.');
+        if (ok) f.reset();
+      });
+    }
+    modal.hidden = false;
+    document.documentElement.classList.add('im-open');
+    lastFocus = document.activeElement;
+    var x = modal.querySelector('.im-x'); if (x) x.focus();
+  }
+  function close() {
+    modal.hidden = true;
+    document.documentElement.classList.remove('im-open');
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest ? e.target.closest('[data-info]') : null;
+    if (t) { e.preventDefault(); open(t.getAttribute('data-info')); return; }
+    if (e.target.closest && e.target.closest('.im-x')) { close(); return; }
+    if (e.target === modal) close();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !modal.hidden) close();
+  });
+})();
+</script>
+
+<script>
+/* Returning from magazine.html: a tap on the old "Shop" button can land on the
+   same spot of the new page (the cart button) and open the drawer by itself.
+   Swallow trusted clicks for the first 500 ms after load / bfcache restore. */
+(function () {
+  var boot = Date.now();
+  window.addEventListener('pageshow', function () { boot = Date.now(); });
+  document.addEventListener('click', function (e) {
+    if (e.isTrusted && Date.now() - boot < 500) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>

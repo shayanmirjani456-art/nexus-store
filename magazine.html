@@ -5,7 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NEXUS MAG — the hardware magazine</title>
 <meta name="description" content="NEXUS MAG: hardware deep dives, thermals, memory timing and build guides from the people who assemble the machines.">
-<link rel="icon" href="assets/logo-nexus.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=5">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png?v=5">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png?v=5">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=5">
 <link rel="stylesheet" href="assets/fonts.css?v=1">
 <link rel="preload" as="image" href="assets/gpu-cut.webp">
 <style>
@@ -50,6 +53,7 @@ html[data-mode="dark"] .mhead{ background:rgba(8,15,28,.78); }
 .logo-mark svg{ width:38px; height:38px; display:block; }
 .logo-word{ font-size:20px; font-weight:800; letter-spacing:.06em; color:var(--ink); }
 .logo-word span{ color:var(--brand); }
+.logo-img{ height:36px; width:auto; display:block; }
 
 .nav{ display:flex; gap:22px; margin-inline-start:14px; font-size:14px; font-weight:600; }
 .nav a{ color:var(--muted); padding:6px 0; position:relative; }
@@ -310,6 +314,7 @@ html[dir="rtl"] .ticker-track{ animation-name:slideR; }
 @media (max-width:720px){
   .wrap{ padding:0 18px; }
   .mhead .wrap{ height:60px; }
+  .logo-img{ height:27px; }
   .nav{ display:none; }
   .grid{ grid-template-columns:1fr; }
   .mast{ padding:38px 0 8px; }
@@ -321,12 +326,14 @@ html[dir="rtl"] .ticker-track{ animation-name:slideR; }
 }
 /* very small phones (320–380px): keep the mast head inside the viewport */
 @media (max-width:380px){
-  .wrap{ padding:0 12px; }
-  .mhead .wrap{ gap:10px; }
+  .wrap{ padding:0 10px; }
+  .mhead .wrap{ gap:8px; }
+  .tools{ gap:4px; }
   .logo{ gap:6px; }
   .logo-mark{ width:32px; height:32px; }
   .logo-mark svg{ width:32px; height:32px; }
   .logo-word{ font-size:17px; letter-spacing:-.03em; }
+  .logo-img{ height:21px; }
   .tools{ gap:5px; }
   .tbtn{ font-size:12px; padding:0 10px 0 8px; height:34px; }
   .tbtn.primary{ padding:0 10px; }
@@ -383,12 +390,13 @@ html[data-mode="dark"] .tsw-moon{ opacity:1; color:#9fc6ff; }
 <header class="mhead">
   <div class="wrap">
     <a class="logo" href="index.html" aria-label="NEXUS home">
-      <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><defs><linearGradient id="nxg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3d9bff"/><stop offset=".55" stop-color="#0b63ce"/><stop offset="1" stop-color="#083f86"/></linearGradient></defs><path d="M24 3.2 42.4 13.6v20.8L24 44.8 5.6 34.4V13.6z" fill="url(#nxg)"/><path d="M17 33.5V15l14 18V15" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="34.5" cy="12.4" r="3.1" fill="#badcff"/></svg></span>
-      <span class="logo-word">NE<span>XUS</span></span>
+      <img class="logo-img" src="assets/logo-lockup.webp?v=2" alt="NEXUS" width="928" height="200" decoding="async">
     </a>
     <nav class="nav">
       <a href="index.html" data-fa="فروشگاه">Store</a>
-      <a href="magazine.html" class="on" data-fa="مجله">Magazine</a>
+      <a href="magazine.html" data-fa="مجله">Magazine</a>
+      <a href="articles.html" data-fa="مقاله‌ها">Articles</a>
+      <a href="news.html" data-fa="خبرها">News</a>
       <a href="index.html#support" data-fa="پشتیبانی">Support</a>
     </nav>
     <div class="tools">
@@ -513,7 +521,7 @@ html[data-mode="dark"] .tsw-moon{ opacity:1; color:#9fc6ff; }
         </div>
       </a>
 
-      <a class="wire-card" href="https://www.tomshardware.com/monitors/gaming-monitors" target="_blank" rel="noopener">
+      <a class="wire-card" href="brief.html?id=oled-500-lcd">
         <div class="wire-img"><img src="assets/oled.webp" alt="OLED monitor on a dark desk" loading="lazy"><span class="tag" data-fa="نمایشگر">DISPLAYS</span></div>
         <div class="wire-body">
           <div class="src"><i></i>TOM'S HARDWARE<span class="dot"></span><span data-fa="این هفته">This week</span></div>
@@ -523,7 +531,7 @@ html[data-mode="dark"] .tsw-moon{ opacity:1; color:#9fc6ff; }
         </div>
       </a>
 
-      <a class="wire-card" href="https://www.tomshardware.com/peripherals/keyboards" target="_blank" rel="noopener">
+      <a class="wire-card" href="brief.html?id=hall-effect">
         <div class="wire-img"><img src="assets/kb.webp" alt="RGB mechanical keyboard close-up" loading="lazy"><span class="tag" data-fa="جانبی">PERIPHERALS</span></div>
         <div class="wire-body">
           <div class="src"><i></i>TOM'S HARDWARE<span class="dot"></span><span data-fa="۳ روز پیش">3 days ago</span></div>
@@ -597,19 +605,19 @@ html[data-mode="dark"] .tsw-moon{ opacity:1; color:#9fc6ff; }
 
     <div class="briefs">
       <span class="briefs-h" data-fa="کوتاه از صنعت">In brief</span>
-      <a href="https://www.techpowerup.com/forums/threads/nvidia-reportedly-informed-aibs-about-geforce-rtx-50-series-super-gpu-delay.345141/" target="_blank" rel="noopener">
+      <a href="brief.html?id=nvidia-rtx50-shortage">
         <b data-fa="انویدیا کمبود RTX 50 را تا سال مالی ۲۰۲۷ تأیید کرد">Nvidia confirms RTX 50 shortages through fiscal 2027</b>
         <span>TechPowerUp</span>
       </a>
-      <a href="https://www.pcgamer.com/hardware/gaming-monitors/" target="_blank" rel="noopener">
+      <a href="brief.html?id=oled-panels-cheaper">
         <b data-fa="پنل OLED ارزان شد، نه مانیتور">OLED panels got cheaper, monitors did not</b>
         <span>PC Gamer</span>
       </a>
-      <a href="https://www.ign.com/articles/best-ps5-deals" target="_blank" rel="noopener">
+      <a href="brief.html?id=consoles-memory-tax">
         <b data-fa="کنسول‌ها هم طعمهٔ بحران حافظه شدند">Consoles caught the memory tax too</b>
         <span>IGN</span>
       </a>
-      <a href="https://www.tomshardware.com/pc-components/gpus/lowest-gpu-prices-tracking" target="_blank" rel="noopener">
+      <a href="brief.html?id=rx9070xt-599">
         <b data-fa="RX 9070 XT هنوز نزدیک قیمت رسمی ۵۹۹ دلار است">RX 9070 XT still sells near its $599 list</b>
         <span>Tom's Hardware</span>
       </a>
@@ -617,25 +625,23 @@ html[data-mode="dark"] .tsw-moon{ opacity:1; color:#9fc6ff; }
         <b data-fa="مدیر یک شرکت حافظه: کمبود ۲۰۲۷ بدتر می‌شود">A memory CEO warns the 2027 shortage is worse</b>
         <span data-fa="گزارش ما">Our report</span>
       </a>
-      <a href="https://finance.yahoo.com/technology/articles/memory-chip-ceo-warns-2027-163159125.html" target="_blank" rel="noopener">
+      <a href="brief.html?id=dram-revenue-369">
         <b data-fa="درآمد DRAM سال‌به‌سال ۳۶۹ درصد رشد کرد">DRAM revenue up 369% year over year</b>
         <span>Yahoo Finance</span>
       </a>
-          <a href="https://www.techpowerup.com/forums/threads/nvidia-reportedly-informed-aibs-about-geforce-rtx-50-series-super-gpu-delay.345141/" target="_blank" rel="noopener">
+          <a href="brief.html?id=nvidia-volume-tight">
         <b data-fa="انویدیا تولید RTX 50 را محدود نگه می‌دارد">Nvidia keeps RTX 50 volumes tight</b>
         <span>TechPowerUp</span>
       </a>
-      <a href="https://www.ign.com/articles/the-last-of-us" target="_blank" rel="noopener">
+      <a href="brief.html?id=tlou-season3">
         <b data-fa="سریال لست آو اس فصل سوم را می‌سازد">The Last of Us series is getting season three</b>
         <span>IGN</span>
       </a>
-      <a href="https://www.pcgamer.com/hardware/" target="_blank" rel="noopener">
+      <a href="brief.html?id=ram-prices-year-end">
         <b data-fa="قیمت رم تا پایان سال بالا می‌رود">Memory prices keep climbing into year-end</b>
         <span>PC Gamer</span>
       </a>
 </div>
-
-    <div class="wire-note" data-fa="هر گزارش با زبان خودمان نوشته شده و به منبع اصلی لینک می‌خورد.">Every report is written in our own words and links to the original source.</div>
 
     <section class="signal">
       <div class="signal-head">
@@ -660,7 +666,7 @@ html[data-mode="dark"] .tsw-moon{ opacity:1; color:#9fc6ff; }
 
     <footer class="foot">
       <div class="wrap">
-        <span data-fa="© ۲۰۲۶ نکسوس — تحریریهٔ مجله">© 2026 NEXUS — magazine desk</span>
+        <span data-fa="© 2026 تمامی حقوق برای فروشگاه نکسوس (NEXUS) محفوظ است.">© 2026 All rights reserved to NEXUS store.</span>
         <div class="links">
           <a href="index.html" data-fa="فروشگاه">Store</a>
           <a href="index.html#support" data-fa="پشتیبانی">Support</a>
@@ -716,6 +722,9 @@ html[data-mode="dark"] .tsw-moon{ opacity:1; color:#9fc6ff; }
   document.getElementById("modeBtn").addEventListener("click", function () {
     setMode(html.getAttribute("data-mode") === "dark" ? "light" : "dark");
   });
+  /* dark is the default for a first visit; only an explicit "light" choice is remembered */
+  try { setMode(localStorage.getItem(MKEY) === "light" ? "light" : "dark"); }
+  catch (e) { setMode("dark"); }
 
   /* category filter */
   var chips = [].slice.call(document.querySelectorAll(".chip"));
