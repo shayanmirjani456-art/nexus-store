@@ -2797,3 +2797,51 @@ html[data-mode="dark"] .ai-add:disabled{ opacity:.6; }
 /* 4 · gap between the tech-magazine block and the team card */
 .section.mag + .sponsor{ margin-top:64px; }
 @media (max-width:900px){ .section.mag + .sponsor{ margin-top:36px; } }
+
+/* ============================================================
+   owner review pass 3 · 2026-12-15
+   1. phones: real 3-row grid in the masthead (logo / actions,
+      search, quick pills) instead of flex-wrap scatter
+   2. stat numbers centred above their labels
+   3. dialog close button clears the heading on phones
+   ============================================================ */
+
+@media (max-width:720px){
+  .mast .wrap{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto;
+    grid-template-areas:
+      "logo   actions"
+      "search search"
+      "quick  quick";
+    align-items:center;
+    gap:8px 6px;
+    height:auto;
+    padding-top:10px;
+    padding-bottom:8px;
+    flex-wrap:nowrap;
+  }
+  .mast .logo{ grid-area:logo; justify-self:start; min-width:0; }
+  .mast .logo-img{ height:26px; width:auto; max-width:100%; }
+  .mast .mast-actions{
+    grid-area:actions;
+    display:flex;
+    align-items:center;
+    gap:0;
+    justify-self:end;
+    margin-inline-start:0;
+  }
+  .mast .mast-actions .mact{ padding:0 5px; min-width:34px; }
+  .mast .search{ grid-area:search; width:100%; max-width:none; min-width:0; }
+  .mquick{ grid-area:quick; width:100%; padding:2px 0 0; }
+}
+
+@media (max-width:820px){
+  .ab-facts li,.sp-stats li{ align-items:center; text-align:center; }
+  .sp-stats b{ white-space:nowrap; }
+}
+
+@media (max-width:720px){
+  .im-inner{ padding:48px 16px 18px; }
+  .im-x{ top:8px; inset-inline-end:10px; }
+}

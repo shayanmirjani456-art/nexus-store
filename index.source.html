@@ -798,9 +798,9 @@
           <p>Twelve engineers, one bench. Every machine is assembled, cable-managed and burnt in for 48 hours
              before it leaves Rotterdam — by someone whose name is on the work order.</p>
           <ul class="sp-stats">
-            <li><b>12</b><span>engineers</span></li>
-            <li><b>48h</b><span>burn-in</span></li>
-            <li><b>5yr</b><span>warranty</span></li>
+            <li><b data-en="12" data-fa="۱۲">12</b><span>engineers</span></li>
+            <li><b data-en="48h" data-fa="۴۸ ساعت">48h</b><span>burn-in</span></li>
+            <li><b data-en="5yr" data-fa="۵ سال">5yr</b><span>warranty</span></li>
           </ul>
           <a class="sp-cta" href="#support">Talk to the team →</a>
         </div>
@@ -821,9 +821,9 @@
           <p>No renders, no stock footage. Parts staged, cables routed, first boot logged — straight
              off the Rotterdam bench, by the engineers whose names go on the work order.</p>
           <ul class="sp-stats">
-            <li><b>48h</b><span>on the bench</span></li>
-            <li><b>12</b><span>engineers</span></li>
-            <li><b>0</b><span>stock clips</span></li>
+            <li><b data-en="48h" data-fa="۴۸ ساعت">48h</b><span>on the bench</span></li>
+            <li><b data-en="12" data-fa="۱۲">12</b><span>engineers</span></li>
+            <li><b data-en="0" data-fa="۰">0</b><span>stock clips</span></li>
           </ul>
           <button class="sp-cta sp-cta--play" type="button" data-play>Play with sound ♪</button>
         </div>
@@ -841,9 +841,9 @@
           <p>Join the customer club and every order pays you back — points on hardware, bonuses on
              reviews, and a tier that unlocks earlier drops and free shipping.</p>
           <ul class="sp-stats">
-            <li><b>1:1</b><span>point per $1</span></li>
-            <li><b>4</b><span>tiers</span></li>
-            <li><b>Free</b><span>shipping at Silver</span></li>
+            <li><b data-en="1:1" data-fa="۱:۱">1:1</b><span>point per $1</span></li>
+            <li><b data-en="4" data-fa="۴">4</b><span>tiers</span></li>
+            <li><b data-en="Free" data-fa="رایگان">Free</b><span>shipping at Silver</span></li>
           </ul>
           <button class="sp-cta" type="button" data-join>Join the club →</button>
         </div>
@@ -861,9 +861,9 @@
              for day one, drivers locked and benchmarked, with GTA V and Red Dead Redemption 2 installed and
              tuned before it ships. When VI lands, your box is already waiting.</p>
           <ul class="sp-stats">
-            <li><b>2</b><span>games installed</span></li>
-            <li><b>4h</b><span>setup &amp; tuning</span></li>
-            <li><b>Free</b><span>lifetime support</span></li>
+            <li><b data-en="2" data-fa="۲">2</b><span>games installed</span></li>
+            <li><b data-en="4h" data-fa="۴ ساعت">4h</b><span>setup &amp; tuning</span></li>
+            <li><b data-en="Free" data-fa="رایگان">Free</b><span>lifetime support</span></li>
           </ul>
           <button class="sp-cta" type="button" data-call>Book a build →</button>
         </div>
@@ -1079,7 +1079,7 @@
     if (t.dataset.del !== undefined) { cart.splice(+t.dataset.del, 1); renderCart(); }
   });
 
-  function openCart() { $("#drawer").classList.add("on"); $("#scrim").classList.add("on"); $("#drawer").setAttribute("aria-hidden", "false"); }
+  function openCart() { if (window.__nxGesture && !window.__nxGesture()) return; $("#drawer").classList.add("on"); $("#scrim").classList.add("on"); $("#drawer").setAttribute("aria-hidden", "false"); }
   function closeCart() { $("#drawer").classList.remove("on"); $("#scrim").classList.remove("on"); $("#drawer").setAttribute("aria-hidden", "true"); }
   $("#cartBtn").addEventListener("click", openCart);
   $("#dclose").addEventListener("click", closeCart);
@@ -3268,14 +3268,20 @@
    same spot of the new page (the cart button) and open the drawer by itself.
    Swallow trusted clicks for the first 500 ms after load / bfcache restore. */
 (function () {
-  var boot = Date.now();
-  window.addEventListener('pageshow', function () { boot = Date.now(); });
+  var lastDown = 0, boot = Date.now();
+  function mark() { lastDown = Date.now(); }
+  ['pointerdown', 'touchstart', 'mousedown', 'keydown'].forEach(function (t) {
+    document.addEventListener(t, mark, true);
+  });
+  window.addEventListener('pageshow', function () { lastDown = 0; boot = Date.now(); });
   document.addEventListener('click', function (e) {
-    if (e.isTrusted && Date.now() - boot < 500) {
-      e.preventDefault();
-      e.stopPropagation();
-    }
+    if (!e.isTrusted) return;
+    var justLoaded = Date.now() - boot < 2500;
+    var userStarted = lastDown && (Date.now() - lastDown) < 1200;
+    if (justLoaded && !userStarted) { e.preventDefault(); e.stopPropagation(); }
   }, true);
+  /* second layer: the drawer never opens without a real gesture on this page */
+  window.__nxGesture = function () { return !!lastDown && (Date.now() - lastDown) < 1200; };
 })();
 </script>
 
