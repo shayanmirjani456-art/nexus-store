@@ -2845,3 +2845,70 @@ html[data-mode="dark"] .ai-add:disabled{ opacity:.6; }
   .im-inner{ padding:48px 16px 18px; }
   .im-x{ top:8px; inset-inline-end:10px; }
 }
+
+/* ============================================================
+   owner review pass 4 · 2026-12-15
+   1. sliding panels can never be seen while they flip sides
+      (an RTL switch used to drag the cart across the screen)
+   2. phones: cleaner 3-row masthead with breathing room
+   ============================================================ */
+
+/* the closed drawer is invisible as well as off-canvas: a direction change
+   can no longer animate it across the viewport */
+.drawer{
+  visibility:hidden;
+  transition:transform .28s cubic-bezier(.4,0,.2,1), visibility 0s linear .28s;
+}
+.drawer.on{
+  visibility:visible;
+  transition:transform .28s cubic-bezier(.4,0,.2,1), visibility 0s linear 0s;
+}
+.list-drawer{
+  visibility:hidden;
+  transition:transform .3s cubic-bezier(.4,0,.2,1), visibility 0s linear .3s;
+}
+.list-drawer.on{
+  visibility:visible;
+  transition:transform .3s cubic-bezier(.4,0,.2,1), visibility 0s linear 0s;
+}
+html.ui-booting .drawer,
+html.ui-booting .list-drawer,
+html.ui-booting .scrim,
+html.ui-booting .im,
+html.ui-booting .sug,
+html.lang-switching .drawer,
+html.lang-switching .list-drawer,
+html.lang-switching .scrim{ transition:none !important; }
+
+/* phones: logo + theme/language on top, search + cart/lists/account below,
+   the quick pills last — every row on its own grid line */
+@media (max-width:720px){
+  .mast .wrap{
+    display:grid;
+    grid-template-columns:1fr 1fr 1fr auto auto auto;
+    grid-template-areas:
+      "logo  logo  logo  .     mode  lang"
+      "srch  srch  srch  cart  lists acct"
+      "quick quick quick quick quick quick";
+    align-items:center;
+    gap:9px 6px;
+    height:auto;
+    padding-top:10px;
+    padding-bottom:9px;
+    flex-wrap:nowrap;
+  }
+  .mast .logo{ grid-area:logo; justify-self:start; min-width:0; }
+  .mast .logo-img{ height:24px; width:auto; max-width:100%; }
+  .mast .mast-actions{ display:contents; }
+  .mast .mast-actions #modeBtn{ grid-area:mode; justify-self:end; }
+  .mast .mast-actions #langBtn{ grid-area:lang; justify-self:end; }
+  .mast .mast-actions #cartBtn{ grid-area:cart; justify-self:end; }
+  .mast .mast-actions #listsBtn{ grid-area:lists; justify-self:end; }
+  .mast .mast-actions #acctBtn{ grid-area:acct; justify-self:end; }
+  .mast .mast-actions .mact{ padding:0 4px; min-width:32px; }
+  .mast .mast-actions .mact b{ display:none; }
+  .mast .mast-actions .mact svg{ width:20px; height:20px; }
+  .mast .lang-btn{ padding:0 8px; }
+  .mast .search{ grid-area:srch; width:100%; max-width:none; min-width:0; }
+  .mquick{ grid-area:quick; width:100%; padding:2px 0 0; }
+}

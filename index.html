@@ -1,6 +1,23 @@
 <!doctype html>
 <html lang="en" data-mode="dark">
 <head>
+<script>
+/* apply the saved language + theme BEFORE the first paint.
+   setting dir="rtl" after load made the cart / list drawers animate
+   right across the screen on every refresh. */
+(function () {
+  var d = document.documentElement;
+  try {
+    var l = localStorage.getItem("nexus-lang");
+    if (l === "fa") { d.lang = "fa"; d.dir = "rtl"; }
+    else if (l === "en") { d.lang = "en"; d.dir = "ltr"; }
+    var m = localStorage.getItem("nexus-mode");
+    if (m === "light") d.removeAttribute("data-mode"); else d.setAttribute("data-mode", "dark");
+  } catch (e) {}
+  d.classList.add("ui-booting");
+})();
+</script>
+
 <meta charset="utf-8">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=5">
 <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png?v=5">
@@ -3297,6 +3314,17 @@
     if (!btn) { btn = document.querySelector('[data-info="' + (a.getAttribute('href') === '#contact' ? 'contact' : 'about') + '"]'); }
     if (btn) btn.click();
   });
+})();
+</script>
+<script>
+/* release the boot guard once the first frame is on screen */
+(function () {
+  var d = document.documentElement;
+  function ready() {
+    d.classList.remove("ui-booting");
+    d.classList.add("ui-ready");
+  }
+  requestAnimationFrame(function () { setTimeout(ready, 60); });
 })();
 </script>
 </body>
