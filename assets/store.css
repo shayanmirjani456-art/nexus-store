@@ -3034,3 +3034,51 @@ html.lang-switching .scrim{ transition:none !important; }
   .mast .search{ grid-area:srch; width:100%; max-width:none; min-width:0; }
   .mquick{ grid-area:quick; width:100%; }
 }
+
+/* ============================================================
+   owner review pass 8 · 2026-12-15
+   phones: force the whole icon strip onto one optical line —
+   every control gets the same box height and is centred inside
+   it, so nothing sits lower than its neighbour any more.
+   ============================================================ */
+
+@media (max-width:720px){
+  .mast .mast-actions{
+    display:flex !important;
+    flex-flow:row nowrap !important;
+    align-items:center !important;
+    justify-content:flex-end !important;
+    gap:4px !important;
+    height:36px;
+  }
+  .mast .mast-actions > .mact,
+  .mast .mast-actions > .lang-btn,
+  .mast .mast-actions > .theme-sw{
+    flex:0 0 auto !important;
+    box-sizing:border-box !important;
+    height:34px !important;
+    min-height:34px !important;
+    max-height:34px !important;
+    margin:0 !important;
+    padding:0 4px !important;
+    display:inline-flex !important;
+    flex-direction:row !important;
+    align-items:center !important;
+    justify-content:center !important;
+    align-self:center !important;
+    line-height:1 !important;
+    vertical-align:middle !important;
+  }
+  .mast .mast-actions .mact b{ display:none !important; }
+  .mast .mast-actions .mact svg{
+    display:block !important;
+    width:20px !important;
+    height:20px !important;
+    margin:0 !important;
+    flex:0 0 auto;
+  }
+  .mast .mast-actions #langBtn{ min-width:46px !important; border-radius:999px !important; font-size:11px !important; }
+  .mast .mast-actions .theme-sw{ padding:0 !important; }
+  .mast .mast-actions .tsw{ width:50px !important; height:26px !important; }
+  .mast .mast-actions .tsw-knob{ height:20px !important; width:20px !important; }
+}
