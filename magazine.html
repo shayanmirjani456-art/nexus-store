@@ -403,7 +403,7 @@ html[data-mode="dark"] .tsw-moon{ opacity:1; color:#9fc6ff; }
     <div class="tools">
       <button class="tbtn" id="langBtn" type="button" aria-label="Switch language">
         <span class="flag flag-ir" id="langFlag"></span>
-        <b id="langLbl">EN</b>
+        <b id="langLbl">فا</b>
       </button>
       <button class="tbtn theme-sw" id="modeBtn" type="button" aria-label="Switch to dark mode"><span class="tsw" aria-hidden="true">
   <svg class="tsw-sun" viewBox="0 0 24 24" width="15" height="15"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><g stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6"/></g></svg>
@@ -697,9 +697,9 @@ html[data-mode="dark"] .tsw-moon{ opacity:1; color:#9fc6ff; }
       el.placeholder = fa ? el.dataset.faPh : el.dataset.enPh;
     });
     var lbl = document.getElementById("langLbl");
-    if (lbl) lbl.textContent = fa ? "فا" : "EN";
+    if (lbl) lbl.textContent = fa ? "EN" : "فا";
     var fl = document.getElementById("langFlag");
-    if (fl) fl.className = "flag " + (fa ? "flag-ir" : "flag-gb");
+    if (fl) fl.className = "flag " + (fa ? "flag-gb" : "flag-ir");
     var mlbl = document.getElementById("modeLbl");
     if (mlbl) {
       var dark = html.getAttribute("data-mode") === "dark";
