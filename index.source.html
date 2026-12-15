@@ -29,7 +29,7 @@
 <link rel="preload" href="assets/fonts/inter-var-lat.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/estedad-400-ar.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts.css?v=1">
-<link rel="stylesheet" href="assets/store.css?v=23">
+<link rel="stylesheet" href="assets/store.css?v=24">
 </head>
 <body>
 
@@ -336,14 +336,14 @@
         </div>
         <div class="fgroup">
           <h5>Customer rating</h5>
-          <label><input type="checkbox"><span>4★ &amp; up</span><span class="cnt">8</span></label>
-          <label><input type="checkbox"><span>3★ &amp; up</span><span class="cnt">10</span></label>
-        </div>
-        <div class="fgroup">
-          <h5>Shipping</h5>
-          <label><input type="checkbox"><span>Free shipping</span><span class="cnt">9</span></label>
-          <label><input type="checkbox"><span>In stock</span><span class="cnt">10</span></label>
-        </div>
+           <label><input type="checkbox" class="frate" value="4"><span>4★ &amp; up</span><span class="cnt">26</span></label>
+           <label><input type="checkbox" class="frate" value="3"><span>3★ &amp; up</span><span class="cnt">26</span></label>
+         </div>
+         <div class="fgroup">
+           <h5>Shipping</h5>
+           <label><input type="checkbox" class="fship" value="free"><span>Free shipping</span><span class="cnt">22</span></label>
+           <label><input type="checkbox" class="fship" value="stock"><span>In stock</span><span class="cnt">26</span></label>
+         </div>
       </aside>
 
       <!-- products -->
@@ -1139,7 +1139,7 @@
   });
 
   /* ---------- filter + sort ---------- */
-  var state = { cat: "all", q: "", min: null, max: null, sort: "pop" };
+  var state = { cat: "all", q: "", min: null, max: null, sort: "pop", rate: 0, ship: [] };
 
   /* the five shelf groups — chips and the top nav filter by group, the sidebar by sub-category */
   var GROUPS = {
@@ -1150,6 +1150,8 @@
     systems:  ["pc", "laptop", "ws", "mini"]
   };
   function inCat(card, cat) {
+    var multi = state.cats || [];
+    if (multi.length) return multi.indexOf(card.dataset.cat) > -1;
     if (cat === "all" || !cat) return true;
     if (cat.indexOf("grp:") === 0) {
       var g = GROUPS[cat.slice(4)];
@@ -1224,6 +1226,17 @@
       return alts.some(function (t) { return hay.indexOf(t) > -1; });
     });
   }
+  function shipOk(c) {
+    var want = state.ship || [];
+    if (!want.length) return true;
+    var el = c.querySelector(".pship");
+    var txt = el ? el.textContent.toLowerCase() : "";
+    return want.every(function (w) {
+      if (w === "free") return /free|رایگان|مجانی/i.test(txt);
+      if (w === "stock") return true;            /* every listing is in stock */
+      return true;
+    });
+  }
   function brandOk(c) {
     var want = window.__brands ? window.__brands() : [];
     if (!want.length) return true;
@@ -1242,7 +1255,9 @@
       var okMax = state.max === null || price <= state.max;
       var okQ = matchesQuery(c, tokens);
       var okB = brandOk(c);
-      var show = okCat && okMin && okMax && okQ && okB;
+      var okRate = !state.rate || parseFloat(c.dataset.rate || 0) >= state.rate;
+      var okShip = shipOk(c);
+      var show = okCat && okMin && okMax && okQ && okB && okRate && okShip;
       c.style.display = show ? "" : "none";
       if (show) shown++;
     });
@@ -1267,9 +1282,14 @@
       grid.parentNode.insertBefore(empty, grid.nextSibling);
       empty.addEventListener("click", function (e) {
         if (!e.target.closest(".btn-clear")) return;
-        state.q = ""; state.cat = "all"; state.min = null; state.max = null;
-        var si = document.getElementById("searchIn"); if (si) si.value = "";
-        var sc = document.getElementById("searchCat"); if (sc) sc.value = "all";
+         state.q = ""; state.cat = "all"; state.cats = []; state.min = null; state.max = null;
+         state.rate = 0; state.ship = []; state.brand = [];
+         var si = document.getElementById("searchIn"); if (si) si.value = "";
+         var sc = document.getElementById("searchCat"); if (sc) sc.value = "all";
+         var mn = document.getElementById("pmin"); if (mn) mn.value = "";
+         var mx = document.getElementById("pmax"); if (mx) mx.value = "";
+         $$(".frate,.fship,.fbrand,.fcat").forEach(function (cb) { cb.checked = false; });
+         if (window.__brandsClear) window.__brandsClear();
         $$(".chip").forEach(function (c) { c.classList.toggle("on", c.dataset.f === "all"); });
         apply();
       });
@@ -1289,30 +1309,77 @@
     $$(".chip").forEach(function (x) { x.classList.remove("on"); });
     b.classList.add("on");
     state.cat = b.dataset.f;
+    state.cats = [];
     $$(".fcat").forEach(function (cb) { cb.checked = false; });
     apply();
   });
   $$(".fcat").forEach(function (cb) {
     cb.addEventListener("change", function () {
       var on = $$(".fcat:checked").map(function (x) { return x.value; });
+      state.cats = on.length > 1 ? on : [];
       state.cat = on.length === 1 ? on[0] : "all";
       $$(".chip").forEach(function (x) { x.classList.toggle("on", x.dataset.f === state.cat); });
-      if (on.length > 1) {
-        $$(".pcard").forEach(function (c) {
-          c.style.display = on.indexOf(c.dataset.cat) > -1 ? "" : "none";
-        });
-        var n = $$(".pcard").filter(function (c) { return c.style.display !== "none"; }).length;
-        $("#resCount").textContent = document.documentElement.lang === "fa" ? n + " نتیجه" : n + " results";
-      } else apply();
+      apply();
     });
   });
-  $("#applyPrice").addEventListener("click", function () {
+  /* ---------- rating ---------- */
+  $$(".frate").forEach(function (cb) {
+    cb.addEventListener("change", function () {
+      var on = $$(".frate:checked").map(function (x) { return +x.value; });
+      state.rate = on.length ? Math.min.apply(null, on) : 0;
+      apply();
+    });
+  });
+  /* ---------- shipping ---------- */
+  $$(".fship").forEach(function (cb) {
+    cb.addEventListener("change", function () {
+      state.ship = $$(".fship:checked").map(function (x) { return x.value; });
+      apply();
+    });
+  });
+  /* ---------- price ---------- */
+  function readPrice() {
     var a = $("#pmin").value, b = $("#pmax").value;
-    state.min = a === "" ? null : parseFloat(a);
-    state.max = b === "" ? null : parseFloat(b);
+    var lo = a === "" ? null : parseFloat(a);
+    var hi = b === "" ? null : parseFloat(b);
+    if (lo !== null && hi !== null && lo > hi) { var t = lo; lo = hi; hi = t; }
+    state.min = isNaN(lo) ? null : lo;
+    state.max = isNaN(hi) ? null : hi;
     apply();
+  }
+  $("#applyPrice").addEventListener("click", readPrice);
+  ["pmin", "pmax"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); readPrice(); } });
+    el.addEventListener("change", readPrice);
   });
   $("#sortSel").addEventListener("change", function (e) { state.sort = e.target.value; apply(); });
+
+  /* ---------- real counts beside the rating / shipping filters ---------- */
+  (function () {
+    var cards = $$(".pcard");
+    function paint(sel, n) {
+      $$(sel).forEach(function (cb) {
+        var wrap = cb.closest("label");
+        var cnt = wrap ? wrap.querySelector(".cnt") : null;
+        if (cnt) cnt.textContent = n;
+      });
+    }
+    $$(".frate").forEach(function (cb) {
+      var min = +cb.value;
+      var n = cards.filter(function (c) { return parseFloat(c.dataset.rate || 0) >= min; }).length;
+      paint('[value="' + cb.value + '"].frate', n);
+    });
+    $$(".fship").forEach(function (cb) {
+      var n = cards.filter(function (c) {
+        var el = c.querySelector(".pship");
+        var txt = el ? el.textContent.toLowerCase() : "";
+        return cb.value === "free" ? /free|رایگان|مجانی/i.test(txt) : true;
+      }).length;
+      paint('[value="' + cb.value + '"].fship', n);
+    });
+  })();
 
   /* ---------- search ---------- */
   function runSearch() {
@@ -3177,6 +3244,9 @@
     return Array.prototype.map.call(document.querySelectorAll('.fbrand:checked'), function (x) { return x.value; });
   }
   window.__brands = checkedBrands;
+  window.__brandsClear = function () {
+    document.querySelectorAll('.fbrand').forEach(function (cb) { cb.checked = false; });
+  };
   document.querySelectorAll('.fbrand').forEach(function (cb) {
     cb.addEventListener('change', function () { if (window.__apply) window.__apply(); });
   });

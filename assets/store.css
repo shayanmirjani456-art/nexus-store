@@ -3082,3 +3082,16 @@ html.lang-switching .scrim{ transition:none !important; }
   .mast .mast-actions .tsw{ width:50px !important; height:26px !important; }
   .mast .mast-actions .tsw-knob{ height:20px !important; width:20px !important; }
 }
+
+/* ---------- review pass: stats centring + contact form containment ---------- */
+/* about dialog: each stat column is centred so the number sits exactly over its label */
+.ab-facts li{ align-items:center; text-align:center; }
+.ab-facts b{ display:block; }
+/* the message field must never spill outside the form card (any engine / zoom) */
+.ct-wrap,.ct-wrap>*,.im-inner,.ct-form,.ct-form label{ min-width:0; }
+.ct-form{ max-width:100%; }
+.ct-form input,.ct-form textarea{
+  display:block; width:100%; max-width:100%; min-width:0;
+  box-sizing:border-box;
+}
+.ct-form textarea{ resize:vertical; }
