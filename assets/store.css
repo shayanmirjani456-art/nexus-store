@@ -1729,7 +1729,7 @@ html[data-mode="dark"] .mag-meta{ color:#8496aa; }
   font-size:10px; font-weight:800; color:#fff;
   background:#0c1a2c; border:1px solid rgba(95,176,255,.45); overflow:hidden;
 }
-.mag-av img{ width:70%; height:70%; object-fit:contain; display:block; }
+.mag-av img{ width:100%; height:100%; object-fit:contain; display:block; }
 
 /* side list */
 .mag-list{ display:grid; gap:12px; }
