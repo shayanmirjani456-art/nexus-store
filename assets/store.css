@@ -3102,14 +3102,14 @@ html.lang-switching .scrim{ transition:none !important; }
 @media (max-width: 820px){
   .mast .mast-actions .tsw{ width:52px !important; height:28px !important; }
   .mast .mast-actions .tsw-knob{
-    width:22px !important; height:22px !important; top:3px !important; left:3px !important;
+    width:22px !important; height:22px !important; top:2px !important; left:3px !important;
     transform:none !important;
     transition:left .35s cubic-bezier(.34,1.56,.64,1), background .4s, box-shadow .4s !important;
   }
   html[data-mode="dark"] .mast .mast-actions .tsw-knob{ left:27px !important; transform:none !important; }
   .mast .mast-actions .tsw .tsw-sun,
   .mast .mast-actions .tsw .tsw-moon{
-    width:22px !important; height:22px !important; top:3px !important;
+    width:22px !important; height:22px !important; top:2px !important;
   }
   .mast .mast-actions .tsw .tsw-sun{ left:3px !important; }
   .mast .mast-actions .tsw .tsw-moon{ left:27px !important; }
