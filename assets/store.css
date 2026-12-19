@@ -3116,3 +3116,17 @@ html.lang-switching .scrim{ transition:none !important; }
   .mast .mast-actions .tsw .tsw-sun{ left:3px !important; }
   .mast .mast-actions .tsw .tsw-moon{ left:27px !important; }
 }
+
+/* ---------- father's day campaign banner ---------- */
+.fday{
+  display:block; margin:14px auto 16px; border-radius:16px; overflow:hidden; line-height:0;
+  /* the poster keeps its 5:3 ratio and is never cropped: cap it by height, then centre it */
+  width:min(100%, calc(58vh * 5 / 3));
+  box-shadow:0 22px 48px -34px rgba(0,0,0,.85);
+  transition:transform .18s ease, box-shadow .18s ease;
+}
+.fday img{ display:block; width:100%; height:auto; }
+.fday:hover{ transform:translateY(-1px); box-shadow:0 26px 56px -34px rgba(0,0,0,.9); }
+@media (max-width:820px){
+  .fday{ margin:10px auto 12px; border-radius:12px; width:100%; }
+}
