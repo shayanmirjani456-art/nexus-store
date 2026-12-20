@@ -3130,3 +3130,9 @@ html.lang-switching .scrim{ transition:none !important; }
 @media (max-width:820px){
   .fday{ margin:14px 0 12px; border-radius:12px; }
 }
+
+/* ---------- phones: the masthead keeps its height (fixes the "page jumps" on first scroll) ---------- */
+@media (max-width:720px){
+  .mast.compact .wrap{ height:auto !important; }
+  .mast.compact .logo{ transform:none !important; }
+}

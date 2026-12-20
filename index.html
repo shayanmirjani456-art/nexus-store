@@ -29,7 +29,7 @@
 <link rel="preload" href="assets/fonts/inter-var-lat.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/estedad-400-ar.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts.css?v=1">
-<link rel="stylesheet" href="assets/store.css?v=29">
+<link rel="stylesheet" href="assets/store.css?v=30">
 </head>
 <body>
 
@@ -2708,6 +2708,9 @@
   var mast = document.querySelector(".mast");
   if (mast) {
     var onScroll = function () {
+      /* phones: the 3-row masthead must keep its height, otherwise collapsing it
+         pulls the whole page up ~98px the moment you start scrolling */
+      if (window.innerWidth <= 720) { mast.classList.remove("compact"); return; }
       if (window.scrollY > 80) mast.classList.add("compact");
       else mast.classList.remove("compact");
     };

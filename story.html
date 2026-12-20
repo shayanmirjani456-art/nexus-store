@@ -61,7 +61,8 @@ html[data-mode="dark"] .hd{background:rgba(8,15,28,.8)}
 h1{margin:14px 0 0;font-size:clamp(30px,4.6vw,54px);line-height:1.08;letter-spacing:-.03em}
 .dek{margin:16px 0 0;font-size:clamp(16px,1.6vw,19px);color:var(--muted);max-width:60ch}
 .byline{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:22px 0 0;font-size:12.5px;color:var(--muted)}
-.byline .av{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#2b7bff,#8a5bff);display:grid;place-items:center;color:#fff;font-size:11px;font-weight:800}
+.byline .av{width:30px;height:30px;border-radius:50%;background:#0c1a2c;border:1px solid rgba(95,176,255,.45);display:grid;place-items:center;overflow:hidden}
+.byline .av img{width:100%;height:100%;object-fit:contain;display:block}
 .byline .dot{width:3px;height:3px;border-radius:50%;background:var(--muted)}
 .hero{margin:26px 0 0;border-radius:18px;overflow:hidden;background:#0b1220;aspect-ratio:16/9}
 .hero img{width:100%;height:100%;object-fit:cover}
@@ -127,7 +128,8 @@ html[dir="ltr"] .body > p:first-of-type::first-letter{
   border:1px solid var(--line); background:var(--card);
   display:flex; gap:14px; align-items:center;
 }
-.author-card .av{ width:44px; height:44px; border-radius:50%; background:linear-gradient(135deg,#2b7bff,#8a5bff); display:grid; place-items:center; color:#fff; font-weight:800; font-size:13px; flex:0 0 auto; }
+.author-card .av{ width:44px; height:44px; border-radius:50%; background:#0c1a2c; border:1px solid rgba(95,176,255,.45); display:grid; place-items:center; overflow:hidden; flex:0 0 auto; }
+  .author-card .av img{ width:100%; height:100%; object-fit:contain; display:block; }
 .author-card b{ display:block; font-size:14px; }
 .author-card span{ font-size:12.5px; color:var(--muted); }
 .share{ display:flex; gap:8px; margin:22px 0 0; flex-wrap:wrap; }
@@ -211,6 +213,185 @@ html[data-mode="dark"] .tsw-moon{ opacity:1; color:#9fc6ff; }
 </footer>
 <script>
 var S = {
+"dram-q4": {
+  img:"assets/ram.webp", credit:"DRAM modules — NEXUS lab",
+  cat:{en:"Memory",fa:"حافظه"},
+  title:{en:"DRAM contract prices climb another 10–15% in Q4 — and Samsung wants more",fa:"قیمت قرارداد DRAM در فصل چهارم ۱۰ تا ۱۵ درصد دیگر بالا رفت — و سامسونگ بیشتر می‌خواهد"},
+  dek:{en:"TrendForce sees conventional DRAM contract pricing rising again this quarter; Samsung is reportedly pushing for an extra 20% on top.",fa:"ترندفورس می‌گوید قیمت قرارداد DRAM معمولی این فصل هم بالا می‌رود؛ گفته می‌شود سامسونگ دنبال ۲۰ درصد بیشتر روی همان است."},
+  author:{en:"NEXUS Desk",fa:"تحریریهٔ نکسوس"}, initials:"NX",
+  date:{en:"Dec 7, 2026",fa:"۷ دسامبر ۲۰۲۶"}, read:{en:"3 min read",fa:"۳ دقیقه مطالعه"},
+  lede:{en:"There is no sign of a plateau. Contract prices for conventional DRAM are set to rise another 10–15% in the fourth quarter, and the largest supplier is reportedly asking for more than the market expects.",fa:"نشانه‌ای از تخت شدن قیمت‌ها نیست. قیمت قرارداد DRAM معمولی در فصل چهارم ۱۰ تا ۱۵ درصد دیگر بالا می‌رود و بزرگ‌ترین تولیدکننده ظاهراً بیشتر از انتظار بازار می‌خواهد."},
+  sections:[
+    {h:{en:"Why contract prices matter more than shelf prices",fa:"چرا قیمت قرارداد از قیمت قفسه مهم‌تر است"},
+     p:[{en:"A contract price is what a module maker pays for chips before assembly, so it lands on retail three to six weeks later. When it moves 10–15% in a quarter, every DDR5 kit and every pre-built PC re-prices with it.",fa:"قیمت قرارداد چیزی است که سازندهٔ ماژول پیش از اسمبل بابت تراشه‌ها می‌پردازد؛ پس سه تا شش هفته دیرتر به خرده‌فروشی می‌رسد. وقتی در یک فصل ۱۰ تا ۱۵ درصد جابه‌جا شود، هر کیت DDR5 و هر PC آماده با آن قیمت عوض می‌کند."}]},
+    {h:{en:"What we are doing about it",fa:"ما چه می‌کنیم"},
+     p:[{en:"We are holding prices on kits already in the Rotterdam warehouse and marking the rest to the new landed cost instead of hiding it. If you need 32GB, this is not a quarter to wait through two more hikes.",fa:"قیمت کیت‌هایی که همین حالا در انبار روتردام هستند را نگه داشته‌ایم و بقیه را با بهای تمام‌شدهٔ جدید علامت می‌زنیم، نه پنهان. اگر ۳۲ گیگابایت لازم داری، این فصل، فصلِ صبر کردن از دو افزایش دیگر نیست."}]}
+  ],
+  src:{label:"TrendForce Q4 memory forecast (via PC Server & Parts)", url:"https://pcserverandparts.com/news/ram-price-chart-2026/"},
+  related:["ddr5-430", "intel-2027", "old-pc"]
+},
+
+"ddr5-430": {
+  img:"assets/dc.webp", credit:"Server memory — Kingston",
+  cat:{en:"Memory",fa:"حافظه"},
+  title:{en:"A 32GB DDR5 kit now starts at $430",fa:"کیت ۳۲ گیگابایتی DDR5 حالا از ۴۳۰ دلار شروع می‌شود"},
+  dek:{en:"Price tracking puts the cheapest 32GB DDR5 kits at $430, with triple and sometimes quadruple increases across the range in a year.",fa:"ردیابی قیمت، ارزان‌ترین کیت‌های ۳۲ گیگابایتی DDR5 را ۴۳۰ دلار نشان می‌دهد؛ در یک سال، افزایش سه‌برابری و بعضاً چهاربرابری در کل بازه."},
+  author:{en:"NEXUS Desk",fa:"تحریریهٔ نکسوس"}, initials:"NX",
+  date:{en:"Dec 14, 2026",fa:"۱۴ دسامبر ۲۰۲۶"}, read:{en:"3 min read",fa:"۳ دقیقه مطالعه"},
+  lede:{en:"Tom's Hardware has been tracking DDR5 pricing across capacities all year. The finding is blunt: the entry price for a 32GB kit is now roughly what a whole mid-range platform cost not long ago.",fa:"تامز هاردور تمام سال قیمت DDR5 را در ظرفیت‌های مختلف رصد کرده. نتیجه صریح است: قیمت ورود یک کیت ۳۲ گیگابایتی حالا تقریباً برابر با هزینهٔ یک پلتفرم میان‌رده در گذشتهٔ نه‌چندان دور است."},
+  sections:[
+    {h:{en:"Capacity, not speed, is the expensive choice",fa:"ظرفیت گران است، نه سرعت"},
+     p:[{en:"The premium between 5600 and 6000 MT/s is small next to the premium between 16GB and 32GB. If the budget is fixed, buy capacity and accept the slower kit — you will feel the gigabytes long before you feel the megahertz.",fa:"اختلاف قیمت ۵۶۰۰ و ۶۰۰۰ مگاهرتز در برابر اختلاف ۱۶ و ۳۲ گیگابایت ناچیز است. اگر بودجه ثابت است، ظرفیت بخر و کیت کندتر را بپذیر — گیگابایت را خیلی زودتر از مگاهرتز حس می‌کنی."}]},
+    {h:{en:"Timing note",fa:"نکتهٔ زمان‌بندی"},
+     p:[{en:"Kits already in stock were bought at the old cost. Kits ordered after the next contract round will not be. That gap is the whole argument for buying before January.",fa:"کیت‌های موجود با بهای قبلی خریده شده‌اند؛ کیت‌هایی که بعد از دور بعدی قرارداد سفارش داده شوند، نه. همین فاصله، کل استدلال خرید پیش از ژانویه است."}]}
+  ],
+  src:{label:"Tom's Hardware — 2026 DDR5 price tracking", url:"https://www.tomshardware.com/gift-guides-seasonal-sales/the-lowest-priced-ram-in-2026-price-tracking-on-ddr5-and-ddr4-memory-of-all-capacities"},
+  related:["dram-q4", "old-pc", "ces-buy-wait"]
+},
+
+"intel-2027": {
+  img:"assets/intel.webp", credit:"Intel — corporate",
+  cat:{en:"Market",fa:"بازار"},
+  title:{en:"Intel expects a double-digit PC decline in 2027",fa:"اینتل برای ۲۰۲۷ انتظار کاهش دو رقمی بازار PC دارد"},
+  dek:{en:"Internal projections reportedly see PC consumption down about 10% in 2027, after roughly 12% this year — with memory prices named as the cause.",fa:"بر اساس گزارش‌ها، پیش‌بینی‌های داخلی کاهش حدود ۱۰ درصدی مصرف PC در ۲۰۲۷ را نشان می‌دهد، بعد از حدود ۱۲ درصد امسال — و علت اصلی، قیمت حافظه عنوان شده."},
+  author:{en:"NEXUS Desk",fa:"تحریریهٔ نکسوس"}, initials:"NX",
+  date:{en:"Dec 9, 2026",fa:"۹ دسامبر ۲۰۲۶"}, read:{en:"3 min read",fa:"۳ دقیقه مطالعه"},
+  lede:{en:"When the company that ships the majority of PC processors models a two-year decline, it is not a forecast about demand alone — it is a statement about what the bill of materials has done to the market.",fa:"وقتی شرکتی که بیشتر پردازنده‌های PC را می‌فرستد، دو سال کاهش را مدل می‌کند، این پیش‌بینی فقط دربارهٔ تقاضا نیست — دربارهٔ کاری است که صورت‌حساب قطعات با بازار کرده."},
+  sections:[
+    {h:{en:"The mechanism",fa:"سازوکار"},
+     p:[{en:"Memory is the one component with no substitute and no spare capacity: when DRAM goes up, an entry laptop crosses a psychological price line and the buyer postpones. A postponed PC is a lost unit this year and a delayed one next year.",fa:"حافظه تنها قطعه‌ای است که جانشین و ظرفیت مازاد ندارد: وقتی DRAM گران می‌شود، یک لپ‌تاپ ارزان از یک مرز قیمتی روانی می‌گذرد و خریدار عقب می‌اندازد. PC عقب‌افتاده، امسال واحد فروش از دست رفته است و سال بعد واحد تأخیری."}]},
+    {h:{en:"What it means for DIY",fa:"برای بازار اسمبل چه معنایی دارد"},
+     p:[{en:"DIY is a small slice of the market but the most price-elastic one. Expect fewer entry-level kits on shelves and more bundles — board plus memory, or a pre-built with a fixed configuration.",fa:"اسمبل سهم کوچکی از بازار است ولی حساس‌ترین بخش به قیمت. انتظار داشته باش کیت‌های ارزان کمتر روی قفسه ببینی و بسته‌های ترکیبی بیشتر — برد به‌همراه حافظه، یا PC آماده با پیکربندی ثابت."}]}
+  ],
+  src:{label:"TechPowerUp — Intel expects double-digit PC decline in 2027", url:"https://www.techpowerup.com/355614/intel-expects-double-digit-pc-decline-in-2027-as-memory-prices-continue-to-climb"},
+  related:["dram-q4", "ddr5-430", "ces-buy-wait"]
+},
+
+"rtx-3070ti": {
+  img:"assets/rtx.webp", credit:"GeForce card — NEXUS lab",
+  cat:{en:"Gpu",fa:"گرافیک"},
+  title:{en:"NVIDIA rumoured to restart RTX 3070 Ti production",fa:"شایعهٔ ازسرگیری تولید RTX 3070 Ti توسط انویدیا"},
+  dek:{en:"Shipments of the revived Ampere card are expected in late December 2026 or early January 2027 — three generations after it launched.",fa:"محمولهٔ این کارت احیاشدهٔ آمپر برای اواخر دسامبر ۲۰۲۶ یا اوایل ژانویه ۲۰۲۷ انتظار می‌رود — سه نسل بعد از معرفی‌اش."},
+  author:{en:"NEXUS Desk",fa:"تحریریهٔ نکسوس"}, initials:"NX",
+  date:{en:"Dec 10, 2026",fa:"۱۰ دسامبر ۲۰۲۶"}, read:{en:"3 min read",fa:"۳ دقیقه مطالعه"},
+  lede:{en:"A 2021 graphics card coming back into production in 2026 is not nostalgia, it is arithmetic: the cheap end of the market has nothing to sell.",fa:"بازگشت یک کارت گرافیک ۲۰۲۱ به خط تولید در ۲۰۲۶ نوستالژی نیست، حساب‌وکتاب است: بخش ارزان بازار چیزی برای فروش ندارد."},
+  sections:[
+    {h:{en:"Why old silicon returns",fa:"چرا سیلیکون قدیمی برمی‌گردد"},
+     p:[{en:"Old nodes are cheap, already qualified and not competing for the packaging capacity that next-gen parts need. When the current generation is supply-constrained at the high end, reissuing a proven mid-range card is the fastest way to have something on a shelf.",fa:"نودهای قدیمی ارزان‌اند، از قبل تأیید شده‌اند و سرِ ظرفیت بسته‌بندی نسل جدید رقابت نمی‌کنند. وقتی نسل فعلی در ردهٔ بالا کم‌یاب است، عرضهٔ دوبارهٔ یک کارت میان‌ردهٔ آزموده سریع‌ترین راه برای داشتن چیزی روی قفسه است."}]},
+    {h:{en:"Should you buy one",fa:"بخری یا نه"},
+     p:[{en:"Wait for street prices, not the rumour. A reissued 3070 Ti only makes sense below the price of the current entry card; above it, you are paying a premium for an older warranty clock and less VRAM headroom.",fa:"منتظر قیمت بازار بمان، نه شایعه. ۳۰۷۰ Ti عرضه‌شده فقط زیر قیمت کارت ورودی فعلی منطقی است؛ بالاتر از آن، برای ساعت گارانتی قدیمی‌تر و فضای VRAM کمتر پول اضافه می‌دهی."}]}
+  ],
+  src:{label:"TechPowerUp — RTX 3070 Ti production restart", url:"https://www.techpowerup.com/355681/nvidia-rumored-to-restart-geforce-rtx-3070-ti-production"},
+  related:["asus-ces", "old-pc", "intel-2027"]
+},
+
+"asus-ces": {
+  img:"assets/gpu-cut.webp", credit:"Graphics card — NEXUS lab",
+  cat:{en:"Gpu",fa:"گرافیک"},
+  title:{en:"ASUS teases “next-generation” graphics cards for CES 2027",fa:"ایسوس برای CES 2027 کارت گرافیک «نسل بعد» را تیزر زد"},
+  dek:{en:"The teaser lands weeks before the show, where board partners are expected to detail the next generation of cards.",fa:"تیزر چند هفته پیش از نمایشگاه منتشر شد؛ جایی که شرکای تولید انتظار می‌رود جزئیات نسل بعدی کارت‌ها را بدهند."},
+  author:{en:"NEXUS Desk",fa:"تحریریهٔ نکسوس"}, initials:"NX",
+  date:{en:"Dec 15, 2026",fa:"۱۵ دسامبر ۲۰۲۶"}, read:{en:"3 min read",fa:"۳ دقیقه مطالعه"},
+  lede:{en:"CES has become the place where graphics generations are announced rather than launched. ASUS opening its teaser campaign now sets the tone for January.",fa:"CES به جایی تبدیل شده که نسل‌های گرافیکی در آن اعلام می‌شوند، نه عرضه. شروع کمپین تیزر ایسوس از حالا، لحن ژانویه را تعیین می‌کند."},
+  sections:[
+    {h:{en:"Teaser, not a launch",fa:"تیزر، نه عرضه"},
+     p:[{en:"Board partners routinely show cooler designs and power stages months before silicon is available. Treat any January announcement as a date for reviews, not for stock.",fa:"شرکای تولید معمولاً ماه‌ها پیش از موجود شدن سیلیکون، طراحی خنک‌کننده و مراحل تغذیه را نشان می‌دهند. هر اعلام ژانویه را تاریخ بررسی‌ها بدان، نه تاریخ موجودی."}]},
+    {h:{en:"What to watch",fa:"چه چیزی را زیر نظر بگیر"},
+     p:[{en:"Power connectors and card length. Those two numbers decide whether a new generation fits your case and your PSU — and they leak first.",fa:"کانکتور برق و طول کارت. همین دو عدد تعیین می‌کند نسل جدید در کیس و پاورت جا می‌شود یا نه — و اول از همه درز می‌کنند."}]}
+  ],
+  src:{label:"TechPowerUp — ASUS CES 2027 graphics teaser", url:"https://www.techpowerup.com/355806/asus-promises-next-generation-graphics-cards-for-ces-2027"},
+  related:["amd-ces", "intel-ces", "rtx-3070ti"]
+},
+
+"amd-ces": {
+  img:"assets/hero-cpu.webp", credit:"Processor — NEXUS lab",
+  cat:{en:"Cpu",fa:"پردازنده"},
+  title:{en:"AMD's CES 2027 teaser points at gaming and laptops",fa:"تیزر AMD برای CES 2027 روی گیمینگ و لپ‌تاپ است"},
+  dek:{en:"Zen 6 “Medusa” mobile silicon is expected on stage, and a Ryzen Z3 handheld chip has already leaked with six cores.",fa:"انتظار می‌رود سیلیکون موبایل Zen 6 «مدوسا» روی صحنه بیاید؛ تراشهٔ دستی Ryzen Z3 هم با شش هسته درز کرده است."},
+  author:{en:"NEXUS Desk",fa:"تحریریهٔ نکسوس"}, initials:"NX",
+  date:{en:"Dec 17, 2026",fa:"۱۷ دسامبر ۲۰۲۶"}, read:{en:"3 min read",fa:"۳ دقیقه مطالعه"},
+  lede:{en:"AMD's teaser is deliberately narrow: gaming and laptops. That is a signal about where the first Zen 6 parts will actually ship.",fa:"تیزر AMD عمداً باریک است: گیمینگ و لپ‌تاپ. این نشانهٔ آن است که اولین قطعات Zen 6 واقعاً کجا عرضه می‌شوند."},
+  sections:[
+    {h:{en:"Desktop waits",fa:"دسکتاپ صبر می‌کند"},
+     p:[{en:"Mobile-first is the normal order now: laptop silicon ships first because that is where the volume and the platform contracts are. Desktop parts follow once the fabs have yield.",fa:"اول موبایل، حالا ترتیب عادی است: سیلیکون لپ‌تاپ اول می‌رسد چون حجم و قراردادهای پلتفرم آنجاست. قطعات دسکتاپ وقتی می‌آیند که فب‌ها بازده داشته باشند."}]},
+    {h:{en:"What a Z3 leak tells you",fa:"درز Z3 چه می‌گوید"},
+     p:[{en:"Six cores in a handheld is an efficiency statement, not a performance one — it suggests the next handheld generation is being specced around sustained power, not peak clocks.",fa:"شش هسته در یک دستگاه دستی، بیانیهٔ بازدهی است نه کارایی — نشان می‌دهد نسل بعدی دستگاه‌های دستی حول توان پایدار طراحی می‌شود، نه فرکانس اوج."}]}
+  ],
+  src:{label:"TechPowerUp — AMD CES 2027 teaser", url:"https://www.techpowerup.com/355886/amds-ces-2027-teaser-focuses-on-gaming-and-laptops"},
+  related:["intel-ces", "asus-ces", "launches-2027"]
+},
+
+"intel-ces": {
+  img:"assets/n-socket.webp", credit:"CPU socket — NEXUS lab",
+  cat:{en:"Cpu",fa:"پردازنده"},
+  title:{en:"Intel books its CES 2027 keynote for January 5 — Nova Lake expected",fa:"اینتل کنفرانس CES 2027 را برای ۵ ژانویه رزرو کرد — انتظار نووا لیک"},
+  dek:{en:"Motherboard makers are already teasing 900-series boards; the desktop launch itself may land later in 2027.",fa:"سازندگان مادربورد از حالا بردهای سری ۹۰۰ را تیزر می‌زنند؛ خودِ عرضهٔ دسکتاپ شاید اواخر ۲۰۲۷ باشد."},
+  author:{en:"NEXUS Desk",fa:"تحریریهٔ نکسوس"}, initials:"NX",
+  date:{en:"Dec 6, 2026",fa:"۶ دسامبر ۲۰۲۶"}, read:{en:"3 min read",fa:"۳ دقیقه مطالعه"},
+  lede:{en:"A keynote date is not a launch date, but it is the first hard date in the Nova Lake story — and motherboard vendors moving early usually means validation is close to done.",fa:"تاریخ کنفرانس، تاریخ عرضه نیست، ولی اولین تاریخ قطعی در داستان نووا لیک است — و حرکت زودهنگام سازندگان مادربورد معمولاً یعنی اعتبارسنجی نزدیک به پایان است."},
+  sections:[
+    {h:{en:"Platform before processor",fa:"پلتفرم پیش از پردازنده"},
+     p:[{en:"A new socket means new boards, new coolers and new memory validation. If you are planning a build in 2027, the motherboard roadmap tells you more about timing than any CPU slide.",fa:"سوکت جدید یعنی برد جدید، خنک‌کنندهٔ جدید و اعتبارسنجی حافظهٔ جدید. اگر برای ۲۰۲۷ برنامه داری، نقشهٔ راه مادربورد بیش از هر اسلاید پردازنده دربارهٔ زمان‌بندی می‌گوید."}]},
+    {h:{en:"Practical advice",fa:"نصیحت عملی"},
+     p:[{en:"Do not hold a current build hostage to a January announcement. Buy what you need now; upgrade the platform when boards are actually on shelves with a return window.",fa:"سیستم فعلی‌ات را گروگان اعلام ژانویه نکن. چیزی را که لازم داری حالا بخر؛ پلتفرم را وقتی ارتقا بده که بردها واقعاً روی قفسه باشند و امکان مرجوعی داشته باشند."}]}
+  ],
+  src:{label:"VideoCardz — Intel CES 2027 keynote confirmed", url:"https://videocardz.com/newz/intel-confirms-ces-2027-flagship-event-for-january-5-nova-lake-announcement-expected"},
+  related:["amd-ces", "asus-ces", "launches-2027"]
+},
+
+"ces-buy-wait": {
+  img:"assets/p-gamingpc.webp", credit:"Gaming PC — NEXUS build",
+  cat:{en:"Market",fa:"بازار"},
+  title:{en:"CES 2027 preview: AI PCs, Nova Lake, and whether to buy now",fa:"پیش‌نمایش CES 2027: PCهای هوش مصنوعی، نووا لیک و اینکه حالا بخریم یا صبر کنیم"},
+  dek:{en:"A full Nova Lake desktop launch may not follow until late February 2027 — which makes the buy-or-wait question unusually expensive this year.",fa:"عرضهٔ کامل دسکتاپ نووا لیک شاید تا اواخر فوریهٔ ۲۰۲۷ نیاید — و همین امسال پرسش «بخرم یا صبر کنم» را به‌طور غیرعادی گران کرده."},
+  author:{en:"NEXUS Desk",fa:"تحریریهٔ نکسوس"}, initials:"NX",
+  date:{en:"Dec 18, 2026",fa:"۱۸ دسامبر ۲۰۲۶"}, read:{en:"3 min read",fa:"۳ دقیقه مطالعه"},
+  lede:{en:"Every CES preview this year has to answer one question: is waiting still free? With memory up double digits per quarter, it is not.",fa:"هر پیش‌نمایش CES امسال باید یک پرسش را جواب بدهد: آیا صبر کردن هنوز مجانی است؟ با حافظه‌ای که هر فصل دو رقمی گران می‌شود، نه."},
+  sections:[
+    {h:{en:"The cost of waiting, roughly",fa:"هزینهٔ صبر کردن، تقریبی"},
+     p:[{en:"If a platform you want is in stock now and the successor is expected after February, waiting four months to save a few percent on the CPU while memory rises 10–15% a quarter is a losing trade on almost any configuration.",fa:"اگر پلتفرمی که می‌خواهی حالا موجود است و جانشینش بعد از فوریه می‌آید، چهار ماه صبر برای چند درصد صرفه‌جویی روی پردازه در حالی که حافظه هر فصل ۱۰ تا ۱۵ درصد بالا می‌رود، تقریباً روی هر پیکربندی معاملهٔ بازنده است."}]},
+    {h:{en:"When waiting does pay",fa:"کِی صبر کردن می‌ارزد"},
+     p:[{en:"When the thing you need is the thing being replaced — a GPU tier, or a laptop platform on clearance. Waiting only wins when the successor lands at the same price, and this year nothing lands cheaper.",fa:"وقتی چیزی که لازم داری همان چیزی است که جایگزین می‌شود — یک ردهٔ گرافیک یا پلتفرم لپ‌تاپِ حراج‌شده. صبر فقط وقتی برنده است که جانشین با همان قیمت بیاید، و امسال هیچ‌چیز ارزان‌تر نمی‌آید."}]}
+  ],
+  src:{label:"Newegg Insider — CES 2027 preview", url:"https://www.newegg.com/insider/ces-2027-preview-ai-pcs-buy-or-wait"},
+  related:["intel-2027", "ddr5-430", "old-pc"]
+},
+
+"old-pc": {
+  img:"assets/p-workstation.webp", credit:"Workstation — NEXUS build",
+  cat:{en:"Guide",fa:"راهنما"},
+  title:{en:"Four ways your old PC can dodge the 2026 component shortage",fa:"چهار راه که PC قدیمی‌ات از کمبود قطعات ۲۰۲۶ جان سالم ببرد"},
+  dek:{en:"Pre-owned GPUs and RAM kits, and SATA drives that are still cheaper per terabyte than NVMe — the pragmatic list, in order.",fa:"کارت گرافیک و کیت رم دست‌دوم، و درایوهای SATA که هنوز هر ترابایت ارزان‌تر از NVMe هستند — فهرست عمل‌گرایانه، به‌ترتیب."},
+  author:{en:"NEXUS Desk",fa:"تحریریهٔ نکسوس"}, initials:"NX",
+  date:{en:"Dec 11, 2026",fa:"۱۱ دسامبر ۲۰۲۶"}, read:{en:"3 min read",fa:"۳ دقیقه مطالعه"},
+  lede:{en:"The cheapest upgrade this year is often the one you already own. XDA's list is a reminder that the shortage is a pricing event, not a performance wall.",fa:"ارزان‌ترین ارتقای امسال معمولاً همان چیزی است که از قبل داری. فهرست XDA یادآوری می‌کند که کمبود، رویدادی قیمتی است نه دیوار کارایی."},
+  sections:[
+    {h:{en:"Start with what is already in the box",fa:"از آنچه در جعبه هست شروع کن"},
+     p:[{en:"Before a single part is bought: repaste the cooler, add the drive you already have spare, and check whether the RAM is running at its rated profile. Three of the four items on XDA's list cost nothing.",fa:"پیش از خرید حتی یک قطعه: خمیر حرارتی را عوض کن، درایوی که بلااستفاده داری را اضافه کن و ببین رم روی پروفایل نامی‌اش کار می‌کند. سه مورد از چهار مورد فهرست XDA هیچ هزینه‌ای ندارد."}]},
+    {h:{en:"Where used parts make sense",fa:"کجا قطعهٔ دست‌دوم منطقی است"},
+     p:[{en:"GPUs and RAM kits age well and are easy to test. Storage does not: a used SSD has an unknown write history. Buy used compute, buy new storage.",fa:"کارت گرافیک و کیت رم خوب عمر می‌کنند و تستشان ساده است. ذخیره‌سازی نه: SSD دست‌دوم تاریخ نوشتن نامعلوم دارد. محاسبات را دست‌دوم بخر، ذخیره‌سازی را نو."}]}
+  ],
+  src:{label:"XDA — dodging the 2026 component shortage", url:"https://www.xda-developers.com/your-old-pc-can-dodge-2026-component-shortage/"},
+  related:["ddr5-430", "rtx-3070ti", "ces-buy-wait"]
+},
+
+"launches-2027": {
+  img:"assets/p-laptop.webp", credit:"Laptop — NEXUS lab",
+  cat:{en:"Calendar",fa:"تقویم"},
+  title:{en:"The 2027 hardware calendar, updated for December",fa:"تقویم سخت‌افزار ۲۰۲۷، به‌روزشده تا دسامبر"},
+  dek:{en:"Unannounced Radeon RX 9050 details surface, a data-centre GPU appears in the Linux kernel, and every launch that has a date.",fa:"جزئیات Radeon RX 9050 اعلام‌نشده بیرون آمده، یک GPU دیتاسنتری در کرنل لینوکس دیده شده و هر عرضه‌ای که تاریخ دارد."},
+  author:{en:"NEXUS Desk",fa:"تحریریهٔ نکسوس"}, initials:"NX",
+  date:{en:"Dec 4, 2026",fa:"۴ دسامبر ۲۰۲۶"}, read:{en:"3 min read",fa:"۳ دقیقه مطالعه"},
+  lede:{en:"TechPowerUp keeps the only list worth checking: what is coming, what slipped, and what has quietly disappeared from roadmaps.",fa:"تک‌پاوراپ تنها فهرستی را نگه می‌دارد که ارزش چک کردن دارد: چه می‌آید، چه عقب افتاده و چه بی‌صدا از نقشهٔ راه حذف شده."},
+  sections:[
+    {h:{en:"How to read a launch calendar",fa:"تقویم عرضه را چطور بخوانیم"},
+     p:[{en:"Separate announcement from availability. A CES stage date means reviews in February and stock in March — planning a build around the announcement itself is how people end up waiting eight months for nothing.",fa:"اعلام را از موجودی جدا کن. تاریخ روی صحنهٔ CES یعنی بررسی در فوریه و موجودی در مارس — برنامه‌ریزی سیستم بر پایهٔ خودِ اعلام، همان چیزی است که آدم‌ها را هشت ماه بی‌دلیل منتظر نگه می‌دارد."}]},
+    {h:{en:"The one line to watch",fa:"یک خط که باید دید"},
+     p:[{en:"Memory support. Every 2027 platform will be judged first on what DIMMs it validates at what speed — because that is the component whose price is moving.",fa:"پشتیبانی حافظه. هر پلتفرم ۲۰۲۷ اول با این سنجیده می‌شود که چه DIMMهایی را با چه سرعتی تأیید می‌کند — چون همان قطعه‌ای است که قیمتش در حرکت است."}]}
+  ],
+  src:{label:"TechPowerUp — Upcoming hardware launches 2027", url:"https://www.techpowerup.com/review/future-hardware-releases/"},
+  related:["intel-ces", "amd-ces", "dram-q4"]
+},
 "ram-450": {
   img:"assets/dc.webp", credit:"Server memory — Kingston",
   cat:{en:"Memory market",fa:"بازار حافظه"},
@@ -569,7 +750,7 @@ var S = {
     var d=el("p","dek",t(s.dek)); art.appendChild(d);
 
     var by=el("div","byline");
-    by.innerHTML = '<span class="av">'+s.initials+'</span><span>'+t(s.author)+'</span><span class="dot"></span><span>'+t(s.date)+'</span><span class="dot"></span><span>'+t(s.read)+'</span>';
+    by.innerHTML = '<span class="av"><img src="assets/avatar-n.webp" alt="NEXUS" width="30" height="30"></span><span>'+t(s.author)+'</span><span class="dot"></span><span>'+t(s.date)+'</span><span class="dot"></span><span>'+t(s.read)+'</span>';
     art.appendChild(by);
 
     var hero=el("figure","hero");
@@ -606,7 +787,7 @@ var S = {
     art.appendChild(body);
 
     var au = el("div","author-card");
-    au.innerHTML = '<span class="av">' + s.initials + '</span><div><b>' + t(s.author) + '</b>' +
+    au.innerHTML = '<span class="av"><img src="assets/avatar-n.webp" alt="NEXUS" width="44" height="44"></span><div><b>' + t(s.author) + '</b>' +
                    '<span>' + (lang === "fa" ? "نویسندهٔ نکسوس مگ — تست سخت‌افزار روی میز کار" : "NEXUS Mag — hardware tested on our own bench") + '</span></div>';
     art.appendChild(au);
 
