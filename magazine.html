@@ -308,6 +308,76 @@ html[dir="rtl"] .ticker-track{ animation-name:slideR; }
 .foot a:hover{ color:var(--brand); }
 .foot .links{ display:flex; gap:18px; }
 
+
+/* ---------- issue page: editor's note + table of contents ---------- */
+.issue-grid{
+  display:grid; grid-template-columns:.9fr 1.1fr; gap:22px;
+  margin:22px 0 0; align-items:stretch;
+}
+.ed-note{
+  position:relative; overflow:hidden; isolation:isolate;
+  border-radius:24px; padding:clamp(24px,3.2vw,38px);
+  background:linear-gradient(145deg,#0b3f8f,#0b63ce 58%,#5a3bd6);
+  color:#fff; box-shadow:0 36px 70px -50px rgba(11,99,206,.85);
+}
+.ed-note::after{
+  content:""; position:absolute; z-index:-1; width:340px; height:340px;
+  inset:-150px -120px auto auto; border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.24),transparent 64%);
+}
+.ed-note .kicker{ color:#fff; }
+.ed-note .kicker::before{ background:#fff; }
+.ed-note h2{
+  margin:14px 0 0; font-size:clamp(24px,2.7vw,35px);
+  line-height:1.25; letter-spacing:-.025em;
+}
+.ed-note p{
+  margin:13px 0 0; max-width:54ch; color:#d8e6ff;
+  font-size:14px; line-height:1.95;
+}
+.note-cta{
+  display:inline-flex; align-items:center; gap:9px; margin-top:22px;
+  padding-bottom:4px; border-bottom:1px solid rgba(255,255,255,.45);
+  color:#fff; font-size:13px; font-weight:800;
+}
+.note-cta:hover{ border-color:#fff; }
+.note-cta span:last-child{ display:inline-block; transition:transform .2s; }
+.note-cta:hover span:last-child{ transform:translateX(4px); }
+html[dir="rtl"] .note-cta:hover span:last-child{ transform:translateX(-4px) scaleX(-1); }
+html[dir="rtl"] .note-cta span:last-child{ transform:scaleX(-1); }
+
+.toc{
+  background:var(--card); border:1px solid var(--line);
+  border-radius:24px; padding:clamp(20px,2.6vw,30px);
+}
+.toc-head{ display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin-bottom:6px; }
+.toc-head h2{ margin:0; font-size:clamp(20px,2.2vw,26px); letter-spacing:-.02em; }
+.toc-head > span{ flex:none; font-size:12px; color:var(--muted); font-weight:700; }
+.toc-list{ display:flex; flex-direction:column; }
+.toc-item{
+  display:flex; align-items:flex-start; gap:13px;
+  padding:13px 4px; border-bottom:1px solid var(--line);
+  color:inherit; text-decoration:none; transition:background .2s;
+}
+.toc-item:last-child{ border-bottom:0; padding-bottom:2px; }
+.toc-item:hover{ background:color-mix(in srgb,var(--brand) 6%,transparent); }
+.toc-num{ flex:none; width:23px; padding-top:3px; color:var(--brand); font-size:11.5px; font-weight:800; letter-spacing:.06em; }
+.toc-body{ flex:1; min-width:0; display:block; }
+.toc-meta{ display:flex; align-items:center; gap:8px; color:var(--muted); font-size:10.5px; font-weight:700; letter-spacing:.08em; }
+.toc-meta i{ width:3px; height:3px; border-radius:50%; background:var(--muted); }
+.toc-body h3{ margin:5px 0 0; color:var(--ink); font-size:15.5px; line-height:1.5; letter-spacing:-.012em; }
+.toc-item:hover h3{ color:var(--brand); }
+.toc-arrow{ flex:none; color:var(--brand); font-size:18px; line-height:1.35; transition:transform .2s; }
+.toc-item:hover .toc-arrow{ transform:translateX(4px); }
+html[dir="rtl"] .toc-arrow{ transform:scaleX(-1); }
+html[dir="rtl"] .toc-item:hover .toc-arrow{ transform:translateX(-4px) scaleX(-1); }
+@media (max-width:900px){
+  .issue-grid{ grid-template-columns:1fr; }
+}
+@media (max-width:560px){
+  .toc-head{ flex-direction:column; gap:4px; }
+}
+
 /* ---------- responsive ---------- */
 @media (max-width:1000px){
   .grid{ grid-template-columns:repeat(2,minmax(0,1fr)); }
@@ -434,7 +504,7 @@ html[data-mode="dark"] .tsw-moon{ opacity:1; color:#9fc6ff; }
           </p>
         </div>
         <div class="issue">
-          <div><b data-fa="۲۴">24</b><span data-fa="مقاله">ARTICLES</span></div>
+          <div><b data-fa="۱۲">12</b><span data-fa="مقالهٔ بلند">LONG READS</span></div>
           <div><b data-fa="۶">6</b><span data-fa="نویسنده">WRITERS</span></div>
           <div><b data-fa="۱۴">14</b><span data-fa="روز یک‌بار">FORTNIGHTLY</span></div>
         </div>
@@ -445,13 +515,11 @@ html[data-mode="dark"] .tsw-moon{ opacity:1; color:#9fc6ff; }
 
   <section class="wrap">
     <a class="cover" href="story.html?id=ram-450" aria-label="Cover story">
-      <img src="assets/ed-ram.webp" alt="A stack of DDR5 memory modules on a lab test bench">
+      <img src="assets/ed-memkit.webp" alt="A stack of DDR5 memory modules on a lab test bench">
       <div class="cover-body">
         <span class="cat" data-fa="بازار حافظه"><i></i>MEMORY MARKET</span>
-        <h2 data-fa="رم ۴۵۰٪ گران شده — و قیمت هر قطعهٔ این صفحه را عوض کرده">RAM is up 450% — and it has repriced every part on this page</h2>
-        <p data-fa="قیمت قرارداد یک تراشهٔ ۱۶ گیگابیتی DDR5 از ۸.۷ دلار به ۴۸ دلار رسیده. این تخفیف نیست، شوک عرضه است: چه بخریم، چه صبر کنیم.">
-          A 16Gb DDR5 chip went from $8.70 to $48 in a year. That is not a sale, it is a supply shock — what to buy now, and what to leave on the shelf.
-        </p>
+        <h2 data-fa="رم ۴۵۰٪ گران شده — و قیمت هر قطعهٔ این صفحه را عوض کرده">RAM is up 450%, and it has repriced every part on this page</h2>
+        <p data-fa="یک تراشهٔ ۱۶ گیگابیتی DDR5 در کمتر از یک سال از ۸.۷ دلار به ۴۸ دلار رسیده. این چرخهٔ تخفیف نیست، شوک عرضه است — و تمام نشده.">A 16Gb DDR5 chip went from $8.70 to $48 in under a year. That is not a sale cycle, it is a supply shock — and it is not finished.</p>
         <div class="meta">
           <span class="avatar"><img src="assets/avatar-n.webp" alt="NEXUS" width="24" height="24" loading="lazy"></span>
           <span data-fa="تحریریهٔ نکسوس">NEXUS Desk</span>
@@ -466,186 +534,76 @@ html[data-mode="dark"] .tsw-moon{ opacity:1; color:#9fc6ff; }
       </div>
     </a>
 
-    <div class="wire-head">
-      <h2 data-fa="تازه از بازار">Latest from the wire</h2>
-      <span data-fa="دوازده گزارش تازه، با منبع">Twelve fresh reports, with sources</span>
+    <div class="issue-grid">
+      <article class="ed-note">
+        <span class="kicker" data-fa="یادداشت سردبیر">EDITOR'S NOTE</span>
+        <h2 data-fa="این شماره دربارهٔ یک عدد است: ۴۵۰٪">This issue is about one number: 450%</h2>
+        <p data-fa="این شماره را با یک پرسش ساده شروع کردیم: چرا قیمت رم در یازده ماه ۴۵۰ درصد بالا رفت؟ جواب کوتاه است — مراکز دادهٔ هوش مصنوعی ظرفیت را خریدند — ولی نتیجه‌اش روی میز هر کسی که می‌خواهد PC بخرد سنگین است.">
+          We started this issue with a simple question: why did RAM get 450% more expensive in eleven months? The short answer is that AI data centres bought the capacity. The expensive part is what that does to every PC build on the desk.
+        </p>
+        <p data-fa="در این شماره به‌جای تکرار خبرهای روز، شش پروندهٔ بلند را باز کرده‌ایم: زن ۶ روی ۲ نانومتر، توقف RTX 50 Super، اقتصاد استیم ماشین، موج گرانی NAND و دو پروندهٔ دیگر. اگر دنبال گزارش‌های سریع و قیمت‌های لحظه‌ای هستی، «خبرها» جای درست است؛ اینجا فقط متن‌های بلند و عددهای آزموده‌شده.">
+          Instead of repeating the daily wire, this issue opens six long files: Zen 6 on 2nm, the shelved RTX 50 Super, the economics of Steam Machine, the NAND price wave, and two more. If you want quick reports and price checks, News is the right page; this one is only for long reads and tested numbers.
+        </p>
+        <a class="note-cta" href="articles.html"><span data-fa="رفتن به آرشیو مقاله‌ها">Browse every article</span><span aria-hidden="true">→</span></a>
+      </article>
+
+      <section class="toc" aria-labelledby="tocTitle">
+        <div class="toc-head">
+          <h2 id="tocTitle" data-fa="فهرست شمارهٔ ۰۴">Issue 04 contents</h2>
+          <span data-fa="شش مقالهٔ منتخب">Six selected reads</span>
+        </div>
+        <div class="toc-list">
+        <a class="toc-item" href="story.html?id=zen6">
+          <span class="toc-num">۰۱</span>
+          <div class="toc-body">
+            <div class="toc-meta"><span data-fa="پردازنده">CPUs</span><i></i><span data-fa="۵ دقیقه مطالعه">5 min read</span></div>
+            <h3 data-fa="ای‌ام‌دی زن ۶ روی ۲ نانومتر را تأیید کرد — و زن ۷ هم روی کاغذ وجود دارد">AMD confirms Zen 6 on 2nm — and Zen 7 already exists on paper</h3>
+          </div>
+          <span class="toc-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="toc-item" href="story.html?id=rtx-super">
+          <span class="toc-num">۰۲</span>
+          <div class="toc-body">
+            <div class="toc-meta"><span data-fa="کارت گرافیک">Graphics</span><i></i><span data-fa="۴ دقیقه مطالعه">4 min read</span></div>
+            <h3 data-fa="تازه‌سازی RTX 50 Super روی یخ رفت — و مقصر GDDR7 است">The RTX 50 Super refresh is on ice, and GDDR7 is the reason</h3>
+          </div>
+          <span class="toc-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="toc-item" href="story.html?id=steam-machine">
+          <span class="toc-num">۰۳</span>
+          <div class="toc-body">
+            <div class="toc-meta"><span data-fa="سخت‌افزار">Hardware</span><i></i><span data-fa="۴ دقیقه مطالعه">4 min read</span></div>
+            <h3 data-fa="استیم ماشین ۱۰۴۹ دلار شد — و والو خودش دلیل را گفت">The Steam Machine costs $1,049, and Valve named the reason out loud</h3>
+          </div>
+          <span class="toc-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="toc-item" href="story.html?id=ssd-prices">
+          <span class="toc-num">۰۴</span>
+          <div class="toc-body">
+            <div class="toc-meta"><span data-fa="ذخیره‌سازی">Storage</span><i></i><span data-fa="۴ دقیقه مطالعه">4 min read</span></div>
+            <h3 data-fa="NAND هم دنبال DRAM می‌رود — و SSD صورت‌حساب بعدی است">NAND is following DRAM up, and SSDs are the next receipt you will not like</h3>
+          </div>
+          <span class="toc-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="toc-item" href="story.html?id=shortage-2027">
+          <span class="toc-num">۰۵</span>
+          <div class="toc-body">
+            <div class="toc-meta"><span data-fa="عرضه">Supply</span><i></i><span data-fa="۳ دقیقه مطالعه">3 min read</span></div>
+            <h3 data-fa="مدیر یک شرکت حافظه می‌گوید کمبود ۲۰۲۷ بدتر است. بر همان اساس برنامه بچین">A memory CEO says the 2027 shortage will be worse. Plan accordingly</h3>
+          </div>
+          <span class="toc-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="toc-item" href="story.html?id=gta6">
+          <span class="toc-num">۰۶</span>
+          <div class="toc-body">
+            <div class="toc-meta"><span data-fa="بازی">Games</span><i></i><span data-fa="۳ دقیقه مطالعه">3 min read</span></div>
+            <h3 data-fa="پیش‌بارگیری GTA VI باز شد — یک هفته تا بزرگ‌ترین عرضهٔ دهه">GTA VI pre-loads are live — one week to the biggest launch of the decade</h3>
+          </div>
+          <span class="toc-arrow" aria-hidden="true">→</span>
+        </a>
+        </div>
+      </section>
     </div>
-
-    <div class="wire">
-<a class="wire-card" href="story.html?id=dram-q4">
-        <div class="wire-img"><img src="assets/ed-factory.webp" alt="An idle electronics assembly line at night" loading="lazy"><span class="tag" data-fa="حافظه">MEMORY</span></div>
-        <div class="wire-body">
-          <div class="src"><i></i>TRENDFORCE<span class="dot"></span><span data-fa="۷ دسامبر ۲۰۲۶">Dec 7, 2026</span></div>
-          <h3 data-fa="قیمت قرارداد DRAM در فصل چهارم ۱۰ تا ۱۵ درصد دیگر بالا رفت — و سامسونگ بیشتر می‌خواهد">DRAM contract prices climb another 10–15% in Q4 — and Samsung wants more</h3>
-          <p data-fa="ترندفورس می‌گوید قیمت قرارداد DRAM معمولی این فصل هم بالا می‌رود؛ گفته می‌شود سامسونگ دنبال ۲۰ درصد بیشتر روی همان است.">TrendForce sees conventional DRAM contract pricing rising again this quarter; Samsung is reportedly pushing for an extra 20% on top.</p>
-          <span class="more" data-fa="خواندن گزارش ←">Read the report →</span>
-        </div>
-      </a>
-
-      <a class="wire-card" href="story.html?id=ddr5-430">
-        <div class="wire-img"><img src="assets/ed-memkit.webp" alt="A single DDR5 memory module under studio light" loading="lazy"><span class="tag" data-fa="حافظه">MEMORY</span></div>
-        <div class="wire-body">
-          <div class="src"><i></i>TOM'S HARDWARE<span class="dot"></span><span data-fa="۱۴ دسامبر ۲۰۲۶">Dec 14, 2026</span></div>
-          <h3 data-fa="کیت ۳۲ گیگابایتی DDR5 حالا از ۴۳۰ دلار شروع می‌شود">A 32GB DDR5 kit now starts at $430</h3>
-          <p data-fa="ردیابی قیمت، ارزان‌ترین کیت‌های ۳۲ گیگابایتی DDR5 را ۴۳۰ دلار نشان می‌دهد؛ در یک سال، افزایش سه‌برابری و بعضاً چهاربرابری در کل بازه.">Price tracking puts the cheapest 32GB DDR5 kits at $430, with triple and sometimes quadruple increases across the range in a year.</p>
-          <span class="more" data-fa="خواندن گزارش ←">Read the report →</span>
-        </div>
-      </a>
-
-      <a class="wire-card" href="story.html?id=intel-2027">
-        <div class="wire-img"><img src="assets/ed-laptops.webp" alt="Closed laptops lined up on a dark shelf" loading="lazy"><span class="tag" data-fa="بازار">MARKET</span></div>
-        <div class="wire-body">
-          <div class="src"><i></i>TECH POWER UP<span class="dot"></span><span data-fa="۹ دسامبر ۲۰۲۶">Dec 9, 2026</span></div>
-          <h3 data-fa="اینتل برای ۲۰۲۷ انتظار کاهش دو رقمی بازار PC دارد">Intel expects a double-digit PC decline in 2027</h3>
-          <p data-fa="بر اساس گزارش‌ها، پیش‌بینی‌های داخلی کاهش حدود ۱۰ درصدی مصرف PC در ۲۰۲۷ را نشان می‌دهد، بعد از حدود ۱۲ درصد امسال — و علت اصلی، قیمت حافظه عنوان شده.">Internal projections reportedly see PC consumption down about 10% in 2027, after roughly 12% this year — with memory prices named as the cause.</p>
-          <span class="more" data-fa="خواندن گزارش ←">Read the report →</span>
-        </div>
-      </a>
-
-      <a class="wire-card" href="story.html?id=rtx-3070ti">
-        <div class="wire-img"><img src="assets/ed-gpu-die.webp" alt="A bare graphics processor die on a packaging line" loading="lazy"><span class="tag" data-fa="گرافیک">GPU</span></div>
-        <div class="wire-body">
-          <div class="src"><i></i>TECH POWER UP<span class="dot"></span><span data-fa="۱۰ دسامبر ۲۰۲۶">Dec 10, 2026</span></div>
-          <h3 data-fa="شایعهٔ ازسرگیری تولید RTX 3070 Ti توسط انویدیا">NVIDIA rumoured to restart RTX 3070 Ti production</h3>
-          <p data-fa="محمولهٔ این کارت احیاشدهٔ آمپر برای اواخر دسامبر ۲۰۲۶ یا اوایل ژانویه ۲۰۲۷ انتظار می‌رود — سه نسل بعد از معرفی‌اش.">Shipments of the revived Ampere card are expected in late December 2026 or early January 2027 — three generations after it launched.</p>
-          <span class="more" data-fa="خواندن گزارش ←">Read the report →</span>
-        </div>
-      </a>
-
-      <a class="wire-card" href="story.html?id=asus-ces">
-        <div class="wire-img"><img src="assets/ed-gpu-tease.webp" alt="A graphics card hidden under cloth on a keynote stage" loading="lazy"><span class="tag" data-fa="گرافیک">GPU</span></div>
-        <div class="wire-body">
-          <div class="src"><i></i>TECH POWER UP<span class="dot"></span><span data-fa="۱۵ دسامبر ۲۰۲۶">Dec 15, 2026</span></div>
-          <h3 data-fa="ایسوس برای CES 2027 کارت گرافیک «نسل بعد» را تیزر زد">ASUS teases “next-generation” graphics cards for CES 2027</h3>
-          <p data-fa="تیزر چند هفته پیش از نمایشگاه منتشر شد؛ جایی که شرکای تولید انتظار می‌رود جزئیات نسل بعدی کارت‌ها را بدهند.">The teaser lands weeks before the show, where board partners are expected to detail the next generation of cards.</p>
-          <span class="more" data-fa="خواندن گزارش ←">Read the report →</span>
-        </div>
-      </a>
-
-      <a class="wire-card" href="story.html?id=amd-ces">
-        <div class="wire-img"><img src="assets/ed-cpu-socket.webp" alt="A processor being lowered into an LGA socket" loading="lazy"><span class="tag" data-fa="پردازنده">CPU</span></div>
-        <div class="wire-body">
-          <div class="src"><i></i>TECH POWER UP<span class="dot"></span><span data-fa="۱۷ دسامبر ۲۰۲۶">Dec 17, 2026</span></div>
-          <h3 data-fa="تیزر AMD برای CES 2027 روی گیمینگ و لپ‌تاپ است">AMD's CES 2027 teaser points at gaming and laptops</h3>
-          <p data-fa="انتظار می‌رود سیلیکون موبایل Zen 6 «مدوسا» روی صحنه بیاید؛ تراشهٔ دستی Ryzen Z3 هم با شش هسته درز کرده است.">Zen 6 “Medusa” mobile silicon is expected on stage, and a Ryzen Z3 handheld chip has already leaked with six cores.</p>
-          <span class="more" data-fa="خواندن گزارش ←">Read the report →</span>
-        </div>
-      </a>
-
-      <a class="wire-card" href="story.html?id=intel-ces">
-        <div class="wire-img"><img src="assets/ed-keynote.webp" alt="An empty keynote stage lit in blue" loading="lazy"><span class="tag" data-fa="پردازنده">CPU</span></div>
-        <div class="wire-body">
-          <div class="src"><i></i>VIDEOCARDZ<span class="dot"></span><span data-fa="۶ دسامبر ۲۰۲۶">Dec 6, 2026</span></div>
-          <h3 data-fa="اینتل کنفرانس CES 2027 را برای ۵ ژانویه رزرو کرد — انتظار نووا لیک">Intel books its CES 2027 keynote for January 5 — Nova Lake expected</h3>
-          <p data-fa="سازندگان مادربورد از حالا بردهای سری ۹۰۰ را تیزر می‌زنند؛ خودِ عرضهٔ دسکتاپ شاید اواخر ۲۰۲۷ باشد.">Motherboard makers are already teasing 900-series boards; the desktop launch itself may land later in 2027.</p>
-          <span class="more" data-fa="خواندن گزارش ←">Read the report →</span>
-        </div>
-      </a>
-
-      <a class="wire-card" href="story.html?id=ces-buy-wait">
-        <div class="wire-img"><img src="assets/ed-showfloor.webp" alt="A dark exhibition hall aisle after hours" loading="lazy"><span class="tag" data-fa="بازار">MARKET</span></div>
-        <div class="wire-body">
-          <div class="src"><i></i>NEWEGG INSIDER<span class="dot"></span><span data-fa="۱۸ دسامبر ۲۰۲۶">Dec 18, 2026</span></div>
-          <h3 data-fa="پیش‌نمایش CES 2027: PCهای هوش مصنوعی، نووا لیک و اینکه حالا بخریم یا صبر کنیم">CES 2027 preview: AI PCs, Nova Lake, and whether to buy now</h3>
-          <p data-fa="عرضهٔ کامل دسکتاپ نووا لیک شاید تا اواخر فوریهٔ ۲۰۲۷ نیاید — و همین امسال پرسش «بخرم یا صبر کنم» را به‌طور غیرعادی گران کرده.">A full Nova Lake desktop launch may not follow until late February 2027 — which makes the buy-or-wait question unusually expensive this year.</p>
-          <span class="more" data-fa="خواندن گزارش ←">Read the report →</span>
-        </div>
-      </a>
-
-      <a class="wire-card" href="story.html?id=old-pc">
-        <div class="wire-img"><img src="assets/ed-oldpc.webp" alt="An older PC opened up on a workbench" loading="lazy"><span class="tag" data-fa="راهنما">GUIDE</span></div>
-        <div class="wire-body">
-          <div class="src"><i></i>XDA DEVELOPERS<span class="dot"></span><span data-fa="۱۱ دسامبر ۲۰۲۶">Dec 11, 2026</span></div>
-          <h3 data-fa="چهار راه که PC قدیمی‌ات از کمبود قطعات ۲۰۲۶ جان سالم ببرد">Four ways your old PC can dodge the 2026 component shortage</h3>
-          <p data-fa="کارت گرافیک و کیت رم دست‌دوم، و درایوهای SATA که هنوز هر ترابایت ارزان‌تر از NVMe هستند — فهرست عمل‌گرایانه، به‌ترتیب.">Pre-owned GPUs and RAM kits, and SATA drives that are still cheaper per terabyte than NVMe — the pragmatic list, in order.</p>
-          <span class="more" data-fa="خواندن گزارش ←">Read the report →</span>
-        </div>
-      </a>
-
-      <a class="wire-card" href="story.html?id=launches-2027">
-        <div class="wire-img"><img src="assets/ed-keynote.webp" alt="An empty keynote stage lit in blue" loading="lazy"><span class="tag" data-fa="تقویم">CALENDAR</span></div>
-        <div class="wire-body">
-          <div class="src"><i></i>TECH POWER UP<span class="dot"></span><span data-fa="۴ دسامبر ۲۰۲۶">Dec 4, 2026</span></div>
-          <h3 data-fa="تقویم سخت‌افزار ۲۰۲۷، به‌روزشده تا دسامبر">The 2027 hardware calendar, updated for December</h3>
-          <p data-fa="جزئیات Radeon RX 9050 اعلام‌نشده بیرون آمده، یک GPU دیتاسنتری در کرنل لینوکس دیده شده و هر عرضه‌ای که تاریخ دارد.">Unannounced Radeon RX 9050 details surface, a data-centre GPU appears in the Linux kernel, and every launch that has a date.</p>
-          <span class="more" data-fa="خواندن گزارش ←">Read the report →</span>
-        </div>
-      </a>
-      
-        </div>
-      </a>
-
-      <a class="wire-card" href="story.html?id=oled-500-lcd">
-        <div class="wire-img"><img src="assets/ed-oled.webp" alt="Extreme macro of glowing OLED subpixels" loading="lazy"><span class="tag" data-fa="نمایشگر">DISPLAYS</span></div>
-        <div class="wire-body">
-          <div class="src"><i></i>TOM'S HARDWARE<span class="dot"></span><span data-fa="این هفته">This week</span></div>
-          <h3 data-fa="OLED زیر ۵۰۰ دلار شد — و مانیتور LCD دیگر منطقی نیست">OLED dropped under $500 — LCD stops making sense</h3>
-          <p data-fa="پنل ۲۷ اینچ QHD با ۲۴۰ هرتز و ۰.۰۳ میلی‌ثانیه، حالا هم‌قیمت یک IPS خوب است.">A 27-inch QHD panel at 240Hz and 0.03ms now costs what a good IPS did.</p>
-          <span class="more" data-fa="خواندن گزارش ←">Read the report →</span>
-        </div>
-      </a>
-
-      <a class="wire-card" href="story.html?id=hall-effect">
-        <div class="wire-img"><img src="assets/ed-switch.webp" alt="A keyboard switch cut away to show its magnet" loading="lazy"><span class="tag" data-fa="جانبی">PERIPHERALS</span></div>
-        <div class="wire-body">
-          <div class="src"><i></i>TOM'S HARDWARE<span class="dot"></span><span data-fa="۳ روز پیش">3 days ago</span></div>
-          <h3 data-fa="کیبورد هال‌افکت استاندارد تازه شد">Hall-effect keyboards became the default</h3>
-          <p data-fa="تنظیم نقطهٔ فعال‌سازی با نرم‌افزار، مزیت واقعی است — نه نرخ پرش ۸۰۰۰ هرتز.">Adjustable actuation is the real feature — not the 8,000Hz polling badge.</p>
-          <span class="more" data-fa="خواندن گزارش ←">Read the report →</span>
-        </div>
-      </a>
-
-      <a class="wire-card wire-card--wide" href="story.html?id=nova-lake">
-        <div class="wire-img"><img src="assets/ed-cpu-socket.webp" alt="A processor being lowered into an LGA socket" loading="lazy"><span class="tag" data-fa="پردازنده">CPUS</span></div>
-        <div class="wire-body">
-          <div class="src"><i></i>EXTREMETECH<span class="dot"></span><span data-fa="اوت ۲۰۲۶">Aug 2026</span></div>
-          <h3 data-fa="اینتل دسکتاپ را دوباره اول می‌گذارد: Nova Lake">Intel puts desktop first again: Nova Lake</h3>
-          <p data-fa="Core Ultra 400 اواخر ۲۰۲۶ با سوکت تازه؛ نسخهٔ دسکتاپ پیش از سروری.">Core Ultra 400 lands late 2026 on a new socket — desktop before servers.</p>
-          <span class="more" data-fa="خواندن گزارش ←">Read the report →</span>
-        </div>
-      </a>
-
-      </div>
-
-    <div class="briefs">
-      <span class="briefs-h" data-fa="کوتاه از صنعت">In brief</span>
-      <a href="story.html?id=nvidia-rtx50-shortage">
-        <b data-fa="انویدیا کمبود RTX 50 را تا سال مالی ۲۰۲۷ تأیید کرد">Nvidia confirms RTX 50 shortages through fiscal 2027</b>
-        <span>TechPowerUp</span>
-      </a>
-      <a href="story.html?id=oled-panels-cheaper">
-        <b data-fa="پنل OLED ارزان شد، نه مانیتور">OLED panels got cheaper, monitors did not</b>
-        <span>PC Gamer</span>
-      </a>
-      <a href="story.html?id=consoles-memory-tax">
-        <b data-fa="کنسول‌ها هم طعمهٔ بحران حافظه شدند">Consoles caught the memory tax too</b>
-        <span>IGN</span>
-      </a>
-      <a href="story.html?id=rx9070xt-599">
-        <b data-fa="RX 9070 XT هنوز نزدیک قیمت رسمی ۵۹۹ دلار است">RX 9070 XT still sells near its $599 list</b>
-        <span>Tom's Hardware</span>
-      </a>
-      <a href="story.html?id=shortage-2027">
-        <b data-fa="مدیر یک شرکت حافظه: کمبود ۲۰۲۷ بدتر می‌شود">A memory CEO warns the 2027 shortage is worse</b>
-        <span data-fa="گزارش ما">Our report</span>
-      </a>
-      <a href="story.html?id=dram-revenue-369">
-        <b data-fa="درآمد DRAM سال‌به‌سال ۳۶۹ درصد رشد کرد">DRAM revenue up 369% year over year</b>
-        <span>Yahoo Finance</span>
-      </a>
-          <a href="story.html?id=nvidia-volume-tight">
-        <b data-fa="انویدیا تولید RTX 50 را محدود نگه می‌دارد">Nvidia keeps RTX 50 volumes tight</b>
-        <span>TechPowerUp</span>
-      </a>
-      <a href="story.html?id=tlou-season3">
-        <b data-fa="سریال لست آو اس فصل سوم را می‌سازد">The Last of Us series is getting season three</b>
-        <span>IGN</span>
-      </a>
-      <a href="story.html?id=ram-prices-year-end">
-        <b data-fa="قیمت رم تا پایان سال بالا می‌رود">Memory prices keep climbing into year-end</b>
-        <span>PC Gamer</span>
-      </a>
-</div>
 
     <section class="signal">
       <div class="signal-head">
@@ -661,9 +619,9 @@ html[data-mode="dark"] .tsw-moon{ opacity:1; color:#9fc6ff; }
           <b>$1,049</b>
           <span data-fa="قیمت جعبهٔ اتاق نشیمن والو">Valve's living-room box</span>
         </a>
-        <a href="story.html?id=gta6">
-          <b data-fa="۱۹ نوامبر">19 Nov</b>
-          <span data-fa="انتشار GTA VI — یک هفته دیگر">GTA VI lands, one week out</span>
+        <a href="story.html?id=zen6">
+          <b>2nm</b>
+          <span data-fa="نود تأییدشدهٔ زن ۶ ای‌ام‌دی">AMD's confirmed Zen 6 node</span>
         </a>
       </div>
     </section>
@@ -673,8 +631,9 @@ html[data-mode="dark"] .tsw-moon{ opacity:1; color:#9fc6ff; }
         <span data-fa="© 2026 تمامی حقوق برای فروشگاه نکسوس (NEXUS) محفوظ است.">© 2026 All rights reserved to NEXUS store.</span>
         <div class="links">
           <a href="index.html" data-fa="فروشگاه">Store</a>
+          <a href="articles.html" data-fa="مقاله‌ها">Articles</a>
+          <a href="news.html" data-fa="خبرها">News</a>
           <a href="index.html#support" data-fa="پشتیبانی">Support</a>
-          <a href="#" data-fa="خوراک RSS">RSS</a>
         </div>
       </div>
     </footer>
