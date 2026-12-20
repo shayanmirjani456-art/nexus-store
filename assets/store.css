@@ -3136,3 +3136,35 @@ html.lang-switching .scrim{ transition:none !important; }
   .mast.compact .wrap{ height:auto !important; }
   .mast.compact .logo{ transform:none !important; }
 }
+
+/* ---------- mobile: the sticky category bar must not look like a tear ---------- */
+@media (max-width:820px){
+  html .cnav{
+    background:var(--panel-2) !important;
+    border-bottom:1px solid rgba(255,255,255,.07) !important;
+    box-shadow:0 12px 22px -18px rgba(0,0,0,.95);
+  }
+  html[data-mode="light"] .cnav{ border-bottom-color:rgba(15,25,40,.10) !important; box-shadow:0 10px 20px -18px rgba(12,26,48,.45); }
+  /* soft scrim: content fades under the bar instead of being sliced by a hard line */
+  html .cnav{ position:sticky; }
+  html .cnav::after{
+    content:""; position:absolute; left:0; right:0; bottom:-16px; height:16px; pointer-events:none;
+    background:linear-gradient(to bottom, var(--panel-2), rgba(0,0,0,0));
+    opacity:.92;
+  }
+  /* chips that run off the edge fade out instead of looking sliced */
+  html .cnav .wrap{
+    -webkit-mask-image:linear-gradient(to right, transparent 0, #000 10px, #000 calc(100% - 10px), transparent 100%);
+    mask-image:linear-gradient(to right, transparent 0, #000 10px, #000 calc(100% - 10px), transparent 100%);
+    scrollbar-width:none;
+  }
+}
+
+/* ---------- mobile: fixed background layers tear/jitter while scrolling ---------- */
+@media (max-width: 900px){
+  html body,
+  html[data-mode="dark"] body,
+  html[data-mode="light"] body{
+    background-attachment: scroll !important;
+  }
+}
