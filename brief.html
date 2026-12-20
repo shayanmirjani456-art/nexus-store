@@ -52,7 +52,32 @@
   .more-list a:hover{color:var(--blue)}
   .more-list a span{color:var(--ink3);font-weight:500;font-size:12px}
   @media (prefers-color-scheme:dark){}
+
+  /* ---------- dark mode (same palette as the magazine) ---------- */
+  html[data-mode="dark"]{
+    --ink:#e9eef7;--ink2:#a9b5c6;--ink3:#78849a;--line:#1e2b3a;--bg:#0a131f;--card:#0f1b29;
+    --blue:#5fb0ff;--brand:#3d9bff;
+  }
+  html[data-mode="dark"] body{background:var(--bg);color:var(--ink)}
+  html[data-mode="dark"] header.mh{background:rgba(8,15,28,.82);border-bottom-color:var(--line)}
+  html[data-mode="dark"] .btn{background:var(--card);color:var(--ink);border-color:var(--line)}
+  html[data-mode="dark"] .callout{background:var(--card);color:var(--ink2)}
+  html[data-mode="dark"] .more-list a:hover{color:var(--blue)}
 </style>
+<script>
+(function(){
+  var m='dark';
+  try{ m = localStorage.getItem('nexus-mode') || 'dark'; }catch(e){}
+  document.documentElement.setAttribute('data-mode', m);
+  document.addEventListener('DOMContentLoaded', function(){
+    var btn=document.getElementById('modeBtn');
+    if(!btn) return;
+    var set=function(v){ document.documentElement.setAttribute('data-mode',v); btn.textContent = v==='dark' ? '☀' : '☾'; try{localStorage.setItem('nexus-mode',v);}catch(e){} };
+    set(m);
+    btn.addEventListener('click', function(){ set(document.documentElement.getAttribute('data-mode')==='dark'?'light':'dark'); });
+  });
+})();
+</script>
 </head>
 <body>
 
@@ -63,7 +88,7 @@
       <a href="index.html" data-en="Store" data-fa="فروشگاه">Store</a>
       <a href="magazine.html" data-en="Magazine" data-fa="مجله">Magazine</a>
     </nav>
-    <div class="sp"><button class="btn" id="langBtn" type="button">فا</button></div>
+    <div class="sp"><button class="btn" id="modeBtn" type="button" aria-label="Day / night">☾</button><button class="btn" id="langBtn" type="button">فا</button></div>
   </div>
 </header>
 
