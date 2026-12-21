@@ -29,7 +29,7 @@
 <link rel="preload" href="assets/fonts/inter-var-lat.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/estedad-400-ar.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts.css?v=1">
-<link rel="stylesheet" href="assets/store.css?v=30">
+<link rel="stylesheet" href="assets/store.css?v=31">
 </head>
 <body>
 
@@ -1078,6 +1078,19 @@
     if (it) it.qty += qty; else cart.push({ name: name, price: price, img: img, qty: qty });
     renderCart(); toast("Added to cart"); openCart();
   }
+  /* add several parts at once (bundle builder) — one render, one toast, one drawer open */
+  window.__addBundle = function (items) {
+    if (!items || !items.length) return false;
+    items.forEach(function (p) {
+      var it = findItem(p.name);
+      if (it) it.qty += 1;
+      else cart.push({ name: p.name, price: p.price, img: p.img, qty: 1 });
+    });
+    renderCart();
+    toast(window.__isFa() ? "پکیج به سبد اضافه شد" : "Bundle added to cart");
+    openCart();
+    return true;
+  };
   function renderCart() {
     var n = 0, sum = 0;
     cart.forEach(function (i) { n += i.qty; sum += i.qty * i.price; });
@@ -1134,15 +1147,6 @@
       addToCart(name, price, img);
     });
   });
-  $$(".combo-add").forEach(function (b, i) {
-    b.addEventListener("click", function () {
-      var combo = i === 0
-        ? [["Intel Core Ultra 9 285K", 589.99, "assets/p-cpu-ultra9.webp"], ["ASUS ROG Strix Z890-E", 449.99, "assets/mobo.webp"], ["CORSAIR Vengeance 32GB DDR5", 124.99, "assets/ram.webp"]]
-        : [["Intel Core i7-14700K", 390.99, "assets/cpu.webp"], ["ASUS Z790 GAMING WIFI7", 169.99, "assets/hero-rig.webp"], ["CORSAIR Vengeance 32GB DDR5", 124.99, "assets/ram.webp"]];
-      combo.forEach(function (p) { addToCart(p[0], p[1], p[2]); });
-    });
-  });
-
   /* ---------- filter + sort ---------- */
   var state = { cat: "all", q: "", min: null, max: null, sort: "pop", rate: 0, ship: [] };
 
@@ -2163,18 +2167,36 @@
   function bind() {
     wrap.querySelector(".acct-x").onclick = close;
     wrap.querySelector(".acct-form").addEventListener("submit", submit);
+    wrap.querySelectorAll(".acct-form input").forEach(function (i) {
+      i.addEventListener("input", function () {
+        i.classList.remove("bad");
+        var e = wrap.querySelector(".acct-err");
+        if (e && !wrap.querySelector(".acct-form input.bad")) e.hidden = true;
+      });
+    });
   }
 
   function submit(e) {
     e.preventDefault();
     var f = e.target, err = wrap.querySelector(".acct-err");
     var fn = f.fn.value.trim(), ln = f.ln.value.trim(), id = f.id.value.trim(), pw = f.pw.value;
-    function fail(m) { err.textContent = m; err.hidden = false; }
-    if (!fn || !ln || !id || !pw) return fail(L("Please fill every field.", "همه فیلدها را پر کن."));
+    function fail(m, field) {
+      err.textContent = m; err.hidden = false;
+      if (field) {
+        f.querySelectorAll("input").forEach(function (i) { i.classList.remove("bad"); });
+        field.classList.add("bad");
+        field.focus();
+      }
+    }
+    f.querySelectorAll("input").forEach(function (i) { i.classList.remove("bad"); });
+    if (!fn) return fail(L("Type your first name.", "نامت را وارد کن."), f.fn);
+    if (!ln) return fail(L("Type your last name.", "نام خانوادگی‌ات را وارد کن."), f.ln);
+    if (!id) return fail(L("Type your email or mobile number.", "ایمیل یا شمارهٔ موبایلت را وارد کن."), f.id);
+    if (!pw) return fail(L("Choose a password.", "یک رمز عبور بگذار."), f.pw);
     var isMail = /^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(id);
     var isPhone = /^[+\d][\d\s()-]{7,}$/.test(id);
-    if (!isMail && !isPhone) return fail(L("Enter a valid email or mobile number.", "ایمیل یا شمارهٔ موبایل معتبر وارد کن."));
-    if (pw.length < 8) return fail(L("Password needs at least 8 characters.", "رمز عبور حداقل ۸ کاراکتر باشد."));
+    if (!isMail && !isPhone) return fail(L("That email or mobile number does not look right.", "این ایمیل یا شمارهٔ موبایل درست به نظر نمی‌رسد."), f.id);
+    if (pw.length < 8) return fail(L("Password needs at least 8 characters.", "رمز عبور حداقل ۸ کاراکتر باشد."), f.pw);
     err.hidden = true;
     try { localStorage.setItem("nexus-user", JSON.stringify({ fn: fn, ln: ln, id: id })); } catch (e2) {}
     var b = document.getElementById("acctBtn");
@@ -3189,6 +3211,32 @@
 
   recalc();
   new MutationObserver(recalc).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+
+  /* ---------- add only what is ticked ---------- */
+  var IMG = ["assets/p-cpu-ultra9.webp", "assets/mobo.webp", "assets/ram.webp", "assets/gpu-cut.webp"];
+  var addBtn = document.getElementById("bldAdd");
+  if (addBtn) addBtn.addEventListener("click", function () {
+    var picked = steps.filter(function (s) { return s.classList.contains("picked"); });
+    if (!picked.length) {
+      hint.textContent = fa() ? "اول یک قطعه انتخاب کن" : "Pick a part first";
+      hint.classList.add("bld-warn");
+      addBtn.classList.add("shake");
+      setTimeout(function () { addBtn.classList.remove("shake"); }, 420);
+      setTimeout(function () { hint.classList.remove("bld-warn"); recalc(); }, 2400);
+      return;
+    }
+    var rate = picked.length >= 3 ? 0.10 : (picked.length === 2 ? 0.05 : 0);
+    var items = picked.map(function (s) {
+      var idx = steps.indexOf(s);
+      var p = parseFloat(s.dataset.p);
+      return {
+        name: (s.dataset.name || "").trim(),
+        price: Math.round(p * (1 - rate) * 100) / 100,
+        img: IMG[idx] || "assets/ram.webp"
+      };
+    });
+    if (window.__addBundle) window.__addBundle(items);
+  });
 })();
 </script>
 

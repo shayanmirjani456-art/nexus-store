@@ -3168,3 +3168,11 @@ html.lang-switching .scrim{ transition:none !important; }
     background-attachment: scroll !important;
   }
 }
+
+/* ---------- account form: readable error + field highlight ---------- */
+.acct-err{ margin:2px 0 0; font-size:12.5px; line-height:1.45; color:#c62828; }
+html[data-mode="dark"] .acct-err{ color:#ff9b9b; }
+.acct-form input.bad{ border-color:#e5484d !important; box-shadow:0 0 0 3px rgba(229,72,77,.16) !important; }
+.acct-go.shake, .combo-add.shake{ animation:bldShake .42s ease; }
+@keyframes bldShake{ 0%,100%{transform:translateX(0)} 25%{transform:translateX(-5px)} 75%{transform:translateX(5px)} }
+.bld-warn{ color:#ffb4b4 !important; font-weight:700; }
