@@ -3506,6 +3506,9 @@ html[data-mode="dark"] .dpromo-x{ border-color:#243244; color:#8ea3b8; }
   .fday-timer{ font-size:11px; gap:6px; }
 }
 
+/* hidden rows must really hide (display:flex on .dsum beats the [hidden] attribute) */
+.dsum[hidden], .dpromo-msg[hidden]{ display:none !important; }
+
 </style>
 </head>
 <body>
