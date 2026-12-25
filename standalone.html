@@ -4617,12 +4617,18 @@ html[data-mode="dark"] .dpromo-x{ border-color:#243244; color:#8ea3b8; }
       .replace(/[\s\u200c\u200e\u200f\-_]/g, "")
       .toUpperCase();
   }
-  function promoMsg(en, fa, kind) {
+  var promoState = null;
+  function paintPromoMsg() {
     var el = $("#promoMsg");
     if (!el) return;
-    el.textContent = window.__isFa() ? fa : en;
-    el.className = "dpromo-msg" + (kind ? " " + kind : "");
+    if (!promoState) { el.hidden = true; el.textContent = ""; return; }
+    el.textContent = window.__isFa() ? promoState.fa : promoState.en;
+    el.className = "dpromo-msg" + (promoState.kind ? " " + promoState.kind : "");
     el.hidden = false;
+  }
+  function promoMsg(en, fa, kind) {
+    promoState = { en: en, fa: fa, kind: kind };
+    paintPromoMsg();
   }
   function promoApply(raw) {
     var key = normCode(raw);
@@ -4660,6 +4666,11 @@ html[data-mode="dark"] .dpromo-x{ border-color:#243244; color:#8ea3b8; }
     cart.forEach(function (i) { n += i.qty; sum += i.qty * i.price; });
     var _cc = $("#cartCount"); _cc.textContent = n; _cc.hidden = (n === 0);
     $("#dsum").textContent = money(sum);
+    /* the site-wide price painter rewrites anything carrying data-usd (it stamps "$0.00"
+       from the markup before our first render) — drop it so the cart maths stays ours */
+    ["#dsum", "#doff", "#dtotal"].forEach(function (sel) {
+      var el = $(sel); if (el) el.removeAttribute("data-usd");
+    });
 
     /* discount + total rows */
     var off = (promoPct && sum > 0) ? sum * promoPct / 100 : 0;
@@ -4673,7 +4684,8 @@ html[data-mode="dark"] .dpromo-x{ border-color:#243244; color:#8ea3b8; }
         $("#doff").textContent = "−" + money(off);
       }
     }
-    if (totRow) { totRow.hidden = !off; if (off) $("#dtotal").textContent = money(sum - off); }
+    if (totRow) { totRow.hidden = !off; if (off) { $("#dtotal").textContent = money(sum - off); $("#dtotal").removeAttribute("data-usd"); } }
+    paintPromoMsg();
 
     /* placeholder follows the active language */
     var pi = $("#promoInput");
@@ -4706,7 +4718,7 @@ html[data-mode="dark"] .dpromo-x{ border-color:#243244; color:#8ea3b8; }
   $("#promoClear").addEventListener("click", function () {
     promoCode = null; promoPct = 0;
     $("#promoInput").value = "";
-    $("#promoMsg").hidden = true;
+    promoState = null;
     renderCart();
   });
   $("#cartBtn").addEventListener("click", openCart);
