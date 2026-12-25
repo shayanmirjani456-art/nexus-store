@@ -3287,7 +3287,7 @@ html[data-mode="dark"] .dpromo-x{ border-color:#243244; color:#8ea3b8; }
   box-shadow:0 28px 60px -36px rgba(0,0,0,.9);
 }
 .fday-inner{
-  position:relative; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,480px);
+  position:relative; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,620px);
   gap:28px; align-items:center; padding:20px; border-radius:19px; overflow:hidden; color:#eaf2fb;
   background:
     radial-gradient(620px 280px at 10% 0%, rgba(242,179,61,.18), transparent 70%),
@@ -3311,12 +3311,12 @@ html[data-mode="dark"] .dpromo-x{ border-color:#243244; color:#8ea3b8; }
   box-shadow:0 18px 40px -26px rgba(0,0,0,.95), 0 0 0 1px rgba(242,179,61,.22);
 }
 .fday-media img{
-  display:block; width:100%; height:100%; aspect-ratio:4/3; object-fit:cover;
+  display:block; width:100%; height:100%; aspect-ratio:5/3; object-fit:cover;
   transition:transform .6s ease;
 }
 .fday-card:hover .fday-media img{ transform:scale(1.04); }
 .fday-off{
-  position:absolute; inset-inline-start:12px; top:12px; padding:7px 13px; border-radius:999px;
+  position:absolute; left:12px; top:12px; padding:7px 13px; border-radius:999px;
   font-size:12px; font-weight:800; color:#1a1206; letter-spacing:.02em;
   background:linear-gradient(180deg,#ffe6a8,#f2b33d);
   box-shadow:0 12px 26px -12px rgba(242,179,61,.9);
@@ -3331,7 +3331,7 @@ html[data-mode="dark"] .dpromo-x{ border-color:#243244; color:#8ea3b8; }
   padding:5px 11px; border-radius:999px;
 }
 .fday-body h2{ font-size:clamp(20px,2.2vw,30px); font-weight:800; line-height:1.4; color:#fff; }
-.fday-body p{ font-size:13px; line-height:1.95; color:#a7bbcf; max-width:min(760px,100%); }
+.fday-body p{ font-size:13px; line-height:1.95; color:#a7bbcf; max-width:100%; }
 .fday-coderow{ display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:4px; }
 .fday-code{
   font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:clamp(18px,1.9vw,24px);
@@ -3354,6 +3354,7 @@ html[data-mode="dark"] .dpromo-x{ border-color:#243244; color:#8ea3b8; }
 @media (max-width:900px){
   .sec.fdaycard{ margin-top:22px; }
   .fday-inner{ grid-template-columns:1fr; gap:14px; padding:13px; border-radius:16px; }
+  .fday-off{ top:auto; bottom:10px; left:50%; transform:translateX(-50%); font-size:11px; padding:6px 11px; }
   .fday-body, .fday-media{ grid-column:auto; grid-row:auto; }
   .fday-media{ order:-1; }
   .fday-body{ padding:0 2px 2px; }
