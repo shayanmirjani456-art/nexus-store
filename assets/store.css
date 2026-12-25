@@ -3177,70 +3177,212 @@ html[data-mode="dark"] .acct-err{ color:#ff9b9b; }
 @keyframes bldShake{ 0%,100%{transform:translateX(0)} 25%{transform:translateX(-5px)} 75%{transform:translateX(5px)} }
 .bld-warn{ color:#ffb4b4 !important; font-weight:700; }
 
-/* ---------- yalda campaign: short video box (facade, click to load the player) ---------- */
-.sec.yalda{ margin-top:30px; }
-.yalda-card{
-  display:grid; grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr); gap:26px; align-items:center;
-  padding:22px; border-radius:18px; color:#eaf2fb; overflow:hidden;
+/* ============================================================
+   campaign cards — Yalda video + Father's day discount code
+   surface: pointer spotlight, hairline gradient frame, film
+   grain, slow sheen sweep. CSS only, no libraries.
+   ============================================================ */
+.cmp-card{
+  --mx:50%; --my:0%;
+  position:relative; padding:1px; border-radius:24px; isolation:isolate;
   background:
-    radial-gradient(520px 260px at 88% 10%, rgba(242,179,61,.18), transparent 70%),
-    linear-gradient(135deg,#0b1b2e 0%,#111a26 56%,#1b2536 100%);
-  border:1px solid rgba(242,179,61,.26);
-  box-shadow:0 24px 52px -40px rgba(0,0,0,.95);
+    radial-gradient(560px circle at var(--mx) var(--my), rgba(255,224,164,.78), rgba(242,179,61,.15) 40%, rgba(242,179,61,.10) 66%, rgba(96,150,255,.22) 100%);
+  box-shadow:0 34px 80px -46px rgba(0,0,0,1), 0 8px 26px -18px rgba(0,0,0,.85);
+  transition:box-shadow .4s ease, transform .35s cubic-bezier(.2,.8,.2,1);
 }
-.yalda-copy{ display:flex; flex-direction:column; align-items:flex-start; gap:10px; padding:6px 4px; min-width:0; }
-.yalda-kick{
-  font-size:11px; font-weight:700; letter-spacing:.06em; color:#f2b33d;
-  background:rgba(242,179,61,.1); border:1px solid rgba(242,179,61,.4);
-  padding:5px 11px; border-radius:999px;
+.cmp-card:hover{ transform:translateY(-2px); box-shadow:0 44px 96px -48px rgba(0,0,0,1), 0 10px 30px -18px rgba(0,0,0,.9); }
+.cmp-inner{
+  position:relative; border-radius:23px; overflow:hidden; color:#e9f1fb;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08);
 }
-.yalda-copy h2{ font-size:clamp(19px,2vw,26px); font-weight:800; line-height:1.45; color:#fff; }
-.yalda-copy p{ font-size:12.8px; line-height:1.95; color:#a7bbcf; }
-.yalda-cta{
-  display:inline-flex; align-items:center; gap:6px; font-size:12.5px; font-weight:700;
-  color:#0b1320; background:linear-gradient(180deg,#ffd98a,#f2b33d);
-  padding:9px 16px; border-radius:10px; transition:filter .18s ease, transform .18s ease;
+.cmp-inner::before{               /* film grain */
+  content:""; position:absolute; inset:0; z-index:1; pointer-events:none; opacity:.22; mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:120px 120px;
 }
-.yalda-cta:hover{ filter:brightness(1.06); transform:translateY(-1px); }
-.yalda-player{ margin:0; min-width:0; }
+.cmp-inner::after{                /* spotlight that follows the pointer */
+  content:""; position:absolute; inset:0; z-index:2; pointer-events:none; opacity:0; transition:opacity .45s ease;
+  background:radial-gradient(420px circle at var(--mx) var(--my), rgba(255,228,180,.14), rgba(255,228,180,.05) 42%, transparent 72%);
+}
+.cmp-card:hover .cmp-inner::after{ opacity:1; }
+.cmp-sheen{                       /* slow light sweep */
+  position:absolute; top:-60%; bottom:-60%; left:0; width:34%; z-index:4; pointer-events:none;
+  background:linear-gradient(100deg, transparent, rgba(255,255,255,.05) 42%, rgba(255,226,160,.12) 52%, transparent);
+  transform:translateX(-180%) skewX(-16deg); animation:cmpSheen 9s ease-in-out infinite;
+}
+@keyframes cmpSheen{ 0%{transform:translateX(-180%) skewX(-16deg)} 55%,100%{transform:translateX(420%) skewX(-16deg)} }
+
+.cmp-eyebrow{
+  display:inline-flex; align-items:center; gap:8px; font-size:11px; font-weight:700; letter-spacing:.03em;
+  color:#f4c26b; padding:6px 13px 6px 12px; border-radius:999px;
+  background:rgba(242,179,61,.09); border:1px solid rgba(242,179,61,.30);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
+}
+.cmp-eyebrow i{ width:6px; height:6px; border-radius:50%; background:#f2b33d; box-shadow:0 0 0 3px rgba(242,179,61,.16); }
+
+.cmp-cta{
+  position:relative; display:inline-flex; align-items:center; gap:8px; margin-top:2px;
+  padding:11px 18px; border-radius:12px; font-size:12.5px; font-weight:800; color:#1a1206;
+  background:linear-gradient(180deg,#ffe8b4,#f2b33d 62%,#e0a02c);
+  box-shadow:0 16px 34px -18px rgba(242,179,61,.95), inset 0 1px 0 rgba(255,255,255,.7);
+  transition:transform .2s cubic-bezier(.2,.8,.2,1), box-shadow .2s ease, filter .2s ease;
+}
+.cmp-cta:hover{ transform:translateY(-1px); filter:brightness(1.05); box-shadow:0 22px 42px -18px rgba(242,179,61,1), inset 0 1px 0 rgba(255,255,255,.75); }
+.cmp-cta:active{ transform:translateY(0); }
+.cmp-cta svg{ width:14px; height:14px; fill:currentColor; }
+html[dir="rtl"] .cmp-cta svg{ transform:scaleX(-1); }
+
+/* ---------- Yalda card ---------- */
+.sec.yalda{ margin-top:30px; }
+.cmp-inner--yalda{
+  display:grid; grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr); gap:30px; align-items:center; padding:22px;
+  background:
+    radial-gradient(700px 340px at 92% -14%, rgba(122,92,255,.30), transparent 62%),
+    radial-gradient(560px 300px at 4% 108%, rgba(242,179,61,.20), transparent 66%),
+    linear-gradient(135deg,#060b16 0%,#0a1122 46%,#131a2c 100%);
+}
+.yalda-copy{
+  position:relative; z-index:3; display:flex; flex-direction:column; align-items:flex-start;
+  gap:12px; padding:6px 4px; min-width:0;
+}
+.yalda-copy h2{
+  font-size:clamp(20px,2.1vw,30px); font-weight:800; line-height:1.45; letter-spacing:-.01em; color:#fff;
+  background:linear-gradient(180deg,#ffffff 32%, #cddff6 100%);
+  -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+}
+.yalda-copy p{ font-size:12.8px; line-height:2; color:#a8bcd2; max-width:100%; }
+.yalda-player{ position:relative; z-index:3; margin:0; min-width:0; }
 .yalda-frame{
-  position:relative; aspect-ratio:16/9; border-radius:12px; overflow:hidden; background:#050a10;
-  box-shadow:0 18px 40px -26px rgba(0,0,0,.95), 0 0 0 1px rgba(255,255,255,.07);
+  position:relative; aspect-ratio:16/9; border-radius:16px; overflow:hidden; background:#04080f;
+  box-shadow:0 26px 60px -32px rgba(0,0,0,1), inset 0 0 0 1px rgba(255,255,255,.09);
 }
-.yalda-frame iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; display:block; }
+.yalda-frame::after{              /* vignette keeps the play button readable on bright frames */
+  content:""; position:absolute; inset:0; z-index:1; pointer-events:none; border-radius:inherit;
+  background:radial-gradient(125% 95% at 50% 50%, transparent 52%, rgba(3,6,12,.5) 100%);
+}
+.yalda-frame iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; display:block; z-index:2; }
 .yalda-facade{
-  position:absolute; inset:0; width:100%; height:100%; padding:0; display:block; background:#050a10;
-  transition:opacity .3s ease, visibility .3s ease;
+  position:absolute; inset:0; width:100%; height:100%; padding:0; display:block; z-index:0; background:#04080f;
+  transition:opacity .35s ease, visibility .35s ease;
 }
-.yalda-facade img{ width:100%; height:100%; object-fit:cover; display:block; transition:transform .5s ease, filter .4s ease; }
-.yalda-facade:hover img{ transform:scale(1.03); filter:brightness(1.06); }
+.yalda-facade img{ width:100%; height:100%; object-fit:cover; display:block; transition:transform .7s cubic-bezier(.2,.8,.2,1), filter .5s ease; }
+.yalda-facade:hover img{ transform:scale(1.035); filter:saturate(1.05) brightness(1.03); }
 .yalda-facade.is-hidden{ opacity:0; visibility:hidden; pointer-events:none; }
 .yalda-btn{
-  position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
-  width:70px; height:70px; border-radius:50%; display:grid; place-items:center;
-  background:radial-gradient(circle at 35% 30%,#ffe7b4,#f2b33d 62%,#c98a1b 100%);
-  box-shadow:0 14px 30px rgba(0,0,0,.5), 0 0 0 0 rgba(242,179,61,.5);
-  animation:yaldaPulse 2.6s ease-out infinite; transition:transform .2s ease;
+  position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); z-index:3;
+  width:86px; height:86px; border-radius:50%; display:grid; place-items:center;
+  background:radial-gradient(circle at 34% 26%, #fff3d2, #f7c667 42%, #e5a12b 78%, #c8891c);
+  box-shadow:0 22px 46px rgba(0,0,0,.55), inset 0 2px 0 rgba(255,255,255,.85), inset 0 -6px 14px rgba(150,95,10,.35);
+  transition:transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s ease;
 }
-.yalda-facade:hover .yalda-btn{ transform:translate(-50%,-50%) scale(1.06); }
-.yalda-btn svg{ width:24px; height:24px; fill:#0b131b; margin-inline-start:2px; }
-@keyframes yaldaPulse{
-  0%{ box-shadow:0 14px 30px rgba(0,0,0,.5), 0 0 0 0 rgba(242,179,61,.45); }
-  70%{ box-shadow:0 14px 30px rgba(0,0,0,.5), 0 0 0 20px rgba(242,179,61,0); }
-  100%{ box-shadow:0 14px 30px rgba(0,0,0,.5), 0 0 0 0 rgba(242,179,61,0); }
+.yalda-btn::before, .yalda-btn::after{
+  content:""; position:absolute; inset:-2px; border-radius:50%; border:1px solid rgba(242,179,61,.55);
+  animation:yaldaRing 3s cubic-bezier(.2,.6,.3,1) infinite;
 }
-@media (max-width:900px){
-  .sec.yalda{ margin-top:22px; }
-  .yalda-card{ grid-template-columns:1fr; gap:14px; padding:13px; border-radius:14px; }
-  .yalda-player{ order:-1; }
-  .yalda-copy{ padding:0 2px 4px; }
+.yalda-btn::after{ animation-delay:1.5s; }
+@keyframes yaldaRing{
+  0%{ transform:scale(1); opacity:.65; }
+  70%{ transform:scale(1.55); opacity:0; }
+  100%{ transform:scale(1.55); opacity:0; }
+}
+.yalda-facade:hover .yalda-btn{
+  transform:translate(-50%,-50%) scale(1.06);
+  box-shadow:0 26px 52px rgba(0,0,0,.6), inset 0 2px 0 rgba(255,255,255,.9), 0 0 0 8px rgba(242,179,61,.10);
+}
+.yalda-btn svg{ width:26px; height:26px; fill:#141008; margin-inline-start:3px; }
+
+/* ---------- Father's day card ---------- */
+.sec.fdaycard{ margin-top:26px; }
+.cmp-inner--fday{
+  display:grid; grid-template-columns:minmax(0,1fr) minmax(0,600px); gap:30px; align-items:center; padding:22px;
+  background:
+    radial-gradient(700px 360px at 96% -14%, rgba(242,179,61,.22), transparent 62%),
+    radial-gradient(620px 320px at 2% 112%, rgba(70,110,255,.20), transparent 66%),
+    linear-gradient(135deg,#050b15 0%,#0a1421 50%,#121a28 100%);
+}
+.fday-body{
+  position:relative; z-index:3; grid-column:1; grid-row:1; display:flex; flex-direction:column;
+  align-items:flex-start; gap:12px; min-width:0; padding:4px 2px;
+}
+.fday-body h2{
+  font-size:clamp(20px,2.2vw,30px); font-weight:800; line-height:1.42; letter-spacing:-.01em; color:#fff;
+  background:linear-gradient(180deg,#ffffff 32%, #cddff6 100%);
+  -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+}
+.fday-body p{ font-size:13px; line-height:1.95; color:#a8bcd2; max-width:100%; }
+.fday-media{
+  position:relative; z-index:3; grid-column:2; grid-row:1; margin:0; border-radius:16px; overflow:hidden;
+  box-shadow:0 26px 60px -32px rgba(0,0,0,1), inset 0 0 0 1px rgba(255,255,255,.09);
+}
+.fday-media img{
+  display:block; width:100%; height:100%; aspect-ratio:5/3; object-fit:cover;
+  transition:transform .7s cubic-bezier(.2,.8,.2,1);
+}
+.cmp-card:hover .fday-media img{ transform:scale(1.03); }
+
+.fday-row{ display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-top:2px; }
+.fday-ticket{
+  position:relative; display:inline-flex; align-items:stretch; border-radius:14px; overflow:hidden;
+  background:linear-gradient(180deg, rgba(255,255,255,.075), rgba(255,255,255,.02));
+  border:1px solid rgba(242,179,61,.34);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08), 0 18px 40px -26px rgba(0,0,0,.9);
+}
+.fday-ticket-off{
+  display:inline-flex; align-items:baseline; gap:3px; padding:11px 15px;
+  background:linear-gradient(180deg, rgba(242,179,61,.22), rgba(242,179,61,.05));
+}
+.fday-ticket-off b{ font-size:25px; font-weight:900; line-height:1; color:#ffdf9a; letter-spacing:-.02em; }
+.fday-ticket-off i{ font-style:normal; font-size:12.5px; font-weight:800; color:#f2b33d; }
+.fday-ticket-sep{ width:1px; background:repeating-linear-gradient(180deg, rgba(242,179,61,.55) 0 5px, transparent 5px 10px); }
+.fday-ticket-main{ display:flex; flex-direction:column; gap:3px; padding:9px 16px; }
+.fday-ticket-lbl{ font-size:10px; color:#93a8bd; letter-spacing:.03em; }
+.fday-code{
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:20px; font-weight:800;
+  letter-spacing:.08em; color:#ffdf9a; direction:ltr; line-height:1.2;
+}
+.fday-copy{
+  display:inline-flex; align-items:center; gap:8px; font-size:12.5px; font-weight:800; cursor:pointer;
+  color:#1a1206; padding:13px 18px; border-radius:12px;
+  background:linear-gradient(180deg,#ffe8b4,#f2b33d 62%,#e0a02c);
+  box-shadow:0 18px 36px -20px rgba(242,179,61,.95), inset 0 1px 0 rgba(255,255,255,.7);
+  transition:transform .2s cubic-bezier(.2,.8,.2,1), filter .2s ease, background .2s ease;
+}
+.fday-copy:hover{ transform:translateY(-1px); filter:brightness(1.05); }
+.fday-copy:active{ transform:translateY(0); }
+.fday-copy svg{ width:15px; height:15px; fill:currentColor; }
+.fday-copy.is-done{ background:linear-gradient(180deg,#cdf6dd,#7bd79c); }
+.fday-note{ font-size:11.5px; color:#7f93a8; }
+.fday-timer{ display:flex; align-items:center; flex-wrap:wrap; gap:7px; font-size:11.5px; color:#8ea3b8; }
+.fday-timer b{
+  display:inline-block; min-width:2.1ch; text-align:center; padding:3px 6px; border-radius:7px;
+  background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.07);
+  color:#ffdf9a; font-size:13px; font-weight:800; font-variant-numeric:tabular-nums;
+}
+.fday-timer i{ font-style:normal; }
+.fday-colon{ color:#5d7085; font-weight:700; }
+
+/* ---------- campaign cards on narrow screens ---------- */
+@media (max-width:980px){
+  .sec.yalda, .sec.fdaycard{ margin-top:22px; }
+  .cmp-card{ border-radius:20px; }
+  .cmp-inner{ border-radius:19px; }
+  .cmp-inner--yalda, .cmp-inner--fday{ grid-template-columns:1fr; gap:16px; padding:14px; }
+  .yalda-player, .fday-media{ order:-1; }
+  .fday-body, .fday-media{ grid-column:auto; grid-row:auto; }
+  .fday-body{ padding:0 2px 2px; }
+  .yalda-copy{ padding:0 2px 2px; }
   .yalda-copy p{ font-size:12.5px; }
-  .yalda-btn{ width:56px; height:56px; }
+  .fday-body p{ font-size:12.5px; }
+  .yalda-btn{ width:64px; height:64px; }
   .yalda-btn svg{ width:20px; height:20px; }
+  .fday-ticket-off b{ font-size:22px; }
+  .fday-code{ font-size:18px; }
+  .fday-row{ gap:10px; }
+  .fday-copy{ padding:12px 16px; }
 }
 @media (prefers-reduced-motion:reduce){
-  .yalda-btn{ animation:none; }
-  .yalda-facade img, .yalda-cta{ transition:none; }
+  .cmp-sheen, .yalda-btn::before, .yalda-btn::after{ display:none; animation:none; }
+  .cmp-card, .cmp-cta, .fday-copy, .yalda-btn, .yalda-facade img, .fday-media img{ transition:none; }
 }
 
 /* ---------- cart: discount code field ---------- */
@@ -3278,111 +3420,6 @@ html[data-mode="dark"] .dpromo-btn{ background:#16202e; border-color:#243244; co
 html[data-mode="dark"] .dpromo-btn:hover{ border-color:#5aa2ff; color:#8fc0ff; }
 html[data-mode="dark"] .drawer .dsum-off b{ color:#5fd08a !important; }
 html[data-mode="dark"] .dpromo-x{ border-color:#243244; color:#8ea3b8; }
-
-/* ---------- father's day offer card (discount code) ---------- */
-.sec.fdaycard{ margin-top:26px; }
-.fday-card{
-  position:relative; padding:1px; border-radius:20px;
-  background:linear-gradient(120deg, rgba(242,179,61,.9), rgba(242,179,61,.12) 32%, rgba(88,150,255,.28) 64%, rgba(242,179,61,.6));
-  box-shadow:0 28px 60px -36px rgba(0,0,0,.9);
-}
-.fday-inner{
-  position:relative; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,620px);
-  gap:28px; align-items:center; padding:20px; border-radius:19px; overflow:hidden; color:#eaf2fb;
-  background:
-    radial-gradient(620px 280px at 10% 0%, rgba(242,179,61,.18), transparent 70%),
-    radial-gradient(520px 240px at 92% 100%, rgba(61,155,255,.16), transparent 72%),
-    linear-gradient(135deg,#07131e 0%,#0c1622 55%,#18202e 100%);
-}
-.fday-inner::after{
-  content:""; position:absolute; top:-45%; bottom:-45%; left:0; width:36%; pointer-events:none;
-  background:linear-gradient(100deg, transparent, rgba(255,255,255,.06) 45%, rgba(255,215,130,.13) 55%, transparent);
-  transform:translateX(-160%) skewX(-14deg);
-  animation:fdayShine 7.5s ease-in-out infinite;
-}
-@keyframes fdayShine{
-  0%{ transform:translateX(-160%) skewX(-14deg); }
-  60%,100%{ transform:translateX(420%) skewX(-14deg); }
-}
-.fday-body{ grid-column:1; grid-row:1; }
-.fday-media{
-  grid-column:2; grid-row:1;
-  position:relative; margin:0; border-radius:14px; overflow:hidden;
-  box-shadow:0 18px 40px -26px rgba(0,0,0,.95), 0 0 0 1px rgba(242,179,61,.22);
-}
-.fday-media img{
-  display:block; width:100%; height:100%; aspect-ratio:5/3; object-fit:cover;
-  transition:transform .6s ease;
-}
-.fday-card:hover .fday-media img{ transform:scale(1.04); }
-.fday-off{
-  position:absolute; left:12px; top:12px; padding:7px 13px; border-radius:999px;
-  font-size:12px; font-weight:800; color:#1a1206; letter-spacing:.02em;
-  background:linear-gradient(180deg,#ffe6a8,#f2b33d);
-  box-shadow:0 12px 26px -12px rgba(242,179,61,.9);
-}
-.fday-body{
-  position:relative; z-index:1; display:flex; flex-direction:column; align-items:flex-start;
-  gap:10px; padding:4px 2px; min-width:0;
-}
-.fday-kick{
-  font-size:11px; font-weight:700; letter-spacing:.04em; color:#f2b33d;
-  background:rgba(242,179,61,.1); border:1px solid rgba(242,179,61,.38);
-  padding:5px 11px; border-radius:999px;
-}
-.fday-body h2{ font-size:clamp(20px,2.2vw,30px); font-weight:800; line-height:1.4; color:#fff; }
-.fday-body p{ font-size:13px; line-height:1.95; color:#a7bbcf; max-width:100%; }
-.fday-coderow{ display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:4px; }
-.fday-code{
-  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:clamp(18px,1.9vw,24px);
-  font-weight:800; letter-spacing:.06em; color:#ffd98a; padding:11px 20px; border-radius:12px;
-  border:1.5px dashed rgba(242,179,61,.65);
-  background:linear-gradient(180deg, rgba(242,179,61,.16), rgba(242,179,61,.04));
-  box-shadow:inset 0 0 24px rgba(242,179,61,.12), 0 12px 30px -18px rgba(242,179,61,.7);
-}
-.fday-copy{
-  display:inline-flex; align-items:center; gap:7px; font-size:12.5px; font-weight:800; cursor:pointer;
-  color:#1a1206; padding:12px 18px; border-radius:12px;
-  background:linear-gradient(180deg,#ffe6a8,#f2b33d);
-  box-shadow:0 14px 30px -16px rgba(242,179,61,.9);
-  transition:transform .18s ease, filter .18s ease, background .18s ease;
-}
-.fday-copy:hover{ transform:translateY(-1px); filter:brightness(1.06); }
-.fday-copy svg{ width:15px; height:15px; fill:currentColor; }
-.fday-copy.is-done{ background:linear-gradient(180deg,#c8f5d8,#7bd79c); }
-.fday-note{ font-size:11.5px; color:#7f93a8; }
-@media (max-width:900px){
-  .sec.fdaycard{ margin-top:22px; }
-  .fday-inner{ grid-template-columns:1fr; gap:14px; padding:13px; border-radius:16px; }
-  .fday-off{ top:auto; bottom:10px; left:50%; transform:translateX(-50%); font-size:11px; padding:6px 11px; }
-  .fday-body, .fday-media{ grid-column:auto; grid-row:auto; }
-  .fday-media{ order:-1; }
-  .fday-body{ padding:0 2px 2px; }
-  .fday-body p{ font-size:12.5px; }
-  .fday-coderow{ width:100%; }
-  .fday-code{ flex:1 1 150px; text-align:center; padding:11px 14px; }
-  .fday-copy{ flex:0 0 auto; padding:12px 14px; }
-}
-@media (prefers-reduced-motion:reduce){
-  .fday-inner::after{ animation:none; display:none; }
-  .fday-media img, .fday-copy{ transition:none; }
-}
-
-.fday-timer{
-  display:flex; align-items:center; gap:8px; margin-top:2px; flex-wrap:wrap;
-  font-size:11.5px; color:#8fa5ba;
-}
-.fday-timer-k{ color:#93a8bd; }
-.fday-timer-v{ display:inline-flex; align-items:baseline; gap:3px; }
-.fday-timer-v b{
-  font-size:14px; font-weight:800; color:#ffd98a; font-variant-numeric:tabular-nums;
-  min-width:2ch; text-align:center;
-}
-.fday-timer-v i{ font-style:normal; font-size:10.5px; color:#8fa5ba; }
-.fday-timer-colon{ color:#5d7085; font-weight:700; margin:0 -3px; }
-@media (max-width:900px){
-  .fday-timer{ font-size:11px; gap:6px; }
-}
 
 /* hidden rows must really hide (display:flex on .dsum beats the [hidden] attribute) */
 .dsum[hidden], .dpromo-msg[hidden]{ display:none !important; }

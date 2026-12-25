@@ -29,7 +29,7 @@
 <link rel="preload" href="assets/fonts/inter-var-lat.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/estedad-400-ar.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts.css?v=1">
-<link rel="stylesheet" href="assets/store.css?v=33">
+<link rel="stylesheet" href="assets/store.css?v=34">
 </head>
 <body>
 
@@ -215,21 +215,27 @@
 
   <!-- ============ yalda campaign · short video (Aparat, click to play) ============ -->
   <section class="sec yalda" id="yalda">
-    <div class="yalda-card">
-      <div class="yalda-copy">
-        <span class="yalda-kick" data-en="NEXUS YALDA 2026 CAMPAIGN" data-fa="کمپین یلدا نکسوس ۱۴۰۵">NEXUS YALDA 2026 CAMPAIGN</span>
-        <h2 data-en="Yalda night with NEXUS" data-fa="شب یلدا با نکسوس">Yalda night with NEXUS</h2>
-        <p data-en="Watch the short Yalda film. The Aparat player only loads when you tap play, so the homepage keeps its speed." data-fa="ویدیوی کوتاه یلدا رو ببین. پلیر آپارات فقط با کلیک تو لود می‌شه تا سرعت صفحه پایین نیاد.">Watch the short Yalda film. The Aparat player only loads when you tap play, so the homepage keeps its speed.</p>
-        <a class="yalda-cta" href="#combos" data-en="Build a Yalda combo" data-fa="پکیج‌های یلدا را ببین">Build a Yalda combo</a>
-      </div>
-      <figure class="yalda-player" id="yaldaPlayer" data-aparat="dlctrs6">
-        <div class="yalda-frame" id="yaldaFrame">
-          <button class="yalda-facade" id="yaldaPlay" type="button" aria-label="Play the Yalda video">
-            <img src="assets/yalda-banner.webp" width="1280" height="720" loading="lazy" decoding="async" alt="یلدا مبارک — تخفیف‌های داغ نکسوس">
-            <span class="yalda-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
-          </button>
+    <div class="cmp-card yalda-card">
+      <div class="cmp-inner cmp-inner--yalda">
+        <span class="cmp-sheen" aria-hidden="true"></span>
+        <div class="yalda-copy">
+          <span class="cmp-eyebrow"><i aria-hidden="true"></i><span data-en="NEXUS YALDA 2026 CAMPAIGN" data-fa="کمپین یلدا نکسوس ۱۴۰۵">NEXUS YALDA 2026 CAMPAIGN</span></span>
+          <h2 data-en="Yalda night with NEXUS" data-fa="شب یلدا با نکسوس">Yalda night with NEXUS</h2>
+          <p data-en="Watch the short Yalda film. The Aparat player only loads when you tap play, so the homepage keeps its speed." data-fa="ویدیوی کوتاه یلدا رو ببین. پلیر آپارات فقط با کلیک تو لود می‌شه تا سرعت صفحه پایین نیاد.">Watch the short Yalda film. The Aparat player only loads when you tap play, so the homepage keeps its speed.</p>
+          <a class="cmp-cta" href="#combos">
+            <span data-en="Build a Yalda combo" data-fa="پکیج‌های یلدا را ببین">Build a Yalda combo</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.2 5.2 20 12l-6.8 6.8-1.4-1.4 4.4-4.4H4v-2h12.2l-4.4-4.4z"/></svg>
+          </a>
         </div>
-      </figure>
+        <figure class="yalda-player" id="yaldaPlayer" data-aparat="dlctrs6">
+          <div class="yalda-frame" id="yaldaFrame">
+            <button class="yalda-facade" id="yaldaPlay" type="button" aria-label="Play the Yalda video">
+              <img src="assets/yalda-banner.webp" width="1280" height="720" loading="lazy" decoding="async" alt="یلدا مبارک — تخفیف‌های داغ نکسوس">
+              <span class="yalda-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+            </button>
+          </div>
+        </figure>
+      </div>
     </div>
   </section>
 
@@ -267,32 +273,35 @@
 
   <!-- ============ father's day offer card (discount code) ============ -->
   <section class="sec fdaycard" id="fday" aria-labelledby="fdayTitle">
-    <div class="fday-card">
-      <div class="fday-inner">
+    <div class="cmp-card fday-card">
+      <div class="cmp-inner cmp-inner--fday">
+        <span class="cmp-sheen" aria-hidden="true"></span>
         <figure class="fday-media">
           <img src="assets/father-day-banner.webp" width="1000" height="600" loading="lazy" decoding="async" alt="میلاد امام علی (ع) و روز پدر مبارک باد">
-          <figcaption class="fday-off" data-en="30% OFF" data-fa="۳۰٪ تخفیف">30% OFF</figcaption>
         </figure>
         <div class="fday-body">
-          <span class="fday-kick" data-en="FATHER'S DAY · IMAM ALI'S BIRTHDAY" data-fa="ایونت روز پدر · میلاد امام علی (ع)">FATHER'S DAY · IMAM ALI'S BIRTHDAY</span>
+          <span class="cmp-eyebrow"><i aria-hidden="true"></i><span data-en="FATHER'S DAY · IMAM ALI'S BIRTHDAY" data-fa="ایونت روز پدر · میلاد امام علی (ع)">FATHER'S DAY · IMAM ALI'S BIRTHDAY</span></span>
           <h2 id="fdayTitle" data-en="Father's Day discount code" data-fa="کد تخفیف ویژهٔ روز پدر">Father's Day discount code</h2>
           <p data-en="Type this code at checkout and the discount lands on your total right away. It stays valid until the end of the event." data-fa="این کد را در مرحلهٔ ثبت سفارش وارد کن؛ تخفیف همان‌جا روی مبلغ اعمال می‌شود. فقط تا پایان ایونت معتبر است.">Type this code at checkout and the discount lands on your total right away. It stays valid until the end of the event.</p>
-          <div class="fday-coderow">
-            <span class="fday-code" id="fdayCode" dir="ltr">DAD-1405</span>
+          <div class="fday-row">
+            <div class="fday-ticket">
+              <span class="fday-ticket-off"><b data-en="30%" data-fa="۳۰٪">۳۰٪</b><i data-en="OFF" data-fa="تخفیف">تخفیف</i></span>
+              <span class="fday-ticket-sep" aria-hidden="true"></span>
+              <span class="fday-ticket-main">
+                <span class="fday-ticket-lbl" data-en="Discount code" data-fa="کد تخفیف">کد تخفیف</span>
+                <b class="fday-code" id="fdayCode" dir="ltr">DAD-1405</b>
+              </span>
+            </div>
             <button class="fday-copy" id="fdayCopy" type="button">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
               <span data-en="Copy the code" data-fa="کپی کد تخفیف">Copy the code</span>
             </button>
           </div>
           <p class="fday-note" data-en="You can also type it inside the cart." data-fa="همین کد را در سبد خرید هم می‌توانی وارد کنی.">You can also type it inside the cart.</p>
-          <div class="fday-timer" aria-live="off">
+          <div class="fday-timer">
             <span class="fday-timer-k" data-en="Event ends in" data-fa="پایان ایونت تا">Event ends in</span>
-            <span class="fday-timer-v"><b id="fd-d">40</b><i data-en="days" data-fa="روز">days</i></span>
-            <span class="fday-timer-v"><b id="fd-h">00</b></span>
-            <span class="fday-timer-colon">:</span>
-            <span class="fday-timer-v"><b id="fd-m">00</b></span>
-            <span class="fday-timer-colon">:</span>
-            <span class="fday-timer-v"><b id="fd-s">00</b></span>
+            <b id="fd-d">40</b><i data-en="days" data-fa="روز">days</i>
+            <b id="fd-h">00</b><span class="fday-colon">:</span><b id="fd-m">00</b><span class="fday-colon">:</span><b id="fd-s">00</b>
           </div>
         </div>
       </div>
@@ -3579,6 +3588,39 @@
     d.classList.add("ui-ready");
   }
   requestAnimationFrame(function () { setTimeout(ready, 60); });
+})();
+</script>
+
+<script>
+/* ---------- campaign cards: light follows the pointer (desktop only) ---------- */
+(function () {
+  var cards = document.querySelectorAll(".cmp-card");
+  if (!cards.length) return;
+  var fine = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  if (!fine) return;
+
+  [].forEach.call(cards, function (card) {
+    var raf = null, last = null;
+    function paint() {
+      raf = null;
+      if (!last) return;
+      var r = card.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      var x = Math.max(0, Math.min(1, (last.x - r.left) / r.width));
+      var y = Math.max(0, Math.min(1, (last.y - r.top) / r.height));
+      card.style.setProperty("--mx", (x * 100).toFixed(2) + "%");
+      card.style.setProperty("--my", (y * 100).toFixed(2) + "%");
+    }
+    card.addEventListener("pointermove", function (e) {
+      if (e.pointerType && e.pointerType !== "mouse") return;
+      last = { x: e.clientX, y: e.clientY };
+      if (!raf) raf = requestAnimationFrame(paint);
+    });
+    card.addEventListener("pointerleave", function () {
+      card.style.removeProperty("--mx");
+      card.style.removeProperty("--my");
+    });
+  });
 })();
 </script>
 
