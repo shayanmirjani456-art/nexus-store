@@ -29,7 +29,7 @@
 <link rel="preload" href="assets/fonts/inter-var-lat.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/estedad-400-ar.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts.css?v=1">
-<link rel="stylesheet" href="assets/store.css?v=34">
+<link rel="stylesheet" href="assets/store.css?v=35">
 </head>
 <body>
 
@@ -221,7 +221,7 @@
         <div class="yalda-copy">
           <span class="cmp-eyebrow"><i aria-hidden="true"></i><span data-en="NEXUS YALDA 2026 CAMPAIGN" data-fa="کمپین یلدا نکسوس ۱۴۰۵">NEXUS YALDA 2026 CAMPAIGN</span></span>
           <h2 data-en="Yalda night with NEXUS" data-fa="شب یلدا با نکسوس">Yalda night with NEXUS</h2>
-          <p data-en="Watch the short Yalda film. The Aparat player only loads when you tap play, so the homepage keeps its speed." data-fa="ویدیوی کوتاه یلدا رو ببین. پلیر آپارات فقط با کلیک تو لود می‌شه تا سرعت صفحه پایین نیاد.">Watch the short Yalda film. The Aparat player only loads when you tap play, so the homepage keeps its speed.</p>
+          <p data-en="Yalda night is the longest night of the year: a reason to sit up late with pomegranates, Hafez and a warm table. The NEXUS Yalda campaign brings the gear and the deals for it. Watch the short film, then jump into the Yalda combos." data-fa="شب یلدا بلندترین شب سال است؛ بهانه‌ای برای دور هم جمع شدن، انار و حافظ و یک میز گرم. کمپین یلدا نکسوس هم با تخفیف‌های داغ قطعات و سیستم‌ها آمده تا شب‌های بیداری امسال بهتر بگذرد. ویدیوی کوتاه یلدا را ببین و بعد سراغ پکیج‌های یلدا برو.">Yalda night is the longest night of the year: a reason to sit up late with pomegranates, Hafez and a warm table. The NEXUS Yalda campaign brings the gear and the deals for it. Watch the short film, then jump into the Yalda combos.</p>
           <a class="cmp-cta" href="#combos">
             <span data-en="Build a Yalda combo" data-fa="پکیج‌های یلدا را ببین">Build a Yalda combo</span>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.2 5.2 20 12l-6.8 6.8-1.4-1.4 4.4-4.4H4v-2h12.2l-4.4-4.4z"/></svg>
@@ -3588,6 +3588,38 @@
     d.classList.add("ui-ready");
   }
   requestAnimationFrame(function () { setTimeout(ready, 60); });
+})();
+</script>
+
+<script>
+/* ---------- every homepage card: pointer light (desktop only) ---------- */
+(function () {
+  var cards = document.querySelectorAll(".evt, .cat, .mag-item, .trust, .sp-card, .builder");
+  if (!cards.length) return;
+  if (!(window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches)) return;
+
+  [].forEach.call(cards, function (card) {
+    var raf = null, last = null;
+    function paint() {
+      raf = null;
+      if (!last) return;
+      var r = card.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      var x = Math.max(0, Math.min(1, (last.x - r.left) / r.width));
+      var y = Math.max(0, Math.min(1, (last.y - r.top) / r.height));
+      card.style.setProperty("--mx", (x * 100).toFixed(1) + "%");
+      card.style.setProperty("--my", (y * 100).toFixed(1) + "%");
+    }
+    card.addEventListener("pointermove", function (e) {
+      if (e.pointerType && e.pointerType !== "mouse") return;
+      last = { x: e.clientX, y: e.clientY };
+      if (!raf) raf = requestAnimationFrame(paint);
+    });
+    card.addEventListener("pointerleave", function () {
+      card.style.removeProperty("--mx");
+      card.style.removeProperty("--my");
+    });
+  });
 })();
 </script>
 

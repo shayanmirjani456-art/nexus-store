@@ -3423,3 +3423,43 @@ html[data-mode="dark"] .dpromo-x{ border-color:#243244; color:#8ea3b8; }
 
 /* hidden rows must really hide (display:flex on .dsum beats the [hidden] attribute) */
 .dsum[hidden], .dpromo-msg[hidden]{ display:none !important; }
+
+/* ============================================================
+   premium surface for every card on the homepage
+   (same language as the two campaign cards: hairline gradient
+   frame + a light that follows the pointer, no colour change)
+   ============================================================ */
+:is(.evt, .pcard, .cat, .mag-item, .trust, .sp-card, .builder){ position:relative; }
+
+:is(.evt, .pcard, .cat, .mag-item, .trust, .sp-card, .builder)::before{
+  content:""; position:absolute; inset:0; border-radius:inherit; padding:1px; pointer-events:none; z-index:4;
+  background:linear-gradient(140deg,
+    rgba(11,45,100,.34) 0%, rgba(11,45,100,.05) 26%,
+    rgba(90,150,255,.30) 62%, rgba(242,179,61,.46) 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+          mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor; mask-composite:exclude;
+  opacity:.55; transition:opacity .3s ease;
+}
+html[data-mode="dark"] :is(.evt, .pcard, .cat, .mag-item, .trust, .sp-card, .builder)::before{
+  background:linear-gradient(140deg,
+    rgba(255,255,255,.62) 0%, rgba(255,255,255,.05) 26%,
+    rgba(90,150,255,.34) 62%, rgba(242,179,61,.48) 100%);
+}
+:is(.evt, .pcard, .cat, .mag-item, .trust, .sp-card, .builder):hover::before{ opacity:1; }
+
+:is(.evt, .cat, .mag-item, .trust, .sp-card, .builder)::after{
+  content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; z-index:4;
+  opacity:0; transition:opacity .35s ease;
+  background:radial-gradient(340px circle at var(--mx,50%) var(--my,0%),
+    rgba(255,232,178,.22), rgba(255,232,178,.07) 40%, transparent 72%);
+}
+:is(.evt, .cat, .mag-item, .trust, .sp-card, .builder):hover::after{ opacity:1; }
+html[data-mode="dark"] :is(.evt, .cat, .mag-item, .trust, .sp-card, .builder)::after{
+  background:radial-gradient(340px circle at var(--mx,50%) var(--my,0%),
+    rgba(255,232,178,.14), rgba(160,200,255,.06) 42%, transparent 74%);
+}
+@media (prefers-reduced-motion:reduce){
+  :is(.evt, .pcard, .cat, .mag-item, .trust, .sp-card, .builder)::before,
+  :is(.evt, .cat, .mag-item, .trust, .sp-card, .builder)::after{ transition:none; }
+}
