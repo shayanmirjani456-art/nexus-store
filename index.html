@@ -29,7 +29,7 @@
 <link rel="preload" href="assets/fonts/inter-var-lat.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/estedad-400-ar.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts.css?v=1">
-<link rel="stylesheet" href="assets/store.css?v=32">
+<link rel="stylesheet" href="assets/store.css?v=33">
 </head>
 <body>
 
@@ -217,10 +217,10 @@
   <section class="sec yalda" id="yalda">
     <div class="yalda-card">
       <div class="yalda-copy">
-        <span class="yalda-kick" data-en="YALDA 2026 CAMPAIGN" data-fa="کمپین یلدا ۱۴۰۵">YALDA 2026 CAMPAIGN</span>
+        <span class="yalda-kick" data-en="NEXUS YALDA 2026 CAMPAIGN" data-fa="کمپین یلدا نکسوس ۱۴۰۵">NEXUS YALDA 2026 CAMPAIGN</span>
         <h2 data-en="Yalda night with NEXUS" data-fa="شب یلدا با نکسوس">Yalda night with NEXUS</h2>
         <p data-en="Watch the short Yalda film. The Aparat player only loads when you tap play, so the homepage keeps its speed." data-fa="ویدیوی کوتاه یلدا رو ببین. پلیر آپارات فقط با کلیک تو لود می‌شه تا سرعت صفحه پایین نیاد.">Watch the short Yalda film. The Aparat player only loads when you tap play, so the homepage keeps its speed.</p>
-        <a class="yalda-cta" href="#deals" data-en="See the Yalda deals" data-fa="دیدن تخفیف‌های یلدا">See the Yalda deals</a>
+        <a class="yalda-cta" href="#combos" data-en="Build a Yalda combo" data-fa="پکیج‌های یلدا را ببین">Build a Yalda combo</a>
       </div>
       <figure class="yalda-player" id="yaldaPlayer" data-aparat="dlctrs6">
         <div class="yalda-frame" id="yaldaFrame">
@@ -265,10 +265,39 @@
     </article>
   </section>
 
-  <!-- ============ father's day banner ============ -->
-  <a class="fday" href="#deals" aria-label="میلاد امام علی (ع) و روز پدر مبارک باد">
-    <img src="assets/father-day-banner.webp" alt="میلاد امام علی (ع) و روز پدر مبارک باد" width="1000" height="600" loading="lazy">
-  </a>
+  <!-- ============ father's day offer card (discount code) ============ -->
+  <section class="sec fdaycard" id="fday" aria-labelledby="fdayTitle">
+    <div class="fday-card">
+      <div class="fday-inner">
+        <figure class="fday-media">
+          <img src="assets/fday-cover.webp" width="960" height="720" loading="lazy" decoding="async" alt="فانوس و کتاب و چای در شب سرد — کد تخفیف روز پدر">
+          <figcaption class="fday-off" data-en="30% OFF" data-fa="۳۰٪ تخفیف">30% OFF</figcaption>
+        </figure>
+        <div class="fday-body">
+          <span class="fday-kick" data-en="FATHER'S DAY · IMAM ALI'S BIRTHDAY" data-fa="ایونت روز پدر · میلاد امام علی (ع)">FATHER'S DAY · IMAM ALI'S BIRTHDAY</span>
+          <h2 id="fdayTitle" data-en="Father's Day discount code" data-fa="کد تخفیف ویژهٔ روز پدر">Father's Day discount code</h2>
+          <p data-en="Type this code at checkout and the discount lands on your total right away. It stays valid until the end of the event." data-fa="این کد را در مرحلهٔ ثبت سفارش وارد کن؛ تخفیف همان‌جا روی مبلغ اعمال می‌شود. فقط تا پایان ایونت معتبر است.">Type this code at checkout and the discount lands on your total right away. It stays valid until the end of the event.</p>
+          <div class="fday-coderow">
+            <span class="fday-code" id="fdayCode" dir="ltr">DAD-1405</span>
+            <button class="fday-copy" id="fdayCopy" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+              <span data-en="Copy the code" data-fa="کپی کد تخفیف">Copy the code</span>
+            </button>
+          </div>
+          <p class="fday-note" data-en="You can also type it inside the cart." data-fa="همین کد را در سبد خرید هم می‌توانی وارد کنی.">You can also type it inside the cart.</p>
+          <div class="fday-timer" aria-live="off">
+            <span class="fday-timer-k" data-en="Event ends in" data-fa="پایان ایونت تا">Event ends in</span>
+            <span class="fday-timer-v"><b id="fd-d">40</b><i data-en="days" data-fa="روز">days</i></span>
+            <span class="fday-timer-v"><b id="fd-h">00</b></span>
+            <span class="fday-timer-colon">:</span>
+            <span class="fday-timer-v"><b id="fd-m">00</b></span>
+            <span class="fday-timer-colon">:</span>
+            <span class="fday-timer-v"><b id="fd-s">00</b></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- ============ today's deals ============ -->
   <section class="sec" id="deals">
@@ -1061,7 +1090,16 @@
   <div class="dhead"><h3>Your cart</h3><button class="dclose" id="dclose" aria-label="Close">×</button></div>
   <div class="dbody" id="dbody"></div>
   <div class="dfoot">
+    <div class="dpromo">
+      <div class="dpromo-row">
+        <input class="dpromo-input" id="promoInput" type="text" autocomplete="off" spellcheck="false" placeholder="Discount code" aria-label="Discount code">
+        <button class="dpromo-btn" id="promoBtn" type="button">Apply</button>
+      </div>
+      <p class="dpromo-msg" id="promoMsg" role="status" aria-live="polite" hidden></p>
+    </div>
     <div class="dsum"><span>Subtotal</span><b id="dsum">$0.00</b></div>
+    <div class="dsum dsum-off" id="dsumOff" hidden><span id="doffLabel">Discount</span><span class="dsum-end"><b id="doff">−$0.00</b><button class="dpromo-x" id="promoClear" type="button" aria-label="Remove code">×</button></span></div>
+    <div class="dsum dsum-total" id="dsumTotal" hidden><span>Total</span><b id="dtotal">$0.00</b></div>
     <button class="btn btn-orange" id="checkout">Checkout</button>
   </div>
 </aside>
@@ -1088,6 +1126,32 @@
     return "$" + v.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
   };
   window.__money = money;
+
+  /* ---------- discount codes (cart) ---------- */
+  var PROMOS = { "DAD1405": 30 };   /* DAD-1405 → 30% off */
+  var promoCode = null, promoPct = 0;
+  function normCode(v) {
+    return String(v || "")
+      .replace(/[\u06F0-\u06F9]/g, function (d) { return String(d.charCodeAt(0) - 0x06F0); })
+      .replace(/[\u0660-\u0669]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); })
+      .replace(/[\s\u200c\u200e\u200f\-_]/g, "")
+      .toUpperCase();
+  }
+  function promoMsg(en, fa, kind) {
+    var el = $("#promoMsg");
+    if (!el) return;
+    el.textContent = window.__isFa() ? fa : en;
+    el.className = "dpromo-msg" + (kind ? " " + kind : "");
+    el.hidden = false;
+  }
+  function promoApply(raw) {
+    var key = normCode(raw);
+    if (!key) { promoMsg("Type a discount code first.", "اول یک کد تخفیف وارد کن.", "err"); return; }
+    if (!PROMOS[key]) { promoMsg("That discount code is not valid.", "این کد تخفیف معتبر نیست.", "err"); return; }
+    promoCode = key; promoPct = PROMOS[key];
+    promoMsg("Code applied \u2014 " + promoPct + "% off.", "کد اعمال شد — " + faD(promoPct) + "٪ تخفیف.", "ok");
+    renderCart();
+  }
 
   /* ---------- cart ---------- */
   var cart = [];
@@ -1116,6 +1180,25 @@
     cart.forEach(function (i) { n += i.qty; sum += i.qty * i.price; });
     var _cc = $("#cartCount"); _cc.textContent = n; _cc.hidden = (n === 0);
     $("#dsum").textContent = money(sum);
+
+    /* discount + total rows */
+    var off = (promoPct && sum > 0) ? sum * promoPct / 100 : 0;
+    var offRow = $("#dsumOff"), totRow = $("#dsumTotal");
+    if (offRow) {
+      offRow.hidden = !off;
+      if (off) {
+        $("#doffLabel").textContent = window.__isFa()
+          ? "تخفیف (" + faD(promoPct) + "٪)"
+          : "Discount (" + promoPct + "%)";
+        $("#doff").textContent = "−" + money(off);
+      }
+    }
+    if (totRow) { totRow.hidden = !off; if (off) $("#dtotal").textContent = money(sum - off); }
+
+    /* placeholder follows the active language */
+    var pi = $("#promoInput");
+    if (pi) pi.placeholder = window.__isFa() ? "کد تخفیف" : "Discount code";
+
     var box = $("#dbody");
     if (!cart.length) { box.innerHTML = '<div class="dempty">Your cart is empty.<br>Add a component to get started.</div>'; return; }
     box.innerHTML = cart.map(function (i, idx) {
@@ -1136,6 +1219,16 @@
 
   function openCart() { if (window.__nxGesture && !window.__nxGesture()) return; $("#drawer").classList.add("on"); $("#scrim").classList.add("on"); $("#drawer").setAttribute("aria-hidden", "false"); }
   function closeCart() { $("#drawer").classList.remove("on"); $("#scrim").classList.remove("on"); $("#drawer").setAttribute("aria-hidden", "true"); }
+  $("#promoBtn").addEventListener("click", function () { promoApply($("#promoInput").value); });
+  $("#promoInput").addEventListener("keydown", function (e) {
+    if (e.key === "Enter") { e.preventDefault(); promoApply(this.value); }
+  });
+  $("#promoClear").addEventListener("click", function () {
+    promoCode = null; promoPct = 0;
+    $("#promoInput").value = "";
+    $("#promoMsg").hidden = true;
+    renderCart();
+  });
   $("#cartBtn").addEventListener("click", openCart);
   $("#dclose").addEventListener("click", closeCart);
   $("#scrim").addEventListener("click", closeCart);
@@ -1155,6 +1248,7 @@
     el.textContent = T(msg); el.classList.add("on");
     clearTimeout(tId); tId = setTimeout(function () { el.classList.remove("on"); }, 2200);
   }
+  window.__toast = toast;
 
   /* ---------- product actions ---------- */
   $$(".pcard").forEach(function (card) {
@@ -1600,6 +1694,7 @@
     "Add combo": "افزودن پکیج",
     "Your cart": "سبد خرید",
     "Subtotal": "جمع کل",
+    "Discount code copied": "کد تخفیف کپی شد",
     "Checkout": "تسویه حساب",
     "Shop all deals": "همه تخفیف‌ها",
     "Build a combo": "ساخت پکیج",
@@ -1757,6 +1852,7 @@
   "Category": "دسته‌بندی",
   "Price": "قیمت",
   "Apply": "اعمال",
+  "Total": "مبلغ نهایی",
   "Customer rating": "امتیاز مشتریان",
   "Shipping": "ارسال",
   "In stock": "موجود",
@@ -3471,6 +3567,75 @@
     d.classList.add("ui-ready");
   }
   requestAnimationFrame(function () { setTimeout(ready, 60); });
+})();
+</script>
+
+<script>
+/* ---------- father's day card: event countdown (same window as the deals timer) ---------- */
+(function () {
+  var KEY = "nexus-event-end";
+  var end = 0;
+  try { end = parseInt(localStorage.getItem(KEY) || "0", 10); } catch (e) {}
+  if (!end || end < Date.now()) {
+    end = Date.now() + 40 * 24 * 3600 * 1000;
+    try { localStorage.setItem(KEY, String(end)); } catch (e) {}
+  }
+  var d = document.getElementById("fd-d"), h = document.getElementById("fd-h"),
+      m = document.getElementById("fd-m"), s = document.getElementById("fd-s");
+  if (!d) return;
+  var FA = "\u06F0\u06F1\u06F2\u06F3\u06F4\u06F5\u06F6\u06F7\u06F8\u06F9";
+  function num(v) {
+    var t = String(v);
+    return document.documentElement.lang === "fa" ? t.replace(/[0-9]/g, function (x) { return FA[+x]; }) : t;
+  }
+  function pad(n) { return String(n).padStart(2, "0"); }
+  function tick() {
+    var total = Math.floor(Math.max(0, end - Date.now()) / 1000);
+    d.textContent = num(Math.floor(total / 86400));
+    h.textContent = num(pad(Math.floor((total % 86400) / 3600)));
+    m.textContent = num(pad(Math.floor((total % 3600) / 60)));
+    s.textContent = num(pad(total % 60));
+  }
+  tick();
+  setInterval(tick, 1000);
+})();
+</script>
+
+<script>
+/* ---------- father's day card: copy the discount code ---------- */
+(function () {
+  var btn = document.getElementById("fdayCopy");
+  var codeEl = document.getElementById("fdayCode");
+  if (!btn || !codeEl) return;
+  var code = codeEl.textContent.trim();
+
+  function legacyCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.setAttribute("readonly", "");
+    ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function flash() {
+    var label = btn.querySelector("span");
+    var old = label.textContent;
+    label.textContent = document.documentElement.lang === "fa" ? "کپی شد ✓" : "Copied ✓";
+    btn.classList.add("is-done");
+    setTimeout(function () { label.textContent = old; btn.classList.remove("is-done"); }, 1800);
+  }
+  btn.addEventListener("click", function () {
+    var done = function () {
+      flash();
+      if (window.__toast) window.__toast("Discount code copied");
+      else if (window.toast) window.toast("Discount code copied");
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(code).then(done, function () { if (legacyCopy(code)) done(); });
+    } else if (legacyCopy(code)) done();
+  });
 })();
 </script>
 
