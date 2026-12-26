@@ -3328,7 +3328,7 @@ html[dir="rtl"] .cmp-cta svg{ transform:scaleX(-1); }
   box-shadow:inset 0 1px 0 rgba(255,255,255,.08), 0 18px 40px -26px rgba(0,0,0,.9);
 }
 .fday-ticket-off{
-  display:inline-flex; align-items:baseline; gap:3px; padding:11px 15px;
+  display:inline-flex; align-items:center; justify-content:center; gap:4px; padding:11px 15px;
   background:linear-gradient(180deg, rgba(242,179,61,.22), rgba(242,179,61,.05));
 }
 .fday-ticket-off b{ font-size:25px; font-weight:900; line-height:1; color:#ffdf9a; letter-spacing:-.02em; }
@@ -3475,4 +3475,20 @@ html[lang="fa"] .logo .logo-fa.logo-img{ height:40px; }
 @media (max-width:720px){
   html[lang="fa"] .logo .logo-fa.logo-img{ height:31px; }
   .mast .logo-img{ height:28px; }
+}
+
+/* ---------- father's day coupon: never squeeze the code on phones ----------
+   the ticket used to shrink-to-fit its content, so on small screens (or when
+   the browser scales text up) the code slid under the 30% badge. now the
+   ticket takes the full row and the code scales with the viewport. */
+@media (max-width:520px){
+  .fday-row{ width:100%; }
+  .fday-ticket{ width:100%; max-width:100%; }
+  .fday-ticket-off{ flex:0 0 auto; padding:10px 13px; }
+  .fday-ticket-off b{ font-size:clamp(19px,5.4vw,22px); }
+  .fday-ticket-off i{ font-size:11.5px; }
+  .fday-ticket-main{ flex:1 1 auto; min-width:0; padding:9px 13px; }
+  .fday-ticket-lbl{ font-size:9.5px; }
+  .fday-code{ font-size:clamp(14px,4.4vw,18px); letter-spacing:.05em; white-space:nowrap; }
+  .fday-copy{ width:100%; justify-content:center; padding:12px 14px; }
 }
