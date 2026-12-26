@@ -182,13 +182,22 @@ html[data-mode="dark"] .tsw-moon{ opacity:1; color:#9fc6ff; }
 .tsw .tsw-sun{ left:3px; }
 .tsw .tsw-moon{ left:32px; }   /* 3 + 29 travel */
 
+
+/* ---------- farsi lockup: swap the wordmark when the UI is in farsi ---------- */
+.logo-fa{ display:none; }
+html[lang="fa"] .logo-en{ display:none; }
+html[lang="fa"] .logo-fa{ display:block; }
+html[lang="fa"] .logo-fa.logo-img{ height:33px; }
+@media (max-width:720px){ html[lang="fa"] .logo-fa.logo-img{ height:30px; } }
+@media (max-width:380px){ html[lang="fa"] .logo-fa.logo-img{ height:30px; } }
 </style>
 </head>
 <body>
 <div id="prog" aria-hidden="true"></div>
 <header class="hd">
   <div class="wide">
-    <a class="logo" href="index.html" aria-label="NEXUS home"><img class="logo-img" src="assets/logo-lockup.webp?v=2" alt="NEXUS" width="928" height="200" decoding="async"></a>
+    <a class="logo" href="index.html" aria-label="NEXUS home"><img class="logo-img logo-en" src="assets/logo-lockup.webp?v=2" alt="NEXUS" width="928" height="200" decoding="async">
+      <img class="logo-img logo-fa" src="assets/logo-lockup-fa.webp?v=1" alt="نکسوس" width="798" height="200" decoding="async"></a>
     <nav>
       <a href="index.html" data-fa="فروشگاه">Store</a>
       <a href="magazine.html" class="on" data-fa="مجله">Magazine</a>
