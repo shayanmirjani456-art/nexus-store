@@ -29,7 +29,7 @@
 <link rel="preload" href="assets/fonts/inter-var-lat.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/estedad-400-ar.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts.css?v=1">
-<link rel="stylesheet" href="assets/store.css?v=35">
+<link rel="stylesheet" href="assets/store.css?v=36">
 </head>
 <body>
 
@@ -56,7 +56,8 @@
 <header class="mast">
   <div class="wrap">
     <a class="logo" href="#top" id="brandHome" aria-label="NEXUS home">
-      <img class="logo-img" src="assets/logo-lockup.webp?v=2" alt="NEXUS" width="928" height="200" decoding="async">
+      <img class="logo-img logo-en" src="assets/logo-lockup.webp?v=2" alt="NEXUS" width="928" height="200" decoding="async">
+      <img class="logo-img logo-fa" src="assets/logo-lockup-fa.webp?v=1" alt="نکسوس" width="798" height="200" decoding="async">
     </a>
 
     <form class="search" role="search" onsubmit="return false">
@@ -1080,7 +1081,10 @@
       </div>
     </div>
     <div class="foot-bottom">
-      <div class="foot-logo"><img src="assets/logo-lockup.webp" alt="NEXUS" height="22" width="102"></div>
+      <div class="foot-logo">
+        <img class="logo-en" src="assets/logo-lockup.webp" alt="NEXUS" height="22" width="102">
+        <img class="logo-fa" src="assets/logo-lockup-fa.webp?v=1" alt="نکسوس" height="22" width="88">
+      </div>
       <div class="pay"><span>VISA</span><span>MC</span><span>AMEX</span><span>PAYPAL</span><span>KLARNA</span></div>
       <div class="legal" data-en="© 2026 All rights reserved to NEXUS store." data-fa="© 2026 تمامی حقوق برای فروشگاه نکسوس (NEXUS) محفوظ است.">© 2026 All rights reserved to NEXUS store.</div>
     </div>
@@ -2267,6 +2271,11 @@
   var isFa = function () { return document.documentElement.lang === "fa"; };
   var L = function (en, fa) { return isFa() ? fa : en; };
   var LOGO = '<img class="acct-logo-img" src="assets/logo-lockup.webp?v=2" alt="NEXUS" width="928" height="200">';
+  function logoMarkup(l) {
+    return l === "fa"
+      ? '<img class="acct-logo-img" src="assets/logo-lockup-fa.webp?v=1" alt="نکسوس" width="798" height="200">'
+      : LOGO;
+  }
 
   var wrap = document.createElement("div");
   wrap.className = "acct-scrim";
@@ -2276,7 +2285,7 @@
     wrap.innerHTML =
       '<div class="acct-card" role="dialog" aria-modal="true">' +
         '<button class="acct-x" aria-label="Close">&times;</button>' +
-        '<div class="acct-mark">' + LOGO + '</div>' +
+        '<div class="acct-mark">' + logoMarkup(document.documentElement.lang) + '</div>' +
         '<h3>' + L("Sign in or join NEXUS", "ورود یا عضویت در نکسوس") + '</h3>' +
         '<p class="acct-sub">' + L("Your cart, orders and warranty in one place.", "سبد خرید، سفارش‌ها و گارانتی، یک‌جا.") + '</p>' +
         '<form class="acct-form" novalidate>' +

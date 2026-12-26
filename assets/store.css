@@ -3463,3 +3463,9 @@ html[data-mode="dark"] :is(.evt, .cat, .mag-item, .trust, .sp-card, .builder)::a
   :is(.evt, .pcard, .cat, .mag-item, .trust, .sp-card, .builder)::before,
   :is(.evt, .cat, .mag-item, .trust, .sp-card, .builder)::after{ transition:none; }
 }
+
+/* ---------- Persian lockup: swap the wordmark when the UI is in farsi ---------- */
+.logo-fa{ display:none; }
+html[lang="fa"] .logo-en{ display:none; }
+html[lang="fa"] .logo-fa{ display:block; }
+html[lang="fa"] .logo .logo-fa.logo-img{ height:40px; }
