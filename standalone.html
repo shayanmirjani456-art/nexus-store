@@ -3592,6 +3592,13 @@ html[data-mode="dark"] :is(.evt, .cat, .mag-item, .trust, .sp-card, .builder)::a
 html[lang="fa"] .logo-en{ display:none; }
 html[lang="fa"] .logo-fa{ display:block; }
 html[lang="fa"] .logo .logo-fa.logo-img{ height:40px; }
+/* keep the farsi lockup on the same scale as the english one on small screens
+   (english mast logo: 36px desktop, 24px under 720px — farsi is 40/27 so both
+   read as the same visual weight) */
+@media (max-width:720px){
+  html[lang="fa"] .logo .logo-fa.logo-img{ height:31px; }
+  .mast .logo-img{ height:28px; }
+}
 
 </style>
 </head>
