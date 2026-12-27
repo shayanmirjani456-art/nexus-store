@@ -397,9 +397,17 @@ html[data-mode="dark"] .tsw-moon{ opacity:1; color:#9fc6ff; }
 .logo-fa{ display:none; }
 html[lang="fa"] .logo-en{ display:none; }
 html[lang="fa"] .logo-fa{ display:block; }
+/* same scale as the homepage masthead: 36/40 desktop, 28/31 on phones */
+.logo-img{ height:36px; }
 html[lang="fa"] .logo-fa.logo-img{ height:40px; }
-@media (max-width:720px){ html[lang="fa"] .logo-fa.logo-img{ height:30px; } }
-@media (max-width:380px){ html[lang="fa"] .logo-fa.logo-img{ height:23px; } }
+@media (max-width:720px){
+  .logo-img{ height:28px; }
+  html[lang="fa"] .logo-fa.logo-img{ height:31px; }
+}
+@media (max-width:380px){
+  .logo-img{ height:28px; }
+  html[lang="fa"] .logo-fa.logo-img{ height:31px; }
+}
 </style>
 </head>
 <body>
