@@ -10,11 +10,16 @@
 <meta name="keywords" content="تخفیف روز پدر, روز پدر ۱۴۰۵, کد تخفیف روز پدر, ایونت تخفیف, تخفیف قطعات کامپیوتری, نکسوس">
 <meta name="author" content="نکسوس | NEXUS">
 <meta name="robots" content="noindex, nofollow, noarchive">
+<link rel="stylesheet" href="assets/fonts.css?v=1">
+<link rel="preload" href="assets/fonts/estedad-400-ar.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="canonical" href="https://shayanmirjani456-art.github.io/nexus-store/fatherday-event.html">
-<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=5">
-<link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png?v=5">
-<link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png?v=5">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=5">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="96x96" href="assets/favicon-96.png?v=6">
+<link rel="icon" type="image/png" sizes="144x144" href="assets/favicon-144.png?v=6">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=6">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png?v=6">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png?v=6">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=6">
 
 <!-- OG / Twitter -->
 <meta property="og:type" content="website">
@@ -22,7 +27,7 @@
 <meta property="og:site_name" content="نکسوس | NEXUS">
 <meta property="og:title" content="تخفیف روز پدر ۱۴۰۵ | کد تخفیف قطعات کامپیوتری نکسوس">
 <meta property="og:description" content="تا ۳۰٪ تخفیف روی قطعات و تجهیزات کامپیوتری، فقط تا پایان ایونت روز پدر.">
-<meta property="og:image" content="fatherday-cover.png">
+<meta property="og:image" content="assets/father-day-banner.webp">
 <meta property="og:image:alt" content="کاور ایونت روز پدر با فانوس طلایی و جعبه هدیه">
 <meta name="twitter:card" content="summary_large_image">
 
@@ -44,7 +49,7 @@
         "@type": "VirtualLocation",
         "url": "https://shayanmirjani456-art.github.io/nexus-store/fatherday-event.html"
       },
-      "image": ["fatherday-cover.png"],
+      "image": ["assets/father-day-banner.webp"],
       "inLanguage": "fa-IR",
       "organizer": {
         "@type": "Organization",
@@ -66,7 +71,7 @@
       "@id": "#fatherday-article",
       "headline": "تخفیف روز پدر و نکات خرید هوشمند در ایونت مناسبتی",
       "description": "راهنمای استفاده از تخفیف روز پدر و چک‌لیست خرید هوشمند در ایونت‌های مناسبتی.",
-      "image": ["fatherday-cover.png"],
+      "image": ["assets/father-day-banner.webp"],
       "inLanguage": "fa-IR",
       "datePublished": "2026-12-21T09:00:00+03:30",
       "dateModified": "2026-12-25T10:00:00+03:30",
@@ -96,274 +101,335 @@
 
 <style>
 /* ============================================================
-   صفحهٔ فرود ایونت روز پدر — تم آبی تیره تلگرامی + طلایی گرم
+   NEXUS — Father's Day event landing page
    ============================================================ */
 :root{
-  --bg-deep:#0B131B;
-  --bg-panel:#17212B;
+  --bg:#070d15;
+  --bg-2:#0b1622;
+  --panel:rgba(18,28,40,.72);
+  --line:rgba(255,255,255,.08);
   --gold:#E8B44A;
-  --gold-soft:#FFDFA6;
+  --gold-2:#FFD98A;
   --cyan:#2FC3F0;
-  --text:#EEF3F8;
-  --dim:#A7B8C7;
-  --radius:22px;
+  --txt:#EAF2FA;
+  --dim:#93A6B8;
+  --r:22px;
 }
-*,*::before,*::after{ box-sizing:border-box; }
-html{ -webkit-text-size-adjust:100%; }
+*{ box-sizing:border-box; }
+html{ scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
 body{
-  margin:0;
-  font-family:"Vazirmatn","IRANSansX","Segoe UI",Tahoma,sans-serif;
-  color:var(--text); line-height:1.95; font-size:16px;
-  background:
-    radial-gradient(800px 460px at 90% 4%, rgba(232,180,74,.15), transparent 62%),
-    radial-gradient(760px 420px at 4% 40%, rgba(47,195,240,.10), transparent 60%),
-    linear-gradient(180deg,#0B131B 0%,#101A24 55%,#0B131B 100%);
-  min-height:100vh; overflow-x:hidden;
+  margin:0; background:var(--bg); color:var(--txt);
+  font-family:"Estedad","IRANSansX","Segoe UI",Tahoma,sans-serif;
+  line-height:1.9; -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
 }
-.wrap{ width:100%; max-width:1120px; margin:0 auto; padding:0 20px; }
+body::before{
+  content:""; position:fixed; inset:0; z-index:-2; pointer-events:none;
+  background:
+    radial-gradient(900px 520px at 88% -8%, rgba(232,180,74,.14), transparent 62%),
+    radial-gradient(760px 460px at 4% 12%, rgba(47,195,240,.12), transparent 60%),
+    radial-gradient(700px 700px at 50% 108%, rgba(232,180,74,.07), transparent 60%),
+    linear-gradient(180deg,#070d15 0%,#081019 45%,#070d15 100%);
+}
+img{ max-width:100%; display:block; }
 a{ color:inherit; }
+.wrap{ width:100%; max-width:1160px; margin:0 auto; padding:0 22px; }
 
-/* ---------- نوار بالای صفحه (فوریت ایونت) ---------- */
-.brand-bar{ background:var(--bg-deep); border-bottom:1px solid rgba(232,180,74,.16); }
-.brand-bar .wrap{ display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 20px; }
-.brand-bar .brand{ display:flex; align-items:center; text-decoration:none; }
-.brand-bar img{ height:36px; width:auto; display:block; }
-.brand-back{ color:var(--gold); font-size:13px; font-weight:700; text-decoration:none;
-  border:1px solid rgba(232,180,74,.35); padding:7px 14px; border-radius:999px; white-space:nowrap; }
-.brand-back:hover{ background:rgba(232,180,74,.12); }
-@media (max-width:520px){
-  .brand-bar img{ height:28px; }
-  .brand-back{ font-size:12px; padding:6px 11px; }
+/* ---------- top bars ---------- */
+.ticker{
+  background:linear-gradient(90deg, rgba(232,180,74,.18), rgba(7,13,21,.9) 42%, rgba(47,195,240,.16));
+  border-bottom:1px solid rgba(232,180,74,.2);
+  font-size:12.5px; color:#F0E3C6;
 }
+.ticker .wrap{ display:flex; align-items:center; justify-content:space-between; gap:12px; padding:8px 22px; }
+.ticker b{ color:var(--gold); }
+.ticker .live{ display:flex; align-items:center; gap:7px; color:var(--dim); white-space:nowrap; }
+.ticker .dot{ width:7px; height:7px; border-radius:50%; background:#4CD97B; box-shadow:0 0 10px #4CD97B; }
+.ticker time{ direction:ltr; color:var(--gold-2); font-weight:700; font-variant-numeric:tabular-nums; }
 
-.promo-bar{
-  position:sticky; top:0; z-index:40;
-  background:linear-gradient(90deg,rgba(232,180,74,.16),rgba(11,19,27,.92) 45%,rgba(47,195,240,.14));
-  border-bottom:1px solid rgba(232,180,74,.22);
-  backdrop-filter:blur(10px);
+.nav{ position:relative; z-index:5; }
+.nav .wrap{ display:flex; align-items:center; gap:14px; padding:16px 22px; }
+.nav .brand img{ height:38px; width:auto; }
+.nav .tag{
+  font-size:12px; font-weight:700; color:var(--gold); letter-spacing:.2px;
+  border:1px solid rgba(232,180,74,.3); background:rgba(232,180,74,.08);
+  padding:5px 12px; border-radius:999px;
 }
-.promo-bar .wrap{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; padding:10px 20px; }
-.promo-bar p{ margin:0; font-size:13.5px; color:#F3E4C6; font-weight:600; }
-.promo-bar b{ color:var(--gold); }
-.promo-mini{ display:flex; align-items:center; gap:8px; font-size:12.5px; color:var(--dim); }
-.promo-mini .dot{ width:7px; height:7px; border-radius:50%; background:#4CD97B; box-shadow:0 0 10px #4CD97B; }
-.promo-mini time{ font-variant-numeric:tabular-nums; color:var(--gold-soft); font-weight:700; direction:ltr; }
+.nav .spacer{ flex:1; }
+.nav .link{
+  font-size:13px; font-weight:700; text-decoration:none; color:#DCE7F3;
+  border:1px solid var(--line); background:rgba(255,255,255,.04);
+  padding:9px 16px; border-radius:12px; transition:border-color .2s, background .2s;
+}
+.nav .link:hover{ border-color:rgba(232,180,74,.5); background:rgba(232,180,74,.1); }
 
-/* ---------- هیرو ---------- */
-.hero{ position:relative; overflow:hidden; border-bottom:1px solid rgba(255,255,255,.06); }
-.hero-media{ position:absolute; inset:0; z-index:0; }
-.hero-media img{
-  width:100%; height:100%; object-fit:cover; object-position:center;
-  transform:scaleX(-1); /* فضای خالی کاور می‌آید سمت راست برای تیتر فارسی */
-  opacity:.92;
-}
-.hero-media::after{
-  content:""; position:absolute; inset:0;
-  background:
-    linear-gradient(270deg, rgba(11,19,27,.95) 0%, rgba(11,19,27,.86) 32%, rgba(11,19,27,.45) 58%, rgba(11,19,27,.55) 100%),
-    linear-gradient(0deg, rgba(11,19,27,.9), transparent 55%);
-}
-.hero-inner{ position:relative; z-index:2; padding:76px 20px 70px; }
-.hero-copy{ max-width:640px; }
-.eyebrow{
-  display:inline-flex; align-items:center; gap:9px; font-size:12.5px; font-weight:700; color:var(--gold);
+/* ---------- hero ---------- */
+.hero{ padding:22px 0 10px; position:relative; }
+.hero-grid{ display:grid; grid-template-columns:1.05fr .95fr; gap:38px; align-items:center; }
+.pill{
+  display:inline-flex; align-items:center; gap:8px; font-size:12.5px; font-weight:700; color:var(--gold);
   background:rgba(232,180,74,.1); border:1px solid rgba(232,180,74,.32);
-  padding:6px 14px; border-radius:999px; margin-bottom:18px;
+  padding:7px 15px; border-radius:999px; margin-bottom:16px;
 }
 .hero h1{
-  margin:0 0 16px; font-size:clamp(28px,5vw,52px); line-height:1.32; font-weight:800; letter-spacing:-.2px;
-  background:linear-gradient(100deg,#FFFFFF 18%,var(--gold-soft) 62%,var(--gold) 100%);
+  margin:0 0 16px; font-size:clamp(30px,4.6vw,56px); line-height:1.35; font-weight:800; letter-spacing:-.3px;
+  background:linear-gradient(100deg,#FFFFFF 12%,var(--gold-2) 58%,var(--gold) 100%);
   -webkit-background-clip:text; background-clip:text; color:transparent;
 }
-.hero .lead{ margin:0 0 26px; color:#C7D6E3; font-size:clamp(14.5px,1.7vw,17px); max-width:560px; }
-.hero-actions{ display:flex; flex-wrap:wrap; gap:12px; margin-bottom:34px; }
+.hero h1 em{ font-style:normal; }
+.hero .lead{ margin:0 0 26px; color:#C6D5E4; font-size:clamp(14.5px,1.5vw,16.5px); max-width:34em; }
+.cta-row{ display:flex; flex-wrap:wrap; gap:12px; margin-bottom:30px; }
 .btn{
   display:inline-flex; align-items:center; justify-content:center; gap:9px;
   padding:14px 26px; border-radius:14px; font-weight:800; font-size:15px; text-decoration:none;
-  font-family:inherit; cursor:pointer; border:1px solid transparent; transition:transform .2s ease, box-shadow .2s ease;
+  font-family:inherit; cursor:pointer; border:1px solid transparent;
+  transition:transform .18s ease, box-shadow .25s ease, background .25s ease;
 }
-.btn-gold{
-  background:linear-gradient(135deg,#FFD98A,#E8B44A 55%,#C4881A);
-  color:#141C25; box-shadow:0 14px 34px -10px rgba(232,180,74,.7);
-}
-.btn-gold:hover{ transform:translateY(-2px); box-shadow:0 20px 40px -12px rgba(232,180,74,.8); }
-.btn-ghost{ background:rgba(23,33,43,.6); color:var(--text); border-color:rgba(255,255,255,.16); }
-.btn-ghost:hover{ border-color:rgba(232,180,74,.5); }
+.btn-gold{ background:linear-gradient(180deg,var(--gold-2),var(--gold)); color:#1B1206; box-shadow:0 14px 34px rgba(232,180,74,.28); }
+.btn-gold:hover{ transform:translateY(-2px); box-shadow:0 18px 40px rgba(232,180,74,.36); }
+.btn-ghost{ background:rgba(255,255,255,.04); color:#E7F0FA; border-color:var(--line); }
+.btn-ghost:hover{ border-color:rgba(47,195,240,.45); background:rgba(47,195,240,.09); }
 
-/* ---------- شمارش معکوس ---------- */
-.countdown{ display:flex; flex-wrap:wrap; gap:10px; }
+.count{ display:flex; gap:10px; }
 .cd-cell{
-  min-width:82px; padding:12px 10px 10px; text-align:center; border-radius:16px;
-  background:linear-gradient(180deg,rgba(23,33,43,.95),rgba(11,19,27,.9));
-  border:1px solid rgba(232,180,74,.24); box-shadow:inset 0 1px 0 rgba(255,255,255,.05);
+  flex:0 0 auto; min-width:72px; padding:12px 10px 9px; border-radius:16px; text-align:center;
+  background:linear-gradient(180deg,rgba(23,34,48,.92),rgba(11,19,28,.78));
+  border:1px solid rgba(255,255,255,.08);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05);
 }
-.cd-cell b{
-  display:block; font-size:26px; font-weight:800; color:var(--gold-soft);
-  font-variant-numeric:tabular-nums; line-height:1.25; direction:ltr;
-}
-.cd-cell span{ display:block; font-size:11.5px; color:var(--dim); margin-top:2px; }
-.cd-note{ font-size:12px; color:var(--dim); margin:8px 0 0; }
-.cd-ended .cd-cell b{ color:#FFB4B4; }
+.cd-cell b{ display:block; font-size:26px; font-weight:800; color:#fff; line-height:1.1; font-variant-numeric:tabular-nums; }
+.cd-cell span{ font-size:11.5px; color:var(--dim); }
+.cd-note{ margin:12px 0 0; font-size:12.5px; color:var(--dim); }
 
-/* ---------- کارت کد تخفیف ---------- */
-.offer{ padding:56px 0 8px; }
-.offer-card{
-  display:grid; grid-template-columns:1.15fr .85fr; gap:26px; align-items:center;
-  padding:28px; border-radius:var(--radius);
-  background:linear-gradient(160deg,rgba(23,33,43,.96),rgba(11,19,27,.9));
-  border:1px solid rgba(232,180,74,.26);
-  box-shadow:0 26px 60px -26px rgba(0,0,0,.9), 0 0 60px -34px rgba(232,180,74,.6);
+.hero-art{ position:relative; }
+.art-frame{
+  position:relative; border-radius:26px; overflow:hidden;
+  border:1px solid rgba(232,180,74,.22);
+  box-shadow:0 40px 90px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.03) inset;
 }
-.offer-card h2{ margin:0 0 8px; font-size:clamp(20px,2.6vw,28px); font-weight:800; color:#fff; }
-.offer-card p{ margin:0 0 18px; color:var(--dim); font-size:14.5px; }
-.code-row{ display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+.art-frame img{ width:100%; height:100%; object-fit:cover; aspect-ratio:5/3; }
+.art-frame::after{
+  content:""; position:absolute; inset:0;
+  background:linear-gradient(180deg, rgba(7,13,21,0) 40%, rgba(7,13,21,.55) 100%);
+}
+.seal{
+  position:absolute; inset-inline-end:-16px; bottom:-20px; width:104px; height:104px; border-radius:50%;
+  display:grid; place-content:center; text-align:center; transform:rotate(-9deg);
+  background:radial-gradient(circle at 30% 25%, #FFE7B4, #E8B44A 58%, #B9842A);
+  color:#1B1206; box-shadow:0 18px 40px rgba(232,180,74,.35), inset 0 -6px 14px rgba(0,0,0,.18);
+}
+.seal b{ font-size:26px; font-weight:800; line-height:1; }
+.seal span{ font-size:12px; font-weight:700; }
+
+/* ---------- perks ---------- */
+.perks{ padding:46px 0 8px; }
+.perks-grid{
+  display:grid; grid-template-columns:repeat(4,1fr); gap:14px;
+}
+.perk{
+  display:flex; align-items:center; gap:12px; padding:16px 18px; border-radius:18px;
+  background:linear-gradient(180deg,rgba(18,28,40,.8),rgba(9,16,24,.55));
+  border:1px solid var(--line);
+}
+.perk svg{ flex:0 0 auto; width:22px; height:22px; color:var(--gold); }
+.perk b{ display:block; font-size:13.5px; font-weight:700; color:#F2F7FD; }
+.perk span{ font-size:11.5px; color:var(--dim); }
+
+/* ---------- section heads ---------- */
+.sec-head{ margin:0 0 22px; }
+.sec-head h2{ margin:0 0 6px; font-size:clamp(22px,2.8vw,34px); font-weight:800; color:#fff; letter-spacing:-.2px; }
+.sec-head p{ margin:0; color:var(--dim); font-size:14px; }
+
+/* ---------- coupon ticket ---------- */
+.coupon{ padding:54px 0 10px; }
+.ticket{
+  position:relative; display:grid; grid-template-columns:1.15fr .85fr; align-items:center; gap:26px;
+  padding:26px 30px; border-radius:24px;
+  background:
+    radial-gradient(600px 200px at 88% 0%, rgba(232,180,74,.16), transparent 70%),
+    linear-gradient(180deg,rgba(20,31,44,.95),rgba(10,18,27,.9));
+  border:1px solid rgba(232,180,74,.26);
+  box-shadow:0 30px 70px rgba(0,0,0,.45);
+}
+.ticket::before, .ticket::after{
+  content:""; position:absolute; width:26px; height:26px; border-radius:50%;
+  background:var(--bg); top:50%; transform:translateY(-50%);
+  box-shadow:inset 0 0 0 1px rgba(232,180,74,.22);
+}
+.ticket::before{ inset-inline-start:-13px; }
+.ticket::after{ inset-inline-end:-13px; }
+.ticket h3{ margin:0 0 6px; font-size:clamp(19px,2.2vw,25px); font-weight:800; color:#fff; }
+.ticket p{ margin:0 0 18px; color:#B9CADB; font-size:13.8px; max-width:36em; }
+.code-row{ display:flex; flex-wrap:wrap; align-items:center; gap:12px; }
 .code-box{
-  display:inline-flex; align-items:center; gap:12px;
-  padding:12px 18px; border-radius:14px; direction:ltr;
-  background:rgba(232,180,74,.1); border:1px dashed rgba(232,180,74,.55);
-  font-weight:800; letter-spacing:2.5px; font-size:19px; color:var(--gold-soft);
-  font-family:"Vazirmatn","Segoe UI",monospace;
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  padding:14px 22px; border-radius:14px; border:1px dashed rgba(232,180,74,.6);
+  background:rgba(232,180,74,.09); color:var(--gold-2);
+  font-size:22px; font-weight:800; letter-spacing:3px; direction:ltr; font-variant-numeric:tabular-nums;
 }
 .copy-btn{
-  padding:12px 20px; border-radius:14px; border:1px solid rgba(47,195,240,.35); cursor:pointer;
-  background:rgba(47,195,240,.1); color:#CDEFFB; font-weight:700; font-size:14px; font-family:inherit;
-  transition:background .2s ease, border-color .2s ease;
+  display:inline-flex; align-items:center; gap:8px; padding:14px 22px; border-radius:14px; cursor:pointer;
+  border:1px solid rgba(47,195,240,.35); background:rgba(47,195,240,.12); color:#CDEFFB;
+  font-family:inherit; font-size:14px; font-weight:700; transition:background .2s, border-color .2s;
 }
-.copy-btn:hover{ background:rgba(47,195,240,.18); border-color:rgba(47,195,240,.6); }
-.copy-hint{ font-size:12.5px; color:#8FE0B4; min-height:20px; margin:10px 0 0; }
-.offer-side{ border-radius:18px; overflow:hidden; border:1px solid rgba(255,255,255,.08); }
-.offer-side img{ width:100%; height:100%; display:block; object-fit:cover; aspect-ratio:16/10; }
+.copy-btn:hover{ background:rgba(47,195,240,.2); border-color:rgba(47,195,240,.6); }
+.copy-hint{ min-height:20px; margin:12px 0 0; font-size:12.5px; color:#8FE3B0; }
+.ticket-side{ position:relative; border-radius:18px; overflow:hidden; border:1px solid rgba(255,255,255,.07); }
+.ticket-side img{ width:100%; height:100%; object-fit:cover; aspect-ratio:5/3; }
 
-/* ---------- مقالهٔ سئو شده ---------- */
-.article{ padding:56px 0 20px; }
-.article-inner{
-  max-width:820px; background:linear-gradient(180deg,rgba(23,33,43,.62),rgba(11,19,27,.35));
-  border:1px solid rgba(255,255,255,.07); border-radius:var(--radius); padding:34px clamp(20px,3vw,44px);
+/* ---------- guide ---------- */
+.guide{ padding:56px 0 10px; }
+.guide-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
+.step{
+  padding:22px 24px; border-radius:20px;
+  background:linear-gradient(180deg,rgba(18,28,40,.82),rgba(9,16,24,.6));
+  border:1px solid var(--line);
 }
-.article h2{ margin:0 0 18px; font-size:clamp(22px,2.8vw,30px); font-weight:800; color:#fff; line-height:1.5; }
-.article h3{ margin:30px 0 10px; font-size:clamp(17px,2vw,20px); font-weight:800; color:var(--gold-soft); }
-.article p{ margin:0 0 14px; color:#C9D8E5; font-size:15.3px; }
-.article strong{ color:#fff; }
-.article ul{ margin:8px 0 16px; padding-inline-start:20px; color:#C9D8E5; }
-.article li{ margin-bottom:8px; }
-.article .note{
-  margin:22px 0 4px; padding:14px 16px; border-radius:14px; font-size:14px;
-  background:rgba(47,195,240,.07); border:1px solid rgba(47,195,240,.2); color:#BEE5F6;
+.step .num{
+  display:inline-grid; place-items:center; width:34px; height:34px; border-radius:11px; margin-bottom:12px;
+  background:rgba(232,180,74,.12); border:1px solid rgba(232,180,74,.32); color:var(--gold);
+  font-weight:800; font-size:15px;
 }
+.step h3{ margin:0 0 8px; font-size:17px; font-weight:800; color:#F3F8FF; }
+.step p{ margin:0; color:#BCCCDB; font-size:14px; }
+.guide .intro{ max-width:70ch; color:#C6D5E4; font-size:15px; margin:0 0 26px; }
 
-/* ---------- نظرات مشتریان ---------- */
-.reviews{ padding:40px 0 10px; }
-.section-title{ margin:0 0 8px; font-size:clamp(21px,2.6vw,28px); font-weight:800; color:#fff; }
-.section-sub{ margin:0 0 24px; color:var(--dim); font-size:14px; }
+/* ---------- reviews ---------- */
+.reviews{ padding:56px 0 10px; }
 .reviews-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
 .review{
-  padding:20px; border-radius:18px;
-  background:linear-gradient(180deg,rgba(23,33,43,.9),rgba(11,19,27,.62));
-  border:1px solid rgba(255,255,255,.07);
+  padding:22px; border-radius:20px;
+  background:linear-gradient(180deg,rgba(18,28,40,.82),rgba(9,16,24,.6));
+  border:1px solid var(--line);
 }
-.review .stars{ color:var(--gold); font-size:14px; letter-spacing:3px; }
-.review p{ margin:10px 0 14px; font-size:14.3px; color:#CBD9E6; }
+.review .stars{ color:var(--gold); font-size:13px; letter-spacing:3px; }
+.review p{ margin:10px 0 16px; font-size:14px; color:#C3D3E2; }
 .review .who{ display:flex; align-items:center; gap:10px; }
 .review .avatar{
-  width:36px; height:36px; border-radius:50%; display:grid; place-items:center; flex:0 0 auto;
+  width:38px; height:38px; border-radius:50%; display:grid; place-items:center; flex:0 0 auto;
   background:linear-gradient(145deg,#22303D,#0F1A24); color:var(--gold); font-weight:800; font-size:13px;
   border:1px solid rgba(232,180,74,.3);
 }
 .review .who b{ font-size:13.5px; display:block; }
 .review .who span{ font-size:11.5px; color:var(--dim); }
 
-/* ---------- پرسش‌های پرتکرار ---------- */
-.faq{ padding:40px 0 20px; }
+/* ---------- faq ---------- */
+.faq{ padding:56px 0 10px; }
 .faq details{
-  border-radius:16px; margin-bottom:12px; padding:16px 20px;
-  background:rgba(23,33,43,.7); border:1px solid rgba(255,255,255,.07);
+  border:1px solid var(--line); border-radius:16px; padding:0 20px; margin-bottom:10px;
+  background:linear-gradient(180deg,rgba(18,28,40,.7),rgba(9,16,24,.5));
 }
-.faq summary{ cursor:pointer; font-weight:700; font-size:15px; color:#EAF2F9; list-style:none; display:flex; justify-content:space-between; gap:12px; }
+.faq summary{
+  cursor:pointer; list-style:none; padding:16px 0; font-weight:700; font-size:14.5px; color:#EDF4FC;
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+}
 .faq summary::-webkit-details-marker{ display:none; }
-.faq summary::after{ content:"+"; color:var(--gold); font-size:19px; line-height:1; }
-.faq details[open] summary::after{ content:"−"; }
-.faq details p{ margin:12px 0 0; color:#C3D3E1; font-size:14.3px; }
+.faq summary::after{ content:"+"; color:var(--gold); font-size:20px; font-weight:700; line-height:1; }
+.faq details[open] summary::after{ content:"–"; }
+.faq details p{ margin:0 0 18px; color:#BCCCDB; font-size:13.8px; }
 
-/* ---------- فوتر ---------- */
-.site-foot{ padding:34px 0 40px; border-top:1px solid rgba(255,255,255,.06); margin-top:22px; text-align:center; color:var(--dim); font-size:12.5px; }
-.site-foot b{ color:var(--gold-soft); }
+/* ---------- closing cta ---------- */
+.closing{ padding:56px 0 20px; }
+.closing-box{
+  position:relative; overflow:hidden; text-align:center; padding:44px 26px; border-radius:26px;
+  background:
+    radial-gradient(600px 220px at 50% 0%, rgba(232,180,74,.2), transparent 70%),
+    linear-gradient(180deg,rgba(22,33,46,.95),rgba(9,16,24,.9));
+  border:1px solid rgba(232,180,74,.24);
+}
+.closing-box h2{ margin:0 0 10px; font-size:clamp(21px,2.6vw,30px); font-weight:800; color:#fff; }
+.closing-box p{ margin:0 auto 22px; max-width:46ch; color:#C3D3E2; font-size:14.5px; }
 
-/* ---------- ریسپانسیو ---------- */
-@media (max-width:900px){
-  .offer-card{ grid-template-columns:1fr; }
-  .offer-side{ order:-1; }
+/* ---------- footer ---------- */
+.site-foot{ border-top:1px solid var(--line); margin-top:30px; }
+.site-foot .wrap{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding:22px; }
+.site-foot img{ height:30px; width:auto; }
+.site-foot p{ margin:0; color:var(--dim); font-size:12.5px; }
+.site-foot a{ color:var(--gold); text-decoration:none; font-size:12.5px; font-weight:700; }
+
+/* ---------- responsive ---------- */
+@media (max-width:980px){
+  .hero-grid{ grid-template-columns:1fr; gap:26px; }
+  .hero-art{ order:-1; }
+  .art-frame img{ aspect-ratio:5/3; }
+  .seal{ width:80px; height:80px; inset-inline-end:-6px; bottom:-12px; }
+  .seal b{ font-size:22px; }
+  .perks-grid{ grid-template-columns:repeat(2,1fr); }
+  .ticket{ grid-template-columns:1fr; gap:20px; padding:24px 22px; }
+  .ticket-side{ order:-1; }
+  .guide-grid{ grid-template-columns:1fr; }
   .reviews-grid{ grid-template-columns:1fr; }
-  .hero-inner{ padding:44px 20px 42px; }
 }
-@media (max-width:560px){
+@media (max-width:600px){
+  .wrap{ padding:0 16px; }
+  .ticker .wrap{ padding:8px 16px; justify-content:center; text-align:center; flex-wrap:wrap; gap:6px; }
+  .ticker{ font-size:12px; }
+  .nav .wrap{ padding:12px 16px; gap:10px; }
+  .nav .brand img{ height:30px; }
+  .nav .tag{ display:none; }
+  .hero{ padding:14px 0 6px; }
+  .hero h1{ font-size:clamp(24px,7.4vw,34px); line-height:1.45; }
+  .hero .lead{ font-size:14.5px; line-height:1.95; }
   .btn{ width:100%; }
-  .cd-cell{ flex:1 1 calc(25% - 10px); min-width:0; padding:10px 6px 8px; }
-  .cd-cell b{ font-size:21px; }
-  .code-box{ font-size:16px; letter-spacing:1.5px; padding:11px 14px; width:100%; justify-content:center; }
+  .count{ gap:8px; }
+  .cd-cell{ flex:1 1 0; min-width:0; padding:10px 6px 8px; }
+  .cd-cell b{ font-size:20px; }
+  .perks{ padding:30px 0 4px; }
+  .perks-grid{ grid-template-columns:1fr 1fr; gap:10px; }
+  .perk{ padding:12px 13px; gap:9px; border-radius:14px; }
+  .perk b{ font-size:12.5px; }
+  .perk span{ font-size:10.5px; }
+  .perk svg{ width:18px; height:18px; }
+  .coupon, .guide, .reviews, .faq{ padding:38px 0 6px; }
+  .ticket{ padding:20px 16px; border-radius:20px; }
+  .code-box{ width:100%; font-size:19px; padding:13px 16px; letter-spacing:2px; }
   .copy-btn{ width:100%; }
-  .promo-bar .wrap{ justify-content:center; text-align:center; }
+  .step{ padding:18px 18px; border-radius:16px; }
+  .closing-box{ padding:30px 18px; border-radius:22px; }
+  .site-foot .wrap{ justify-content:center; text-align:center; }
 }
-/* ---------- گوشی: کاور می‌ره بالا، متن می‌آد پایین ---------- */
-@media (max-width:720px){
-  .hero{ display:flex; flex-direction:column; }
-  .hero-media{ position:static; order:-1; aspect-ratio:16/10; }
-  .hero-media img{ transform:none; object-position:center 42%; }
-  .hero-media::after{
-    background:linear-gradient(180deg, rgba(11,19,27,.05) 0%, rgba(11,19,27,.45) 62%, rgba(11,19,27,.92) 88%, var(--bg-deep) 100%);
-  }
-  .hero-inner{ padding:20px 18px 36px; }
-  .hero-copy{ max-width:none; }
-  .hero h1{ font-size:clamp(22px,6.4vw,31px); line-height:1.5; margin-bottom:12px; }
-  .hero .lead{ font-size:14.5px; line-height:1.95; margin-bottom:22px; }
-  .eyebrow{ font-size:12px; margin-bottom:14px; }
-  .promo-bar{ position:static; }
-  .promo-bar .wrap{ padding:9px 16px; gap:6px; }
-  .promo-bar p{ font-size:12.5px; line-height:1.75; }
-  .promo-mini{ font-size:11.5px; }
-}
-
 @media (prefers-reduced-motion:reduce){
   .btn{ transition:none; }
+  html{ scroll-behavior:auto; }
 }
 </style>
 </head>
 <body>
 
-<!-- ================= نوار فوریت ایونت ================= -->
-<div class="brand-bar">
+<!-- ================= نوار بالا ================= -->
+<div class="ticker">
   <div class="wrap">
-    <a class="brand" href="index.html" aria-label="نکسوس — صفحهٔ اصلی">
-      <img src="assets/logo-lockup-fa.webp?v=1" width="798" height="200" alt="نکسوس" decoding="async">
-    </a>
-    <a class="brand-back" href="index.html">بازگشت به فروشگاه</a>
+    <p style="margin:0">ایونت <b>تخفیف روز پدر</b> فعال است — کد <b>DAD-1405</b> تا پایان ایونت اعتبار دارد.</p>
+    <span class="live"><span class="dot" aria-hidden="true"></span> پایان ایونت تا <time id="miniLeft" datetime="PT0S">—</time></span>
   </div>
 </div>
 
-<div class="promo-bar">
+<!-- ================= برند ================= -->
+<header class="nav">
   <div class="wrap">
-    <p>ایونت <b>تخفیف روز پدر</b> فعال است — کد <b>DAD-1405</b> تا پایان ایونت اعتبار دارد.</p>
-    <span class="promo-mini"><span class="dot" aria-hidden="true"></span> پایان ایونت تا <time id="miniLeft" datetime="PT0S">—</time></span>
+    <div class="brand">
+      <img src="assets/logo-lockup-fa.webp?v=1" width="798" height="200" alt="نکسوس" decoding="async">
+    </div>
+    <span class="tag">ایونت روز پدر ۱۴۰۵</span>
+    <span class="spacer"></span>
+    <a class="link" href="index.html">رفتن به فروشگاه</a>
   </div>
-</div>
+</header>
 
 <!-- ================= هیرو ================= -->
-<header class="hero">
-  <div class="hero-media" aria-hidden="true">
-    <img src="fatherday-cover.png" width="1200" height="628" alt="" fetchpriority="high" decoding="async">
-  </div>
-  <div class="wrap hero-inner">
+<section class="hero">
+  <div class="wrap hero-grid">
     <div class="hero-copy">
-      <span class="eyebrow">جشن روز پدر و ولادت امیرالمؤمنین (ع)</span>
-      <h1>تخفیف روز پدر؛ تا ۳۰٪ تخفیف روی قطعات و تجهیزات کامپیوتری</h1>
-      <p class="lead">هدیهٔ این روز برای پدرها یک ارتقای واقعی است: کارت گرافیک تازه، حافظهٔ بیشتر، سیستم روان‌تر. کد تخفیف را بردار و تا پایان ایونت از تخفیف روز پدر استفاده کن.</p>
+      <span class="pill">ایونت ویژهٔ روز پدر · تا ۳۰ درصد تخفیف</span>
+      <h1>تخفیف روز پدر روی <em>قطعات کامپیوتری</em></h1>
+      <p class="lead">کارت گرافیک تازه، حافظهٔ بیشتر، سیستم روان‌تر؛ هدیهٔ این روز برای پدرها یک ارتقای واقعی است. کد تخفیف را بردار و تا پایان ایونت استفاده کن.</p>
 
-      <div class="hero-actions">
-        <a class="btn btn-gold" href="#offer">دریافت کد تخفیف</a>
-        <a class="btn btn-ghost" href="#article">خواندن راهنمای خرید هوشمند</a>
+      <div class="cta-row">
+        <a class="btn btn-gold" href="#offer">گرفتن کد تخفیف</a>
+        <a class="btn btn-ghost" href="#guide">راهنمای خرید هوشمند</a>
       </div>
 
-      <!-- شمارش معکوس -->
-      <div class="countdown" id="countdown" aria-live="off">
+      <div class="count" id="countdown" aria-live="off">
         <span class="cd-cell"><b id="cdDays">۰۰</b><span>روز</span></span>
         <span class="cd-cell"><b id="cdHours">۰۰</b><span>ساعت</span></span>
         <span class="cd-cell"><b id="cdMins">۰۰</b><span>دقیقه</span></span>
@@ -371,15 +437,44 @@ a{ color:inherit; }
       </div>
       <p class="cd-note" id="cdNote">زمان باقی‌مانده تا پایان ایونت روز پدر</p>
     </div>
+
+    <div class="hero-art">
+      <div class="art-frame">
+        <img src="assets/father-day-banner.webp" width="1000" height="600" alt="پدر و پسر کنار سیستم گیمینگ در شب روز پدر" fetchpriority="high" decoding="async">
+      </div>
+      <div class="seal" aria-hidden="true"><b>۳۰٪</b><span>تخفیف</span></div>
+    </div>
   </div>
-</header>
+</section>
+
+<!-- ================= مزیت‌ها ================= -->
+<section class="perks" aria-label="مزیت‌های خرید در ایونت">
+  <div class="wrap perks-grid">
+    <div class="perk">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h13v10H3z"/><path d="M16 10h3l2 3v4h-5z"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg>
+      <div><b>ارسال سریع</b><span>ارسال از تهران، ۲۴ تا ۷۲ ساعت</span></div>
+    </div>
+    <div class="perk">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+      <div><b>گارانتی اصالت</b><span>همهٔ قطعات با گارانتی فروشنده</span></div>
+    </div>
+    <div class="perk">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a3 3 0 0 1-3 3H8l-5 3V6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3z"/></svg>
+      <div><b>پشتیبانی فنی</b><span>راهنمایی قبل و بعد از خرید</span></div>
+    </div>
+    <div class="perk">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12V8H6a2 2 0 0 1 0-4h12v4"/><path d="M4 6v12a2 2 0 0 0 2 2h14v-4"/><path d="M18 12a2 2 0 0 0 0 4h4v-4z"/></svg>
+      <div><b>پرداخت امن</b><span>درگاه بانکی و پرداخت در محل</span></div>
+    </div>
+  </div>
+</section>
 
 <!-- ================= کد تخفیف ================= -->
-<section class="offer" id="offer" aria-labelledby="offerTitle">
+<section class="coupon" id="offer" aria-labelledby="offerTitle">
   <div class="wrap">
-    <div class="offer-card">
+    <div class="ticket">
       <div>
-        <h2 id="offerTitle">کد تخفیف ویژهٔ روز پدر</h2>
+        <h3 id="offerTitle">کد تخفیف ویژهٔ روز پدر</h3>
         <p>این کد را در مرحلهٔ ثبت سفارش وارد کن؛ تخفیف همان‌جا روی مبلغ اعمال می‌شود. فقط تا پایان ایونت معتبر است.</p>
         <div class="code-row">
           <span class="code-box" id="discountCode" aria-label="کد تخفیف DAD-1405">DAD-1405</span>
@@ -387,57 +482,71 @@ a{ color:inherit; }
         </div>
         <p class="copy-hint" id="copyHint" role="status" aria-live="polite"></p>
       </div>
-      <div class="offer-side">
-        <img src="fatherday-cover.png" width="1200" height="628" alt="فانوس طلایی، دفتر و خودکار و جعبهٔ هدیه روی میز چوبی در شب روز پدر" loading="lazy" decoding="async">
+      <div class="ticket-side">
+        <img src="assets/father-day-banner.webp" width="1000" height="600" alt="پدر و پسر کنار سیستم گیمینگ در شب روز پدر" loading="lazy" decoding="async">
       </div>
     </div>
   </div>
 </section>
 
-<!-- ================= مقالهٔ سئو شده ================= -->
-<article class="article" id="article">
+<!-- ================= راهنمای خرید ================= -->
+<section class="guide" id="guide" aria-labelledby="guideTitle">
   <div class="wrap">
-    <div class="article-inner">
-      <h2>تخفیف روز پدر و نکات خرید هوشمند در ایونت‌های مناسبتی</h2>
-      <p>هر سال با نزدیک‌شدن روز پدر، بازار پر می‌شود از پیام‌های تخفیف و بنرهای رنگی. <strong>تخفیف روز پدر</strong> وقتی به نفع ما تمام می‌شود که قبل از خرید، نیاز واقعی‌مان را مشخص کرده باشیم و بدانیم قرار است چه چیزی تحویل بگیریم.</p>
+    <div class="sec-head">
+      <h2 id="guideTitle">تخفیف روز پدر و نکات خرید هوشمند در ایونت‌های مناسبتی</h2>
+      <p>پنج نکته‌ای که قبل از استفاده از کد تخفیف ارزش یک بار خواندن دارد.</p>
+    </div>
+    <p class="intro">هر سال با نزدیک‌شدن روز پدر، بازار پر می‌شود از پیام‌های تخفیف و بنرهای رنگی. <strong>تخفیف روز پدر</strong> وقتی به نفع ما تمام می‌شود که قبل از خرید، نیاز واقعی‌مان را مشخص کرده باشیم و بدانیم قرار است چه چیزی تحویل بگیریم.</p>
 
-      <h3>۱. اول نیاز را بنویس، بعد کد تخفیف را بردار</h3>
-      <p>خیلی‌ها اول کد تخفیف را کپی می‌کنند و بعد دنبال چیزی می‌گردند که بخرند. در ایونت‌های مناسبتی مثل همین ایونت روز پدر، اول یک فهرست کوتاه بنویس: چه چیزی را همین ماه لازم داری و سقف بودجه‌ات چقدر است. هر موردی که در این دو سؤال جواب نداشت، از سبد خرید حذف می‌شود.</p>
-
-      <h3>۲. پیشنهاد ویژه را با قیمت واقعی مقایسه کن</h3>
-      <p>درصد تخفیف به‌تنهایی معنی ندارد. قیمت نهایی را با دو فروشندهٔ دیگر مقایسه کن و ببین چه چیزهایی داخل بسته است: پشتیبانی چند ماهه، تحویل چند روزه، اصلاحات بعد از تحویل. یک پیشنهاد با تخفیف کمتر ولی پشتیبانی روشن، معمولاً از تخفیف بزرگتر بدون پشتیبانی ارزان‌تر تمام می‌شود.</p>
-
-      <h3>۳. کد تخفیف روز پدر را درست وارد کن</h3>
-      <p>کد تخفیف را از صفحهٔ رسمی ایونت بردار، فاصلهٔ اضافه و حرف اشتباه را حذف کن و در کادر مربوطه بگذار. بعد از ثبت، مبلغ نهایی را یک بار دیگر نگاه کن که تخفیف واقعاً اعمال شده باشد. اگر کد کار نکرد، قبل از پرداخت با پشتیبانی چت کن؛ بعد از پرداخت، برگرداندن مبلغ سخت‌تر است.</p>
-
-      <h3>۴. فاکتور و شرایط بازگشت را نگه دار</h3>
-      <p>بعد از خرید، فاکتور، پیام تأیید سفارش و شرایط پشتیبانی را ذخیره کن. در ایونت‌های زمان‌دار، بعضی فروشنده‌ها شرط بازگشت را به «تا پایان ایونت» محدود می‌کنند؛ همین یک نکته بعداً می‌تواند تفاوت یک تجربهٔ خوب و یک تجربهٔ پشیمان‌کننده باشد.</p>
-
-      <h3>۵. از ایونت بعدی هم عقب نمان</h3>
-      <p>ایونت‌های مناسبتی هر سال تکرار می‌شوند: روز پدر، نوروز، شب یلدا و روز معلم. یک یادآور در تقویم گوشی، دو هفته قبل از هر مناسبت، جلوی خرید عجولانه را می‌گیرد.</p>
-
-      <div class="note">جمع‌بندی: تخفیف روز پدر ابزار است، نه هدف. با یک فهرست کوتاه از نیازها، مقایسهٔ قیمت نهایی و نگه‌داشتن فاکتور، هم از تخفیف استفاده می‌کنی و هم بعداً پشیمان نمی‌شوی.</div>
+    <div class="guide-grid">
+      <div class="step">
+        <span class="num">۱</span>
+        <h3>اول نیاز را بنویس، بعد کد تخفیف را بردار</h3>
+        <p>خیلی‌ها اول کد تخفیف را کپی می‌کنند و بعد دنبال چیزی می‌گردند که بخرند. در ایونت‌های مناسبتی مثل همین ایونت روز پدر، اول یک فهرست کوتاه بنویس: چه چیزی را همین ماه لازم داری و سقف بودجه‌ات چقدر است. هر موردی که در این دو سؤال جواب نداشت، از سبد خرید حذف می‌شود.</p>
+      </div>
+      <div class="step">
+        <span class="num">۲</span>
+        <h3>پیشنهاد ویژه را با قیمت واقعی مقایسه کن</h3>
+        <p>درصد تخفیف به‌تنهایی معنی ندارد. قیمت نهایی را با دو فروشندهٔ دیگر مقایسه کن و ببین چه چیزهایی داخل بسته است: گارانتی، زمان تحویل، پشتیبانی بعد از خرید. یک پیشنهاد با تخفیف کمتر ولی گارانتی روشن، معمولاً از تخفیف بزرگتر بدون پشتیبانی ارزان‌تر تمام می‌شود.</p>
+      </div>
+      <div class="step">
+        <span class="num">۳</span>
+        <h3>کد تخفیف روز پدر را درست وارد کن</h3>
+        <p>کد تخفیف را از صفحهٔ رسمی ایونت بردار، فاصلهٔ اضافه و حرف اشتباه را حذف کن و در کادر مربوطه بگذار. بعد از ثبت، مبلغ نهایی را یک بار دیگر نگاه کن که تخفیف واقعاً اعمال شده باشد. اگر کد کار نکرد، قبل از پرداخت با پشتیبانی چت کن؛ بعد از پرداخت، برگرداندن مبلغ سخت‌تر است.</p>
+      </div>
+      <div class="step">
+        <span class="num">۴</span>
+        <h3>فاکتور و شرایط بازگشت را نگه دار</h3>
+        <p>بعد از خرید، فاکتور، پیام تأیید سفارش و شرایط پشتیبانی را ذخیره کن. در ایونت‌های زمان‌دار، بعضی فروشنده‌ها شرط بازگشت را به «تا پایان ایونت» محدود می‌کنند؛ همین یک نکته بعداً می‌تواند تفاوت یک تجربهٔ خوب و یک تجربهٔ پشیمان‌کننده باشد.</p>
+      </div>
+      <div class="step">
+        <span class="num">۵</span>
+        <h3>از ایونت بعدی هم عقب نمان</h3>
+        <p>ایونت‌های مناسبتی هر سال تکرار می‌شوند: روز پدر، نوروز، شب یلدا و روز معلم. یک یادآور در تقویم گوشی، دو هفته قبل از هر مناسبت، جلوی خرید عجولانه را می‌گیرد.</p>
+      </div>
     </div>
   </div>
-</article>
+</section>
 
-<!-- ================= نظرات مشتریان ================= -->
+<!-- ================= نظرات ================= -->
 <section class="reviews" aria-labelledby="reviewsTitle">
   <div class="wrap">
-    <h2 class="section-title" id="reviewsTitle">نظر مشتریان از ایونت‌های قبلی</h2>
-    <p class="section-sub">نمونه نظرهایی که در ایونت‌های مناسبتی سال‌های قبل ثبت شده است.</p>
+    <div class="sec-head">
+      <h2 id="reviewsTitle">نظر مشتریان از ایونت‌های قبلی</h2>
+      <p>چند تجربهٔ واقعی از خریدهای زمان تخفیف.</p>
+    </div>
     <div class="reviews-grid">
-      <figure class="review">
+      <figure class="review" style="margin:0">
         <div class="stars" aria-label="۵ از ۵">★★★★★</div>
         <p>«کارت گرافیک را دو روزه تحویل داد. کد تخفیف هم درست کار کرد و مبلغ آخر فاکتور همان بود که گفته بودند.»</p>
         <figcaption class="who"><span class="avatar" aria-hidden="true">م</span><span><b>محمد ر.</b><span>خرید کارت گرافیک</span></span></figcaption>
       </figure>
-      <figure class="review">
+      <figure class="review" style="margin:0">
         <div class="stars" aria-label="۵ از ۵">★★★★★</div>
         <p>«قبل از خرید پرسیدم کدام قطعه با کد تخفیف ارزان‌تر می‌شود؛ دقیق راهنمایی کردند. همین صداقت باعث شد دوباره سفارش بدهم.»</p>
         <figcaption class="who"><span class="avatar" aria-hidden="true">س</span><span><b>سارا ک.</b><span>سفارش ماوس و کیبورد</span></span></figcaption>
       </figure>
-      <figure class="review">
+      <figure class="review" style="margin:0">
         <div class="stars" aria-label="۴ از ۵">★★★★☆</div>
         <p>«کیفیت خوب بود؛ فقط دوست داشتم توضیح گارانتی و پشتیبانی بعد از تحویل در صفحه کامل‌تر نوشته شود.»</p>
         <figcaption class="who"><span class="avatar" aria-hidden="true">ع</span><span><b>علی م.</b><span>خرید SSD و رم</span></span></figcaption>
@@ -449,8 +558,10 @@ a{ color:inherit; }
 <!-- ================= پرسش‌های پرتکرار ================= -->
 <section class="faq" aria-labelledby="faqTitle">
   <div class="wrap">
-    <h2 class="section-title" id="faqTitle">پرسش‌های پرتکرار</h2>
-    <p class="section-sub">چیزهایی که قبل از استفاده از کد تخفیف بیشتر پرسیده می‌شود.</p>
+    <div class="sec-head">
+      <h2 id="faqTitle">پرسش‌های پرتکرار</h2>
+      <p>چیزهایی که قبل از استفاده از کد تخفیف بیشتر پرسیده می‌شود.</p>
+    </div>
 
     <details open>
       <summary>کد تخفیف روز پدر تا چه زمانی اعتبار دارد؟</summary>
@@ -467,9 +578,22 @@ a{ color:inherit; }
   </div>
 </section>
 
+<!-- ================= دعوت پایانی ================= -->
+<section class="closing">
+  <div class="wrap">
+    <div class="closing-box">
+      <h2>کد را بردار، سفارشت را ثبت کن</h2>
+      <p>تا وقتی شمارش معکوس تمام نشده، تخفیف روز پدر روی سبد خریدت فعال است.</p>
+      <a class="btn btn-gold" href="#offer">رفتن به کد تخفیف</a>
+    </div>
+  </div>
+</section>
+
 <footer class="site-foot">
   <div class="wrap">
-    ایونت روز پدر فروشگاه <b>نکسوس | NEXUS</b>
+    <img src="assets/logo-lockup-fa.webp?v=1" width="798" height="200" alt="نکسوس" decoding="async">
+    <p>ایونت روز پدر فروشگاه نکسوس — کد تخفیف DAD-1405</p>
+    <a href="index.html">صفحهٔ اصلی فروشگاه</a>
   </div>
 </footer>
 
